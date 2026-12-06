@@ -88,7 +88,7 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 | Part | Content |
 |---|---|
 | 1 · Many classes | softmax + cross-entropy, Fashion-MNIST, `Dataset`/`DataLoader` (v1 2_1) |
-| 2 · Overfitting and regularization | reading train/val curves, dropout, weight decay, early stopping + checkpoint of the best model, augmentation as an idea (v1 2_2 + v2 curve figures) |
+| 2 · Overfitting and regularization | reading train/val curves, dropout, weight decay, early stopping + checkpoint of the best model (v1 2_2 + v2 curve figures); augmentation is left to S03, where it is taught on images (decided 2026-12-06) |
 | 3 · A training recipe | learning rate and schedulers; **optimizers as in v1**: SGD → momentum → Adam (RMSProp named as Adam's second half), AdamW; choosing an activation (sigmoid vs ReLU, as in v1 2_2); BatchNorm in one slide; sanity checks (overfit one batch), reproducibility (v1 2_2–2_3 + v2 diagnostics map) |
 | *Named + linked* (2 slides) | **Gradients can vanish or explode with depth** — v2 per-layer gradient figure, one sentence on why ReLU and residuals help. **Initialization matters** — v2 "all-zeros vs default" curve, "PyTorch already uses Kaiming/Xavier-style init in `nn.Linear`/`nn.Conv2d`", no formulas. Links in 4b |
 
