@@ -880,26 +880,25 @@ import matplotlib.pyplot as plt
 from tools.paleta import usar_estilo, ROLES
 usar_estilo()
 
-r = json.loads(Path("../figures/resultados_s01_minibatch.json").read_text())
-N = r["full_batch"]["examples_seen"][1]
+r = json.loads(Path("../figures/resultados_1_4.json").read_text())   # written by notebook 1.4
 fig, ax = plt.subplots(figsize=(11, 4.4))
-for clave, etiqueta, rol in [("full_batch", "full batch", "referencia"),
-                             ("mini_batch_32", "mini-batch of 32", "cambio")]:
+for clave, etiqueta, rol in [("costo_lote_completo", "full batch", "referencia"),
+                             ("costo_mini_lote_32", "mini-batches of 32", "cambio")]:
     h = r[clave]
-    epocas = [v / N for v in h["examples_seen"]]
-    ax.plot(epocas, h["loss"], **ROLES[rol])
-    ax.annotate(etiqueta, (epocas[-1], h["loss"][-1]), xytext=(8, 0),
-                textcoords="offset points", va="center", color=ROLES[rol]["color"], fontsize=15)
-ax.set_xlabel("epochs (passes over the data)")
+    ax.plot(range(len(h)), h, **ROLES[rol])
+    ax.annotate(etiqueta, (len(h) - 1, h[-1]), xytext=(8, 0),
+                textcoords="offset points", va="center", color=ROLES[rol]["color"], fontsize=17)
+ax.set_xlabel("epoch")
 ax.set_ylabel("training cost (BCE)")
-ax.set_xlim(0, r["epochs"])
+ax.set_xlim(0, r["epocas"])
+ax.set_xticks(range(0, r["epocas"] + 1, 3))
 plt.show()
 ```
 
 [One update per **batch**; one **epoch** = one pass over the data. With batches of 32: sixteen updates per epoch instead of one.]{.pie}
 
 ::: notes
-P2-18. Drawn from resultados_s01_minibatch.json; in v3 notebook 1.4 writes that file (numpy stand-in until then). Same η and epochs for both runs.
+P2-18. Drawn from resultados_1_4.json (notebook 1.4): logistic regression on the half moons, η = 0.5, 15 epochs, training cost on the whole training set after each epoch. Full batch: 1 update per epoch; batches of 32: 16.
 :::
 
 ## Effect of the batch size {.prediccion}
@@ -1002,16 +1001,42 @@ P2-22.
 
 ## Results on the half moons
 
-::: {.pendiente}
-**Figure S01-R03 · pending**
+```{python}
+#| fig-align: center
+import json, sys
+from pathlib import Path
+sys.path.insert(0, str(Path.cwd().parents[2]))
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_moons
+from sklearn.model_selection import train_test_split
+from tools.paleta import usar_estilo, C
+usar_estilo()
 
-Drawn from resultados_1_4.json: the straight boundary of logistic regression on the half moons, with its validation accuracy (≈ 81 %).
-:::
+r = json.loads(Path("../figures/resultados_1_4.json").read_text())   # written by notebook 1.4
+X, y = make_moons(n_samples=640, noise=0.2, random_state=1)            # the data and split of 1.4
+_, X_val, _, y_val = train_test_split(X, y, test_size=0.2, random_state=1, stratify=y)
+w, b = np.array(r["w"]), r["b"]
+acierto = ((X_val @ w + b > 0) == y_val).mean()
+assert abs(acierto - r["exactitud_val"]) < 1e-9, (acierto, r["exactitud_val"])
 
-[A single neuron draws a straight boundary; the half moons need a curved one.]{.pie}
+fig, ax = plt.subplots(figsize=(11, 4.6))
+g1, g2 = np.meshgrid(np.linspace(-1.7, 2.7, 300), np.linspace(-1.3, 1.8, 300))
+ax.contourf(g1, g2, w[0] * g1 + w[1] * g2 + b, levels=[-1e9, 0, 1e9], colors=[C["azul"], C["naranja"]], alpha=0.12)
+ax.plot(*X_val[y_val == 0].T, "D", ms=7, color=C["azul"], label="class 0")
+ax.plot(*X_val[y_val == 1].T, "^", ms=8, color=C["naranja"], label="class 1")
+x1 = np.array([-1.7, 2.7])
+ax.plot(x1, -(w[0] * x1 + b) / w[1], color=C["teal"], lw=3.4)
+ax.set(xlim=(-1.7, 2.7), ylim=(-1.3, 1.8), xlabel="$x_1$", ylabel="$x_2$")
+ax.legend(loc="upper right")
+ax.text(-1.6, 1.62, f"validation accuracy: {acierto:.0%}", fontsize=18, va="top", color=C["teal"])
+plt.show()
+```
+
+[A single neuron draws a straight boundary: 81 % on validation. The half moons need a curved one.]{.pie}
 
 ::: notes
-P2-23. Needs notebook 1.4. Bridge to Part 3.
+P2-23. Drawn from resultados_1_4.json (w, b and the validation accuracy of notebook 1.4); the chunk checks that the line reproduces the saved accuracy. Bridge to Part 3.
 :::
 
 ## Exercises 2.A–2.C

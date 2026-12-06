@@ -53,8 +53,8 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 
 | # | ID | Slide | Source | Specification |
 |---|---|---|---|---|
-| 17 | **R02** | P2-18 | `resultados_1_4.json` (`costo_lote_completo`, `costo_mini_lote_32`: training cost per epoch, η = 0.5, 15 epochs) | replace the numpy stand-in (`make_s01_r01_minibatch_run.py`, `resultados_s01_minibatch.json`): read the per-epoch curves; full batch gray dashed, mini-batch teal; x axis "epoch" |
-| 18 | **R03** | P2-23 | `resultados_1_4.json` (`w`, `b`, `exactitud_val` = 0.812) | validation moons (`make_moons(640, noise=0.2, random_state=1)`, the split of 1.4) with the line w·x + b = 0; caption gives 81 % |
+| 17 ✓ | **R02** | P2-18 | `resultados_1_4.json` (`costo_lote_completo`, `costo_mini_lote_32`: training cost per epoch, η = 0.5, 15 epochs) | replace the numpy stand-in (`make_s01_r01_minibatch_run.py`, `resultados_s01_minibatch.json`, now used only by the Part 2 pilot deck): read the per-epoch curves; full batch gray dashed, mini-batch teal; x axis "epoch" |
+| 18 ✓ | **R03** | P2-23 | `resultados_1_4.json` (`w`, `b`, `exactitud_val` = 0.812) | validation moons (`make_moons(640, noise=0.2, random_state=1)`, the split of 1.4) with the line w·x + b = 0; caption gives 81 % |
 | 19 | **R04** | P3-15 | `resultados_1_5.json` (validation accuracy: logistic 81 %, 1 unit 84 %, 2 units 83 %, 8 units 98 %) | four panels (logistic, 1, 2, 8 units) with decision regions. The JSON has the accuracies, not the boundaries: `make_s01_r04_widths.py` re-trains with the exact code and seeds of 1.5 and **asserts** the accuracies equal the JSON before drawing; otherwise make 1.5 save the `state_dict`s |
 
 ### v2 figures considered and not used
@@ -76,7 +76,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 6 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 6 scripted figures and 1 from notebook results**. Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -100,10 +100,10 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F20 | P2-09 | slope build; panel outputs s01_f20a_point_panel.svg (P2-11) and s01_f20c_step_panel.svg (P2-10) | done |
 | F31 | P2-16 | W next to its gradient (build) | done |
 | F42 | P2-12 | computational graph: full (P2-12) and backward strip s01_f42s_backward_strip.svg (P2-13) | done |
-| R02 | P2-18 | full batch vs mini-batch, from resultados_1_4.json | pilot (numpy stand-in still drawn) |
+| R02 | P2-18 | full batch vs mini-batch, from resultados_1_4.json | done |
 | F28 | P2-20 | training loop strip; meanwhile the current SVG | pending (queue #9) |
 | F43 | P2-21 | training / validation split; meanwhile the current SVG | pending (queue #10) |
-| R03 | P2-23 | logistic boundary on the moons, from resultados_1_4.json | pending (queue #18) |
+| R03 | P2-23 | logistic boundary on the moons, from resultados_1_4.json | done |
 | F29 | P3-04 | ReLU, sigmoid, tanh | done |
 | F12A | P3-05 | two ReLU components; meanwhile the v2 PNG | pending (queue #11) |
 | F30φ | P3-07 | hidden layer, panel frame | done |
