@@ -16,11 +16,11 @@ Same frames as S01 (`sessions/01_learning/figures/figures.md`): full figure 11 �
 
 | ID | Slide | Scene | Status |
 |---|---|---|---|
-| A02v3 | P3-04 | momentum in a narrow valley, adapted from v2 A02 (`escenas_s02.py`): no baked title, L instead of J, drawn for the figure + panel frame | pending |
+| A02v3 | P3-04 | momentum in a narrow valley, adapted from v2 A02 (`escenas_s02.py`): no baked title, L instead of J, drawn for the figure + panel frame; `s02_a02_momentum_valley_v3.mp4` and its last frame `s02_a02_v3_poster.png`, rendered with `S01_VIDEO=1 manim -qh [-s] escenas_s02_v3.py A02_MomentumValley_v3` | done |
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 18 scripted figures and 0 from notebook results**. Pending figures are dashed placeholders in the deck.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 0 scripted figures and 0 from notebook results**. Pending figures are dashed placeholders in the deck.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -40,36 +40,36 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F36 | P1-13 | what BCEWithLogitsLoss and CrossEntropyLoss expect (strip) — adapt v2 S01 F05E (two rows) | done |
 | R01 | P1-16 | confusion matrix, resultados_2_1.json (full) — from notebook 2.1 | done |
 | F38 | P1-18 | Dataset → DataLoader → batch (full) — new script (v1 2_1 composition) | done |
-| F39 | P2-02 | train / validation / test (full) — adapt S01 F43 | pending |
+| F39 | P2-02 | train / validation / test (full) — adapt S01 F43 | done |
 | R02 | P2-03 | learning curves, resultados_2_2.json (full) — from notebook 2.2 | done |
 | R02b | P2-04 | build 1/3: softmax regression, curves together (full) — from notebooks 2.2, 2.4, 2.3; redraws v2 F13 | done |
 | R02c | P2-04 | build 2/3: wide MLP with dropout, small gap — from notebook 2.4 | done |
 | R02d | P2-04 | build 3/3: wide MLP on 2 000 images, validation turns up — from notebook 2.3 | done |
-| F40a | P2-06 | remedies for overfitting (full) — new script | pending |
+| F40a | P2-06 | remedies for overfitting (full) — new script | done |
 | R03 | P2-07 | early stopping: best epoch 23, patience 10 → 33 (full) — from notebook 2.3 | done |
-| F40 | P2-11 | regularization: three fits of the same noisy points (full) — adapt v2 F14 (plots only) → script | pending |
+| F40 | P2-11 | regularization: three fits of the same noisy points (full) — adapt v2 F14 (plots only) → script | done |
 | R04a | P2-12 | weight norms, none vs weight decay (figure + panel) — from notebook 2.4 | done |
-| F41a | P2-14 | dropout build 1/4: training step t (full) — adapt v2 F15 → script | pending |
-| F41b | P2-14 | dropout build 2/4: step t+1 — adapt v2 F15 | pending |
-| F41c | P2-14 | dropout build 3/4: step t+2 — adapt v2 F15 | pending |
-| F41d | P2-14 | dropout build 4/4: inference, all units — adapt v2 F15 | pending |
+| F41a | P2-14 | dropout build 1/4: training step t (full) — adapt v2 F15 → script | done |
+| F41b | P2-14 | dropout build 2/4: step t+1 — adapt v2 F15 | done |
+| F41c | P2-14 | dropout build 3/4: step t+2 — adapt v2 F15 | done |
+| F41d | P2-14 | dropout build 4/4: inference, all units — adapt v2 F15 | done |
 | F37s | P2-16 | MLP with dropout, layer strip (strip) — new script | done |
 | R04 | P2-19 | validation loss: none / dropout / weight decay (full) — from notebook 2.4 | done |
 | R05 | P3-02 | training loss for η = 0.001 / 0.03 / 1 (full) — from notebook 2.5 | done |
 | R05a | P3-02a | learning-rate search, log axis (full) — from notebook 2.5 | done |
-| F53 | P3-03 | SGD zig-zag in a narrow valley (full) — new script (data of v2 A02) | pending |
-| F42 | P3-05 | adaptive step sizes (full) — new script | pending |
-| F43 | P3-06 | SGD · momentum · Adam on the same valley (full) — adapt v2 F09 → script, RMSProp panel dropped | pending |
-| F44 | P3-09 | η per epoch: constant vs cosine (full) — adapt v2 F10 script | pending |
-| F44s | P3-10 | cosine η per epoch (strip) — adapt v2 F10 script | pending |
+| F53 | P3-03 | SGD zig-zag in a narrow valley (full) — new script (data of v2 A02) | done |
+| F42 | P3-05 | adaptive step sizes (full) — new script | done |
+| F43 | P3-06 | SGD · momentum · Adam on the same valley (full) — adapt v2 F09 → script, RMSProp panel dropped | done |
+| F44 | P3-09 | η per epoch: constant vs cosine (full) — adapt v2 F10 script | done |
+| F44s | P3-10 | cosine η per epoch (strip) — adapt v2 F10 script | done |
 | R06 | P3-12 | optimizers: SGD / momentum / Adam / Adam + cosine (full) — from notebook 2.5 | done |
-| F45 | P3-13 | activations and their derivatives (full) — adapt S01 F29 (redraws v2 F05) | pending |
-| F46 | P3-14 | batch normalization: standardize, then scale and shift (figure + panel) — adapt v2 F11 → script | pending |
-| F47 | P3-15 | gradient size per layer, sigmoid vs ReLU (figure + panel) — redraw v2 F04, real run in the script | pending |
-| F48 | P3-16 | all-zero init vs default (figure + panel) — new script, real run | pending |
+| F45 | P3-13 | activations and their derivatives (full) — adapt S01 F29 (redraws v2 F05) | done |
+| F46 | P3-14 | batch normalization: standardize, then scale and shift (figure + panel) — adapt v2 F11 → script | done |
+| F47 | P3-15 | gradient size per layer, sigmoid vs ReLU (figure + panel) — redraw v2 F04, real run in the script | done |
+| F48 | P3-16 | all-zero init vs default (figure + panel) — new script, real run | done |
 | R07 | P3-17 | overfitting one batch: MLP vs softmax bug (figure + panel) — from notebook 2.6 | done |
-| F49 | P3-18 | diagnosing a training run, five rows (full) — adapt v2 F19 → script | pending |
-| F50 | C-01 | summary: a training recipe (full) — new script | pending |
+| F49 | P3-18 | diagnosing a training run, five rows (full) — adapt v2 F19 → script | done |
+| F50 | C-01 | summary: a training recipe (full) — new script | done |
 
 ## v2 inventory (reference)
 

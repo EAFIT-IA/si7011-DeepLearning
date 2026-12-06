@@ -568,15 +568,7 @@ P2-01.
 ## Training, validation and test sets
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F39 · pending** · `s02_f39_three_sets.svg`
-
-train / validation / test blocks with their roles
-:::
-
-
+![](../figures/s02_f39_three_sets.svg)
 :::
 
 [Train to fit θ, validation to choose (epochs, p, λ), test once at the end to report.]{.pie}
@@ -648,15 +640,7 @@ P2-05, prediction 3. Answer A: more data, smaller gap.
 ## Remedies for overfitting
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F40a · pending** · `s02_f40a_remedies.svg`
-
-remedies for overfitting: more data · smaller model · regularization · early stopping
-:::
-
-
+![](../figures/s02_f40a_remedies.svg)
 :::
 
 [More data, a smaller model, a penalty on the weights, noise in training, or stopping in time. Augmentation: Session 03.]{.pie}
@@ -765,15 +749,7 @@ P2-10.
 ## Regularization
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F40 · pending** · `s02_f40_regularization.svg`
-
-three fits of the same noisy points: no penalty, moderate, too strong
-:::
-
-
+![](../figures/s02_f40_regularization.svg)
 :::
 
 [A penalty on large weights prefers smoother functions: too little fits the noise, too much fits nothing.]{.pie}
@@ -839,45 +815,13 @@ P2-13. For Adam, use AdamW (P3-07).
 ## Dropout
 
 ::: {.lienzo .r-stack}
+![](../figures/s02_f41a_step1.svg)
 
+![](../figures/s02_f41b_step2.svg){.fragment fragment-index=1}
 
-::: {.pendiente}
-**Figure S02-F41a · pending** · `s02_f41a_step1.svg`
+![](../figures/s02_f41c_step3.svg){.fragment fragment-index=2}
 
-dropout, training step t: some units switched off
-:::
-
-
-
-
-
-::: {.pendiente .fragment fragment-index=1}
-**Figure S02-F41b · pending** · `s02_f41b_step2.svg`
-
-training step t+1: other units off
-:::
-
-
-
-
-
-::: {.pendiente .fragment fragment-index=2}
-**Figure S02-F41c · pending** · `s02_f41c_step3.svg`
-
-training step t+2
-:::
-
-
-
-
-
-::: {.pendiente .fragment fragment-index=3}
-**Figure S02-F41d · pending** · `s02_f41d_inference.svg`
-
-inference: all units on
-:::
-
-
+![](../figures/s02_f41d_inference.svg){.fragment fragment-index=3}
 :::
 
 [In training, each step switches off a random half of the units; no unit can rely on another. At inference all are on.]{.pie}
@@ -1082,15 +1026,7 @@ P3-02a. Notebook 2.5, section 8: 7 values × 3 epochs. Best at 0.1; at 1 it brea
 ## Gradient descent in a narrow valley
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F53 · pending** · `s02_f53_sgd_valley.svg`
-
-SGD zig-zags across a narrow valley (from the A02 data)
-:::
-
-
+![](../figures/s02_f53_sgd_valley.svg)
 :::
 
 [When the cost is steep in one direction and flat in another, SGD zig-zags across and crawls along.]{.pie}
@@ -1135,15 +1071,7 @@ P3-04, equation 4. β = 0.9 is the usual value. Notebook 2.5 checks two steps by
 ## Adaptive learning rates
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F42 · pending** · `s02_f42_adaptive_steps.svg`
-
-two parameters with very different gradient sizes get steps of similar size
-:::
-
-
+![](../figures/s02_f42_adaptive_steps.svg)
 :::
 
 [Divide each step by the recent size of that parameter's gradient: every parameter moves at a similar pace (RMSProp).]{.pie}
@@ -1155,15 +1083,7 @@ P3-05. Named: RMSProp is Adam's second half. No formula.
 ## Adam
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F43 · pending** · `s02_f43_optimizer_paths.svg`
-
-SGD · momentum · Adam trajectories on the same narrow valley
-:::
-
-
+![](../figures/s02_f43_optimizer_paths.svg)
 :::
 
 [Adam combines momentum with a step size per parameter; η = 10⁻³ is a good default.]{.pie}
@@ -1234,15 +1154,7 @@ P3-08, prediction 5. Real run: SGD 0.49, momentum 0.42, Adam 0.42 — momentum a
 ## Learning-rate schedules
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F44 · pending** · `s02_f44_schedules.svg`
-
-η per epoch: constant (gray dashed) vs cosine (teal)
-:::
-
-
+![](../figures/s02_f44_schedules.svg)
 :::
 
 [Large steps early to move fast, small steps late to settle. Transformers add a short warmup first (exercise 3.A).]{.pie}
@@ -1264,15 +1176,7 @@ for epoch in range(epochs):
 :::
 
 ::: {}
-
-
-::: {.pendiente}
-**Figure S02-F44s · pending** · `s02_f44s_schedules_strip.svg`
-
-strip: cosine η per epoch
-:::
-
-
+![](../figures/s02_f44s_schedules_strip.svg)
 :::
 ::::
 
@@ -1325,15 +1229,7 @@ P3-12. Notebook 2.5. Final validation loss: SGD 0.49, momentum 0.42, Adam 0.42, 
 ## Choice of activation function
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F45 · pending** · `s02_f45_activations.svg`
-
-sigmoid, tanh, ReLU with their derivatives; saturation shaded
-:::
-
-
+![](../figures/s02_f45_activations.svg)
 :::
 
 [Sigmoid and tanh flatten out, and their slope vanishes there; ReLU keeps slope 1. Use ReLU in hidden layers; GELU in Transformers (S06).]{.pie}
@@ -1346,15 +1242,7 @@ P3-13. The output layer has no activation: the loss applies softmax. S01 exercis
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F46 · pending** · `s02_f46_batchnorm.svg`
-
-per feature over the batch: standardize, then scale and shift
-:::
-
-
+![](../figures/s02_f46_batchnorm.svg)
 :::
 
 ::: {.panel}
@@ -1378,15 +1266,7 @@ P3-14. One slide; details → Further reading. Exercise 3.C: plain SGD goes from
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F47 · pending** · `s02_f47_gradient_depth.svg`
-
-gradient size per layer, 8-layer MLP, sigmoid vs ReLU (real run)
-:::
-
-
+![](../figures/s02_f47_gradient_depth.svg)
 :::
 
 ::: {.panel}
@@ -1410,15 +1290,7 @@ P3-15. Named, not taught: not in Part A. Link on Further reading.
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F48 · pending** · `s02_f48_zero_init.svg`
-
-training loss, all-zero weights vs PyTorch default (real run)
-:::
-
-
+![](../figures/s02_f48_zero_init.svg)
 :::
 
 ::: {.panel}
@@ -1462,15 +1334,7 @@ P3-17. Notebook 2.6: the healthy MLP reaches 0.0005 on 64 examples; with the ext
 ## Diagnosing a training run
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F49 · pending** · `s02_f49_diagnostics.svg`
-
-symptom → what to check → what to try, five rows
-:::
-
-
+![](../figures/s02_f49_diagnostics.svg)
 :::
 
 [Read the symptom, measure, then change one thing at a time.]{.pie}
@@ -1573,15 +1437,7 @@ P3-21. 3.A and 3.B are adapted from Raschka & Lightning AI, Deep Learning Fundam
 ## Summary: a training recipe
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F50 · pending** · `s02_f50_recipe.svg`
-
-data → model → loss → optimizer → checks → best checkpoint → prediction
-:::
-
-
+![](../figures/s02_f50_recipe.svg)
 :::
 
 [Prepare the data, pick a model and a loss, train with Adam and a schedule, check first, keep the best, then predict.]{.pie}

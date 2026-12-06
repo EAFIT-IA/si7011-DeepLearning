@@ -10,7 +10,7 @@ from pathlib import Path
 
 REPO = "EAFIT-IA/si7011-DeepLearning"
 NB = "sessions/02_deep_training/notebooks"
-FIGDIR = Path(sys.argv[1]).resolve().parent.parent / "figures"
+FIGDIR = Path(__file__).resolve().parents[2] / "sessions/02_deep_training/figures"
 out = []
 
 
