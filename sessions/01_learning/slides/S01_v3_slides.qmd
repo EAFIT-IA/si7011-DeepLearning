@@ -472,11 +472,7 @@ P2-07, equation 6. In PyTorch, the loss returned for a batch is already this ave
 
 ## The cost as a function of the parameters
 
-::: {.pendiente}
-**Figure S01-F27 · pending**
-
-Toy data, logistic regression: the cost as a function of one weight (curve), and as a function of (w, b) (level curves).
-:::
+![](../figures/s01_f27_loss_landscape.svg){height="480" fig-align="center"}
 
 [Each choice of the parameters gives one value of the cost; training looks for the lowest point.]{.pie}
 

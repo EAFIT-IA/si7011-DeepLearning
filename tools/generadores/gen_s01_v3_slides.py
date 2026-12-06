@@ -325,8 +325,7 @@ add("## The cost function\n\n" + eq(r"L(\theta) = \frac{1}{n}\sum_{i=1}^{n}\text
 [The cost is a single number for every choice of the parameters; training means making it small.]{.pie}
 ''' + notes("P2-07, equation 6. In PyTorch, the loss returned for a batch is already this average."))
 
-add("## The cost as a function of the parameters\n\n" + pending("F27",
-    "Toy data, logistic regression: the cost as a function of one weight (curve), and as a function of (w, b) (level curves).",
+add("## The cost as a function of the parameters\n\n" + fig("s01_f27_loss_landscape.svg", 480,
     "Each choice of the parameters gives one value of the cost; training looks for the lowest point.",
     "P2-08."))
 
