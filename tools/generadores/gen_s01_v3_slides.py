@@ -243,8 +243,7 @@ add("## Dimensions of a layer\n\n" + fig("s01_f38_layer_dimensions.svg", 480,
     "W has one row per neuron (m) and one column per input (d).",
     "P1-15. The shapes students will print in notebook 1.2."))
 
-add("## Processing a batch\n\n" + pending("F39",
-    "X (n × d) times Wᵀ (d × m) plus b gives Z (n × m): one row per example, one column per neuron. Row k of X highlighted with row k of Z.",
+add("## Processing a batch\n\n" + fig("s01_f39_batch.svg", 410,
     note="P1-16, equation 3. PyTorch puts the batch first, hence X Wᵀ.") + "\n" + eq(r"Z = X\,W^{\top} + \mathbf{b}"))
 
 add('''## The linear layer in PyTorch

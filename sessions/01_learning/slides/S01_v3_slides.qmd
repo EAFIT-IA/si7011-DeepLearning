@@ -275,11 +275,7 @@ P1-15. The shapes students will print in notebook 1.2.
 
 ## Processing a batch
 
-::: {.pendiente}
-**Figure S01-F39 · pending**
-
-X (n × d) times Wᵀ (d × m) plus b gives Z (n × m): one row per example, one column per neuron. Row k of X highlighted with row k of Z.
-:::
+![](../figures/s01_f39_batch.svg){height="410" fig-align="center"}
 
 ::: notes
 P1-16, equation 3. PyTorch puts the batch first, hence X Wᵀ.
