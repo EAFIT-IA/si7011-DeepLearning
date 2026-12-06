@@ -6,7 +6,7 @@
 
 Instructor planning document for v3 (rules in `CLAUDE.md`, course map in `v3_plan.md`, look in `style_guide.md`). It fixes the deck, the figures and animations, and the notebooks before anything is built. Folder: `sessions/01_learning/` (v2 material stays there as reference until v3 is merged).
 
-**Status: built (2026-12-06).** Deck, notebooks, exercises, figures and animations done and committed on `main`; pending only the tablet check of the PDF (§8.1) and how to collect the exit question (§8.5). Earlier revisions:
+**Status: built (2026-12-06).** Deck, notebooks, exercises, figures and animations done and committed on `main`; pending only how to collect the exit question (§8.5). Earlier revisions:
 - Rev. 2: S01 opens with one neuron (weights and bias), goes to a layer (w·x → W x, each row of W is a neuron), then cost, loop and gradients. Perceptron dropped.
 - Rev. 3: a 4-hour session needs more than 40 slides. **~2 h lecture + ~2 h practice, 70 slides, 6 worked notebooks + 3 exercise notebooks** (solutions public). Density rules unchanged: one idea per slide, ≤ 25 words, ≤ 8 equations.
 - Rev. 4: notebooks follow the v1 notebooks (same numbered skeleton, short cells, models built step by step, ≤ ~250 lines) and the exercises follow v1's format: **2–3 tiny exercises per part**, each changing one thing in a worked notebook. Perceptron stays out (instructor's decision).
@@ -288,13 +288,13 @@ Attribution line also in 1.1 and 1.2 (structure and toy data come from Raschka's
 2. **S01 row and notebooks:** spine one neuron → layer → logistic regression → MLP; perceptron dropped; notebooks 1.1–1.6 and exercises 1.A–3.C as in §6.
 3. **1.4 *Tu turno* of rev. 1** (multiclass tabular exercise) moved to S02 2.1 — multiclass needs softmax. *To confirm.*
 4. **§4b:** the two S01 *Para leer más* rows.
-5. **§8 Slide tool:** pilot built; waiting for the tablet check.
+5. **§8 Slide tool:** decided — Quarto, presented as HTML from the PC with a pen digitizer (2026-12-06).
 
 ---
 
 ## 8. Open questions for S01
 
-1. **Marp or Quarto** — the pilot and Part 1 are in Quarto. Check `S01_part2_pilot.pdf` and `S01_v3_slides.pdf` on the tablet.
+1. ~~**Marp or Quarto**~~ — resolved 2026-12-06: Quarto; the deck is presented as HTML with a pen digitizer and the chalkboard, the PDF is the handout.
 2. **Multiclass tabular exercise** in S02 (§7.3).
 3. **Exercise datasets:** toy data, XOR and banknotes (v1 files, copied to `data/`), breast cancer (scikit-learn) — fine, or a dataset closer to the students' fields for 3.C?
 4. **License of the Raschka material:** the `dl-fundamentals` README states none; adapted notebooks carry an attribution line. Ask Lightning AI if the course will be published beyond the class?

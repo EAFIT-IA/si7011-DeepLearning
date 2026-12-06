@@ -2,7 +2,31 @@
 
 Not for students. Production notes that used to live in the session READMEs.
 
-## Rendering the slides
+## v3 decks (Quarto): render and present
+
+v3 decks are Quarto (decided 2026-12-06). Edit the generator, never the `.qmd`, then render from the repository root:
+
+```bash
+python tools/generadores/gen_s01_v3_slides.py sessions/01_learning/slides/S01_v3_slides.qmd
+QUARTO_PYTHON=<python with jupyter, matplotlib, sklearn> quarto render sessions/01_learning/slides/S01_v3_slides.qmd
+python tools/quarto_pdf.py sessions/01_learning/slides/S01_v3_slides.html   # PDF handout, one page per fragment
+```
+
+**Presenting:** open `S01_v3_slides.html` in Chrome from the repository (it finds the figures and the MP4s through `../figures/`), press `F` for full screen. With the pen digitizer:
+
+| Key | What it does |
+|---|---|
+| `C` | draw over the current slide (the drawing stays with that slide) |
+| `B` | open a blank board, for a worked example |
+| `X` / `Y` | next / previous pen colour |
+| `Delete` | clear the drawing of this slide |
+| `Backspace` | erase all drawings in the deck |
+| `D` | download the drawings (to keep a board for later) |
+| `S` | speaker view with the notes (slide IDs and what to say) |
+
+The PDF is the handout and the backup; each animation appears there as its last frame.
+
+## Rendering the v2 slides (Marp)
 
 Run from the repository root. Keep `figures/` beside `slides/`: the HTML and PDF use relative paths for figures, video posters and MP4 files, and `--html` enables the video elements.
 

@@ -20,6 +20,8 @@ format:
     pdf-max-pages-per-slide: 8
     highlight-style: github
     code-line-numbers: false
+    chalkboard:
+      buttons: false
 execute:
   echo: false
 jupyter: python3
