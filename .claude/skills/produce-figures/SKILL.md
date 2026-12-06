@@ -1,0 +1,76 @@
+---
+name: produce-figures
+description: Complete pending SI7011 v3 session figures in a batch, with reproducible source, mathematical and visual QA, slide integration and consolidated review. Use for production, not for redesigning completed figures.
+---
+
+# Batch figure production
+
+Read CLAUDE.md, course/style_guide.md, course/plans/v3_plan.md,
+the requested session plan and tools/FIGURE_WORKFLOW.md from repository root.
+Default to the explicitly requested session; if none is specified, use the
+session whose inventory and plan the user is actively working on. Never
+invent a plan for a session without an approved v3 plan.
+
+## Preflight
+
+1. Inspect git status, current branch, remote and upstream. Never discard or
+   stash another agent's changes without permission. Fetch remote v3-plan;
+   fast-forward a clean working branch only when appropriate. Do not force
+   push, rebase shared history or modify main. If working on a separate
+   explicitly requested branch, preserve it.
+2. Locate sessions/0X_*/figures/figures.md and the actual v3 deck and generator.
+   Run the validators in the workflow guide. Use the v3 inventory (not legacy
+   v2 "pending production") and reconcile placeholder IDs with actual assets,
+   existing source scripts and slide references. An existing candidate file
+   may need integration rather than regeneration; inspect it first.
+3. Build a queue of only genuinely pending entries, in slide order. Include
+   entries with provisional code or reused visuals (e.g. S01 F28, F30φ),
+   even if there is no dashed placeholder. Keep a separate queue of
+   notebook-dependent results and mark any missing prerequisites as blocked.
+   A pilot is not an experimental result. A completed entry is not work.
+
+## Per-figure loop
+
+- Read the exact specification, adjacent slides and shared notation. Reuse
+  the same neuron/layer/architecture primitives and v1/v2 assets where they
+  already meet the new spec. Adapt only what is necessary.
+- Select the tool based on content: NumPy/Matplotlib for exact curves and
+  numeric examples; programmatic SVG/Matplotlib (or Graphviz where suitable)
+  for diagrams; Manim only when motion is the concept; actual notebook runs
+  for experiment results. Use an image generator only if the session plan
+  calls for an illustrative image and the tool is available; otherwise mark
+  that task blocked. S01 v3 explicitly uses no image-generator figures.
+- Create reproducible source and final assets next to the session inventory.
+  Use shared palette and drawing helpers, fixed seeds, 11 × 5.5 in white
+  canvas, English labels, course notation, readable typography, no title
+  duplicating the slide heading. Preserve frame sizes and axes across builds.
+  Use the approved experiment's actual saved results, and record provenance.
+- Run the source from the repo root, check mathematics (assertions, shapes,
+  numerical values and edge cases) and render each output to a preview.
+  Inspect each preview at slide size; correct overlaps, cropping, unreadable
+  text, misleading colors or arrows. Automated file checks are not a
+  substitute for visual or semantic inspection. If vision is unavailable,
+  state that manual review is required; do not claim visual validation.
+- Edit the slide generator, not just the generated QMD; preserve caption,
+  notes, equations and fragment sequence. Regenerate QMD using the session's
+  documented command. Mark the inventory entry done only after assets,
+  source and slide integration exist; update pending counts and notes.
+- Run preflight/validators again. If possible render the slide/deck with
+  Quarto; inspect the affected slides, including PDF fragment pages.
+- Review git diff and stage only the current figure and its integration.
+  Commit with the figure ID and concise message. If pushing is authorized,
+  fetch before pushing, use normal fast-forward pushes, and reconcile a
+  non-fast-forward conflict without overwriting anyone else's work. Refresh
+  the queue from the new branch state. Continue without asking for approval.
+  If a figure is blocked, record the reason and continue.
+
+## Final review
+
+After completing all feasible figures, regenerate the full deck and PDF
+using the course's Quarto export tool, if installed. Generate contact sheets
+from the actual referenced still assets (or only the figures changed during
+the batch). Validate all references and report pending entries, pilots,
+notebook prerequisites, commits, and any render or visual-QA limitations.
+Do not mark the batch complete or claim PDF export if prerequisites failed.
+Only use strict validation when all intended pending work has been completed.
+Do not commit large temporary preview or contact-sheet files unless requested.
