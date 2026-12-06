@@ -772,11 +772,7 @@ P3-01.
 
 ## The XOR problem
 
-::: {.pendiente}
-**Figure S01-F44 · pending**
-
-The four XOR points (0,0), (1,1) in one class and (0,1), (1,0) in the other; two candidate lines, each misclassifying a point.
-:::
+![](../figures/s01_f44_xor.svg){height="455" fig-align="center"}
 
 [No straight line separates the XOR classes (Minsky & Papert, 1969).]{.pie}
 

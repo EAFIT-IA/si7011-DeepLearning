@@ -471,8 +471,7 @@ add("## Exercises 2.A–2.C\n\n" + exercises([
 add(divider(3, "Nonlinear models", "one neuron learns a straight boundary with gradient descent.",
             "curved boundaries, and a trained model ready to use.", "P3-01."))
 
-add("## The XOR problem\n\n" + pending("F44",
-    "The four XOR points (0,0), (1,1) in one class and (0,1), (1,0) in the other; two candidate lines, each misclassifying a point.",
+add("## The XOR problem\n\n" + fig("s01_f44_xor.svg", 455,
     "No straight line separates the XOR classes (Minsky & Papert, 1969).",
     "P3-02. The same limit seen on the half moons in P2-23."))
 
