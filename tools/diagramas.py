@@ -15,9 +15,19 @@ from tools.paleta import C, usar_estilo
 R_NODO = 0.36
 
 
-def lienzo(ancho=11, alto=5.5):
+def lienzo(ancho=11, alto=5.5, completo=False):
+    """Lienzo en coordenadas de pulgadas (1 unidad = 1 in).
+
+    completo=True: los ejes cubren toda la figura, así el dibujo llena el lienzo cuando se guarda
+    sin recorte (savefig.bbox = None). Úsalo en figuras nuevas (style_guide §4: dibujar para el marco).
+    Por defecto los ejes tienen los márgenes de matplotlib; las figuras ya hechas dependen de eso.
+    """
     usar_estilo()
-    fig, ax = plt.subplots(figsize=(ancho, alto))
+    if completo:
+        fig = plt.figure(figsize=(ancho, alto))
+        ax = fig.add_axes([0, 0, 1, 1])
+    else:
+        fig, ax = plt.subplots(figsize=(ancho, alto))
     ax.set_xlim(0, ancho)
     ax.set_ylim(0, alto)
     ax.set_aspect("equal")

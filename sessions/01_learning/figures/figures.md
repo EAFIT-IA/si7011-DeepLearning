@@ -22,6 +22,8 @@ Each layout gives a figure a frame. Draw the figure **for its frame**: canvas wi
 | Prediction (left) | ~630 × 480 | 7 × 5.5 in |
 | Practice-card thumbnail | ~500 × 210 | reuse the slide figure; no new file |
 
+Diagrams drawn with `tools/diagramas.lienzo()` and saved without cropping must use `lienzo(..., completo=True)`: by default the axes keep matplotlib's subplot margins, which left an empty border around F28, F31, F42, F43, F45 and F46.
+
 ### Pending production
 
 In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt** (keep the composition, change what fails), **redraw** (new composition). *Start from* is the file or script the work begins with. Mark an entry done only when the asset, its script and the deck integration exist.
@@ -36,7 +38,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 | 4 ✓ | **F26 a–c** | P2-02 (figure + panel, build) | text 9.5–12 px | adapt | `make_s01_f26_sigmoid_build.py` | re-export the three steps at 7.5 × 5.5 with axis labels and annotations ≥ 16 pt; same axes ranges in the three steps |
 | 5 ✓ | **F05B** | P2-05 (figure + panel) | v2 hand-written SVG with a title baked in; small in the panel | adapt → script | `s01_f05b_binary_cross_entropy_curves.svg` (composition) | new `make_s01_f05b_bce.py`, 7.5 × 5.5: the two curves (y = 1 blue, y = 0 orange) on two small axes or one shared axis, labels "true label y = 1 / y = 0", **no title**; the equation stays in the panel |
 | 6 ✓ | **F20 a, c** | P2-10 (figure + panel), P2-11 (prediction) | text 10–11 px in those frames (fine at P2-09) | adapt | `make_s01_f20_slope_build.py` | add 7.5 × 5.5 outputs `s01_f20c_step_panel.svg` and `s01_f20a_point_panel.svg`; the full-width build of P2-09 stays |
-| 7 | **F31** | P2-16 (full, build ×4) | content 36 % of the canvas | adapt | `make_s01_f31_gradient_rows.py` | the same four steps with W and W.grad drawn ~1.6× larger, filling the canvas; row highlight unchanged |
+| 7 ✓ | **F31** | P2-16 (full, build ×4) | content 36 % of the canvas | adapt | `make_s01_f31_gradient_rows.py` | the same four steps with W and W.grad drawn ~1.6× larger, filling the canvas; row highlight unchanged |
 | 8 | **F42** | P2-12 (full), P2-13 (strip) | content 44 %; 11 px in the strip | redraw | `make_s01_f42_graph.py` (numbers, nodes) | forward: the same graph (x = 2, w = 1, b = −2 → z = 0 → ŷ = 0.5 → L ≈ 0.69, y = 1) with boxes and text ~1.5× larger spread over the canvas; backward: a strip `s01_f42s_backward_strip.svg` (11 × 2.8) with ∂L/∂(value) under each node and `w.grad = −1` highlighted. Not v2 F14/F15: they use δ, z₁/a₁ and no numbers |
 | 9 | **F28** | P2-20 (strip), practice 1.4 | content 41 %; 10–14 px in the strip | adapt v2 | v2 `s01_f01_learning_loop.svg` (composition) + `make_s01_f28_training_loop.py` | strip 11 × 2.8: four coloured stage boxes in a row, each with its PyTorch call — 1 forward `modelo(x)` · 2 cost `binary_cross_entropy_with_logits` · 3 backward `perdida.backward()` · 4 update `optimizador.step()` — and a return arrow "next batch". v3 notation only: L, ∂L/∂w, η (no g, θ′, ∇, J) |
 | 10 | **F43** | P2-21 (full) | content 41 % | redraw | `make_s01_f43_data_split.py` | the numbers of notebook 1.4: 640 examples → 512 training / 128 validation (a bar split 80 / 20); training → "fit W and b"; validation → "accuracy: 81 %". Not v2 F02 (image generator) |
@@ -74,7 +76,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 8 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 7 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -95,8 +97,8 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F41 | P2-04 | accuracy staircase | done |
 | F05B | P2-05 | BCE curves, panel frame (s01_f05b_bce.svg; v2 file kept for the v2 deck) | done |
 | F27 | P2-08 | cost vs parameters | done |
-| F20 | P2-09 | slope build; panel outputs for P2-10, P2-11 meanwhile the full ones | done |
-| F31 | P2-16 | W next to its gradient (build); meanwhile the current SVGs | pending (queue #7) |
+| F20 | P2-09 | slope build; panel outputs s01_f20a_point_panel.svg (P2-11) and s01_f20c_step_panel.svg (P2-10) | done |
+| F31 | P2-16 | W next to its gradient (build) | done |
 | F42 | P2-12 | computational graph, full and strip; meanwhile the current SVGs | pending (queue #8) |
 | R02 | P2-18 | full batch vs mini-batch, from resultados_1_4.json | pilot (numpy stand-in still drawn) |
 | F28 | P2-20 | training loop strip; meanwhile the current SVG | pending (queue #9) |
