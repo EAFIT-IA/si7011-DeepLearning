@@ -45,7 +45,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 | 11 ✓ | **F12A** | P3-05 (full) | v2 PNG, no script, small axis text | redraw (same composition) | `s01_f12_two_relu_components.png` | `make_s01_f12_relu_components.py`: the same three panels (r₁, r₂, their sum), ≥ 16 pt, SVG output |
 | 12 ✓ | **F30φ** | P3-07 (figure + panel) | content 38 % | adapt | `make_s01_f30phi_hidden.py` (from F30) | 7.5 × 5.5: the F30 layer with a φ box on each output, filling the canvas; same drawing as F30 (style_guide §4: the same object drawn the same way) |
 | 13 ✓ | **F45** | P3-08 (full), practice 1.5 | content 39 % | redraw | F30 primitives (`tools/diagramas.py`) | 2 inputs → 8 hidden units (all 8 drawn) → 1 output, with W₁ (8 × 2), b₁ (8), W₂ (1 × 8), b₂ (1) under each layer and the count 24 + 9 = 33 large. Not v2 F13 / F11A (other style, no shapes) |
-| 14 | **F46** | P3-16 (full), practice 1.6 | content 38 % | adapt v2 | v2 `s01_f04_training_vs_inference.svg` (composition) | two columns like F04 — *training* (data → model → cost → backward / update, looping) and *prediction* (new x → `preparar` → model → σ → class) — joined by the saved files `mlp.pt` and `preparacion.pt` in the middle. Replace ∇θL with "gradients"; colours by role |
+| 14 ✓ | **F46** | P3-16 (full), practice 1.6 | content 38 % | adapt v2 | v2 `s01_f04_training_vs_inference.svg` (composition) | two columns like F04 — *training* (data → model → cost → backward / update, looping) and *prediction* (new x → `preparar` → model → σ → class) — joined by the saved files `mlp.pt` and `preparacion.pt` in the middle. Replace ∇θL with "gradients"; colours by role |
 | 15 | **F01** | C-01 (full) | content 53 %; v2 notation (g, θ′, ∇θL) | adapt → script | v2 `s01_f01_learning_loop.svg` | `make_s01_f01_learning_loop.py`: the same loop (forward → loss → backward → update) larger; labels: ŷ, L, "gradient ∂L/∂θ", θ ← θ − η ∂L/∂θ; colours by role (style_guide §3) |
 | 16 ✓ | **F23 b, c** | P1-09 (two panels) | text 13.6 px, just under | adapt | `make_s01_f23_weights_bias.py` | re-export b and c at 6 × 5.5 with labels ≥ 16 pt; same axes in both |
 
@@ -76,7 +76,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 2 scripted figures and 1 from notebook results**. Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 1 scripted figures and 1 from notebook results**. Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -110,7 +110,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F44 | P3-02 | the XOR problem | done |
 | F45 | P3-08 | MLP 2 → 8 → 1 with shapes | done |
 | R04 | P3-15 | boundaries for 1, 2, 8 units, from resultados_1_5.json | pending (queue #19) |
-| F46 | P3-16 | from training to prediction; meanwhile the current SVG | pending (queue #14) |
+| F46 | P3-16 | from training to prediction | done |
 | F01 | C-01 | the learning loop; meanwhile the v2 SVG | pending (queue #15) |
 
 Each figure has its `make_s01_fYY_*.py` next to it (F01, F05B and F12A get theirs in this queue).
