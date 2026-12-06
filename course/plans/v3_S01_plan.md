@@ -25,7 +25,7 @@ S01 is the first session, so no earlier session promises it anything. The table 
 | S02 Part 2–3 (curves, optimizers, schedulers) | the PyTorch loop, mini-batches and epochs, η as the step size, a validation split | P2-10 … P2-22, notebook 1.4 (`entrenar_epoca`) |
 | S02 Part 3 (choosing an activation) | ReLU, sigmoid and tanh exist and look different; the *choice* between them is S02's | P3-05 shows the shapes only |
 | S02 named topics (vanishing gradients, initialization) | backprop is a signal that flows back through the layers; weights start somewhere and training moves them | P3-14; notebooks 1.1–1.2 set weights by hand, 1.4–1.6 use PyTorch's default init |
-| S03 (images as tensors), S03–S06 (layer shapes) | tensors and shapes; a layer is W x + b with W of shape (out, in); a batch is X Wᵀ + b | P1-04, P1-13 … P1-20, notebooks 1.1–1.2 |
+| S03 (images as tensors), S03–S06 (layer shapes) | tensors and shapes; a layer is W x + b with W of shape (out, in); a batch is X Wᵀ + b | P1-04, P1-13 … P1-19, notebooks 1.1–1.2 |
 | S05 named topic (BPTT) | the backprop picture | P3-14 |
 | S02–S06 notebooks | "the same loop as session 01"; save → load → predict | notebook 1.4 defines the loop; 1.6 the end of the pipeline |
 | S02–S06 notebooks | standardize with the training mean and std only; save the preparation with the model | exercise 2.B; notebooks 1.5–1.6 (`preparar`, `preparacion.pt`) |
@@ -87,7 +87,7 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | P1-17 | The linear layer in PyTorch | `nn.Linear(3, 4)` applied to a batch of 5 examples → shape (5, 4) | | code |
 | P1-18 | **P** Parameters of a linear layer | `nn.Linear(3, 4)`: 7, 12 or 16? | | ✓ built |
 | P1-19 | ★ Guided practice 1.2 · The linear layer · 12 min | | | |
-| P1-20 ✓ | Parameter count of `nn.Linear` | `weight.shape == (4, 3)`, 16 parameters | | code |
+| ~~P1-20~~ | ~~Parameter count of `nn.Linear`~~ | **cut (2026-12-06):** it revealed the answer to P1-18 on the next slide; notebook 1.2 prints `weight.shape` and the 16 | | |
 | P1-21 | ✎ Exercises 1.A–1.C · 15 min | one line each: random weights · a layer by hand · counting parameters | | |
 
 ### Part 2 · Learning by gradient descent (24) · ~80 min
@@ -138,8 +138,10 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | P3-09 | The multilayer perceptron in PyTorch | `nn.Sequential(nn.Linear(2, 8), nn.ReLU(), nn.Linear(8, 1))` | | code |
 | P3-10 | **P** Width of the hidden layer | how many hidden units does the half moon need: 1, 2 or 8? | | — |
 | P3-11 | Hidden representations | E6: the hidden layer bends the space until a line separates the classes | | E6 |
-| P3-12 | Successive transformations of the input space | E8: each layer of a deeper network bends the space again | | E8 (restored) |
+| ~~P3-12~~ | ~~Successive transformations of the input space~~ | **cut (2026-12-06)** to make room for P3-13a/b; E6 carries the idea | | |
+| P3-13a | The computational graph of an MLP | the full graph of the 2 → 8 → 1 MLP: tensors with shapes, W₁ b₁ W₂ b₂ and y as inputs, as F42 for one neuron; the forward pass stores every tensor | | new F47 |
 | P3-13 | Backpropagation | E10: values forward, the error signal backward; `backward()` fills a gradient for every W | | E10 (relabel) |
+| P3-13b | Layers as building blocks | one layer: forward input → output, backward ∂L/∂output → ∂L/∂input + W.grad, b.grad; the MLP as blocks in a row with the factor each applies (× Wᵀ, × 1 where z > 0) | | new F48 |
 | P3-14 | ★ Guided practice 1.5 · MLP on XOR and the half moons · 12 min | | | |
 | P3-15 | Effect of hidden-layer width | boundaries and validation accuracy for 1, 2 and 8 units | | R04 |
 | P3-16 | From training to prediction | the pipeline: data → training → saved model → prediction on new inputs | | new F46 |
@@ -155,7 +157,7 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | C-02 | Exit question | *Why can a single neuron not separate the half moons, and what changes with a hidden layer?* | |
 | C-03 | Further reading (*Para leer más*) | links §5 | |
 
-**Count:** 3 + 21 + 24 + 19 + 3 = **70 slides**; 5 predictions (P1-11, P1-18, P2-11, P2-19, P3-10); 6 guided practices; 9 small exercises in 3 exercise slides. In the PDF, with build steps as pages, roughly 110–120 pages.
+**Count:** 3 + 20 + 24 + 20 + 3 = **70 slides** (rev. 2026-12-06: −P1-20, −P3-12, +P3-13a, +P3-13b); 5 predictions (P1-11, P1-18, P2-11, P2-19, P3-10); 6 guided practices; 9 small exercises in 3 exercise slides. In the PDF, with build steps as pages, roughly 110–120 pages.
 
 ---
 
@@ -172,12 +174,12 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | E5 Activacion | P3-03 | first part only; the ReLU vs sigmoid ending → F29 still |
 | E6 TransformacionEspacio | P3-11 | as is |
 | E7 AproximacionReLU | P3-06 | as is |
-| E8 CapasTransformanEspacio | P3-12 | **restored** (room in the 70-slide deck) |
+| E8 CapasTransformanEspacio | — | **cut again** (2026-12-06): P3-12 gave its place to P3-13a/b; rendered v3 file kept |
 | E9 EjemploActivaciones | **cut** | |
 | E10 GrafoForwardBackward | P3-13 | relabel: no δ, no ∇L |
 | E11 PerillasGradiente | **cut** | P2-16 and P2-17 cover it |
 
-Eight animations. In the PDF each one shows its poster without player controls; the video plays from the PC.
+Seven animations in the deck. In the PDF each one shows its poster without player controls; the video plays from the PC.
 
 ### Static figures
 

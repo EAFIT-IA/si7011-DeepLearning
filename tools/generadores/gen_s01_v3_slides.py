@@ -354,7 +354,7 @@ add("## Parameters of a linear layer {.prediccion}\n\n" + prediction(
     "How many numbers does it learn?", ["7", "12", "16"],
     "Write down your answer. You will check it in notebook 1.2.",
     setup="`nn.Linear(3, 4)`\n\na layer with **3 inputs** and **4 neurons**") + notes(
-    "P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not reveal."))
+    "P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not reveal: notebook 1.2 prints weight.shape (4, 3) and the 16."))
 
 add("## Guided practice 1.2 · The linear layer {.practica}\n\n" + practice(
     "1.2", "La capa lineal", 12,
@@ -363,25 +363,6 @@ add("## Guided practice 1.2 · The linear layer {.practica}\n\n" + practice(
      "A batch: print `X.shape`, `W.T.shape`, `Z.shape`.",
      "Check your answer to the prediction: the parameters of `nn.Linear(3, 4)`."],
     "sesion_01_2_capa.ipynb", "s01_f30e_all.svg") + notes("P1-19."))
-
-add("## Parameter count of `nn.Linear`\n\n" + code_panel('''
-capa = nn.Linear(3, 4)       # 3 inputs, 4 neurons
-
-capa.weight.shape            # torch.Size([4, 3])
-capa.bias.shape              # torch.Size([4])
-
-sum(p.numel() for p in capa.parameters())
-''', '''
-[weights]{.rotulo}
-4 × 3 = 12 — one row per neuron
-
-[biases]{.rotulo}
-4 — one per neuron
-
-::: {.fragment .cifra}
-16
-:::
-''', "Training adjusts these 16 parameters (Part 2).", "P1-20, answers P1-18."))
 
 add("## Exercises 1.A–1.C\n\n" + exercises([
     ("1.A", "Random weights", "1A_pesos_aleatorios", "1.1",
@@ -681,13 +662,17 @@ add("## Hidden representations\n\n" + video("E6_TransformacionEspacio_v3.mp4", "
     "The hidden layer bends the input space until a straight line separates the classes.",
     "P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidden space, V-shaped boundary back in x."))
 
-add("## Successive transformations of the input space\n\n" + video("E8_CapasTransformanEspacio_v3.mp4", "s01_e8_v3_poster.png",
-    "Each layer of a deeper network bends the space again.",
-    "P3-12."))
+add("## The computational graph of an MLP\n\n" + fig("s01_f47_mlp_graph.svg",
+    "The graph of P2-12, now for the MLP of notebook 1.5: the forward pass computes and stores every tensor.",
+    "P3-13a. Same drawing as F42, scaled to the network: parameters enter their Linear the way w and b did. Backward (next slide) reads this graph from right to left."))
 
 add("## Backpropagation\n\n" + video("E10_GrafoForwardBackward_v3.mp4", "s01_e10_v3_poster.png",
     "Values flow forward; the error signal flows backward and `backward()` fills a gradient for every W.",
     "P3-13. Backward arrows carry ∂L/∂(value); each block multiplies by one factor; the boxes are what backward() fills. The chain rule step by step is in Further reading."))
+
+add("## Layers as building blocks\n\n" + fig("s01_f48_layer_blocks.svg",
+    "Each layer: input → output going forward; gradient of its output → gradients of its input and parameters going back. You write forward, autograd does backward.",
+    "P3-13b. The Lego view: any block that knows its forward and backward can be stacked. This is why nn.Module only asks for forward. Same factors as E10 (× Wᵀ, × 1 where z > 0)."))
 
 add("## Guided practice 1.5 · MLP on XOR and the half moons {.practica}\n\n" + practice(
     "1.5", "MLP: XOR y media luna", 12,

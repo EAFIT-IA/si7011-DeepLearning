@@ -110,6 +110,8 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F44 | P3-02 | the XOR problem | done |
 | F45 | P3-08 | MLP 2 → 8 → 1 with shapes | done |
 | R04 | P3-15 | boundaries for 1, 2, 8 units (s01_r04_widths.svg, re-trained and checked against resultados_1_5.json) | done |
+| F47 | P3-13a | the computational graph of the MLP 2 → 8 → 1 | done |
+| F48 | P3-13b | layers as building blocks: forward and backward of one layer, the MLP as blocks | done |
 | F46 | P3-16 | from training to prediction | done |
 | F01 | C-01 | the learning loop (s01_f01_learning_loop_v3.svg; v2 file kept for the v2 deck) | done |
 
@@ -127,7 +129,7 @@ All eight scenes are rendered through `animaciones_s01_v3.py`, a v3 layer import
 | E5_Activacion_v3 | P3-03 | `escenas_s01_v3.py` | first part only, h_j; no caption |
 | E6_TransformacionEspacio_v3 | P3-11 | `escenas_s01.py` | no title, no caption |
 | E7_AproximacionReLU_v3 | P3-06 | `escena_relu.py` | no caption (the step headings stay) |
-| E8_CapasTransformanEspacio_v3 | P3-12 | `escena_capas.py` | no title, no subtitle, no caption |
+| E8_CapasTransformanEspacio_v3 | — (P3-12 cut 2026-12-06) | `escena_capas.py` | no title, no subtitle, no caption; kept, not in the deck |
 | E10_GrafoForwardBackward_v3 | P3-13 | `escena_grafo_v3.py` | h, ∂L/∂(value), W.grad / b.grad; no caption (the forward / backward headings stay) |
 
 The v2 MP4s and posters stay for the v2 deck.

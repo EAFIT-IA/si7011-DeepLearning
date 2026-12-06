@@ -69,7 +69,7 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 |---|---|
 | 1 · One neuron, then a layer | what learning from data is; one neuron: weights and bias (z = w·x + b); several neurons: w·x becomes W x, each row of W is one neuron; shapes in `nn.Linear` |
 | 2 · Learning by gradient descent | sigmoid, BCE, the cost as the average loss, gradient descent, learning rate, the gradient has the shape of W, mini-batches; the PyTorch loop (v1 1_2–1_3 + v2 GD animations) |
-| 3 · Going nonlinear | why stacking linear layers is not enough, ReLU, hidden layers and decision boundaries, backprop as *one* animated slide, autograd does it for us |
+| 3 · Going nonlinear | why stacking linear layers is not enough, ReLU, hidden layers and decision boundaries, the computational graph of the MLP, backprop as *one* animated slide, layers as building blocks (forward and backward per layer), autograd does it for us |
 
 | Notebook | Source |
 |---|---|

@@ -426,7 +426,7 @@ a layer with **3 inputs** and **4 neurons**
 [Write down your answer. You will check it in notebook 1.2.]{.pie}
 
 ::: notes
-P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not reveal.
+P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not reveal: notebook 1.2 prints weight.shape (4, 3) and the 16.
 :::
 
 ## Guided practice 1.2 · The linear layer {.practica}
@@ -455,39 +455,6 @@ P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not r
 
 ::: notes
 P1-19.
-:::
-
-## Parameter count of `nn.Linear`
-
-:::: {.codigo-panel}
-::: {}
-```python
-capa = nn.Linear(3, 4)       # 3 inputs, 4 neurons
-
-capa.weight.shape            # torch.Size([4, 3])
-capa.bias.shape              # torch.Size([4])
-
-sum(p.numel() for p in capa.parameters())
-```
-:::
-
-::: {.panel}
-[weights]{.rotulo}
-4 × 3 = 12 — one row per neuron
-
-[biases]{.rotulo}
-4 — one per neuron
-
-::: {.fragment .cifra}
-16
-:::
-:::
-::::
-
-[Training adjusts these 16 parameters (Part 2).]{.pie}
-
-::: notes
-P1-20, answers P1-18.
 :::
 
 ## Exercises 1.A–1.C
@@ -1285,21 +1252,16 @@ P3-10, prediction 5.
 P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidden space, V-shaped boundary back in x.
 :::
 
-## Successive transformations of the input space
+## The computational graph of an MLP
 
-::: {.animacion}
-```{=html}
-<video controls preload="none" poster="../figures/s01_e8_v3_poster.png">
-  <source src="../figures/E8_CapasTransformanEspacio_v3.mp4" type="video/mp4">
-</video>
-<img class="poster-pdf" src="../figures/s01_e8_v3_poster.png" alt="final frame of the animation">
-```
+::: {.lienzo}
+![](../figures/s01_f47_mlp_graph.svg)
 :::
 
-[Each layer of a deeper network bends the space again. [Animation](../figures/E8_CapasTransformanEspacio_v3.mp4).]{.pie}
+[The graph of P2-12, now for the MLP of notebook 1.5: the forward pass computes and stores every tensor.]{.pie}
 
 ::: notes
-P3-12.
+P3-13a. Same drawing as F42, scaled to the network: parameters enter their Linear the way w and b did. Backward (next slide) reads this graph from right to left.
 :::
 
 ## Backpropagation
@@ -1317,6 +1279,18 @@ P3-12.
 
 ::: notes
 P3-13. Backward arrows carry ∂L/∂(value); each block multiplies by one factor; the boxes are what backward() fills. The chain rule step by step is in Further reading.
+:::
+
+## Layers as building blocks
+
+::: {.lienzo}
+![](../figures/s01_f48_layer_blocks.svg)
+:::
+
+[Each layer: input → output going forward; gradient of its output → gradients of its input and parameters going back. You write forward, autograd does backward.]{.pie}
+
+::: notes
+P3-13b. The Lego view: any block that knows its forward and backward can be stacked. This is why nn.Module only asks for forward. Same factors as E10 (× Wᵀ, × 1 where z > 0).
 :::
 
 ## Guided practice 1.5 · MLP on XOR and the half moons {.practica}
