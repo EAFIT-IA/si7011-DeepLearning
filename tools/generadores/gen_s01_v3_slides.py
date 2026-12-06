@@ -470,7 +470,7 @@ z = w * 2 - 2                              # x = 2, b = −2
 L = -torch.nn.functional.logsigmoid(z)     # binary loss for y = 1
 L.backward()
 w.grad                                     # tensor(-1.)
-''', "s01_f42_backward.svg",
+''', "s01_f42s_backward_strip.svg",
     "`backward()` traverses the recorded graph in reverse and stores ∂L/∂w in `w.grad`.",
     "P2-13. Here the classifier gives w.grad = −1. For the quadratic in P2-09, the corresponding slope was −4."))
 
