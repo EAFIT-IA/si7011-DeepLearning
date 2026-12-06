@@ -348,7 +348,7 @@ X = torch.randn(5, 3)    # a batch: 5 examples, 3 features
 Z = capa(X)              # Z = X Wᵀ + b
 
 Z.shape                  # torch.Size([5, 4])   one row per example
-''', "s01_f39_batch.svg", "`nn.Linear` stores W and b and computes X Wᵀ + b for a whole batch at once.", "P1-17."))
+''', "s01_f39s_batch_strip.svg", "`nn.Linear` stores W and b and computes X Wᵀ + b for a whole batch at once.", "P1-17."))
 
 add("## Parameters of a linear layer {.prediccion}\n\n" + prediction(
     "How many numbers does it learn?", ["7", "12", "16"],

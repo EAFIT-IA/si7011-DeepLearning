@@ -385,7 +385,7 @@ Z.shape                  # torch.Size([5, 4])   one row per example
 :::
 
 ::: {}
-![](../figures/s01_f39_batch.svg)
+![](../figures/s01_f39s_batch_strip.svg)
 :::
 ::::
 

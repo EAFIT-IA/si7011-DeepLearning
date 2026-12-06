@@ -32,7 +32,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 |---|---|---|---|---|---|---|
 | 1 ✓ | **F30e** | P1-14 (figure + panel) | text 10.9 px in the panel frame | adapt | `make_s01_f30_layer_rows.py` | add a 7.5 × 5.5 output `s01_f30e_all_panel.svg`: the same layer and W, drawn larger; the equation stays in the panel, not in the figure |
 | 2 ✓ | **F36** | P1-08 (full) | smallest labels 8 px ("Positive / Zero / Negative") | adapt | `make_s01_f36_dot_product.py` | raise the small labels to ≥ 16 pt; nothing else changes |
-| 3 | **F39** | P1-16 (full), P1-17 (strip) | text 10.6 px full, 6.4 px in the strip | adapt | `make_s01_f39_batch.py` | full version: larger cells and labels (≥ 16 pt), the shapes (5, 3) · (3, 4) + (4) = (5, 4) as the largest text; plus a strip `s01_f39s_batch_strip.svg` (11 × 2.8): only the four blocks and their shapes |
+| 3 ✓ | **F39** | P1-16 (full), P1-17 (strip) | text 10.6 px full, 6.4 px in the strip | adapt | `make_s01_f39_batch.py` | full version: larger cells and labels (≥ 16 pt), the shapes (5, 3) · (3, 4) + (4) = (5, 4) as the largest text; plus a strip `s01_f39s_batch_strip.svg` (11 × 2.8): only the four blocks and their shapes |
 | 4 | **F26 a–c** | P2-02 (figure + panel, build) | text 9.5–12 px | adapt | `make_s01_f26_sigmoid_build.py` | re-export the three steps at 7.5 × 5.5 with axis labels and annotations ≥ 16 pt; same axes ranges in the three steps |
 | 5 | **F05B** | P2-05 (figure + panel) | v2 hand-written SVG with a title baked in; small in the panel | adapt → script | `s01_f05b_binary_cross_entropy_curves.svg` (composition) | new `make_s01_f05b_bce.py`, 7.5 × 5.5: the two curves (y = 1 blue, y = 0 orange) on two small axes or one shared axis, labels "true label y = 1 / y = 0", **no title**; the equation stays in the panel |
 | 6 | **F20 a, c** | P2-10 (figure + panel), P2-11 (prediction) | text 10–11 px in those frames (fine at P2-09) | adapt | `make_s01_f20_slope_build.py` | add 7.5 × 5.5 outputs `s01_f20c_step_panel.svg` and `s01_f20a_point_panel.svg`; the full-width build of P2-09 stays |
@@ -74,7 +74,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 12 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 11 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -89,7 +89,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F30 | P1-13 | neurons → rows of W (build a–d) | done |
 | F30e | P1-14 | the layer and W, panel frame (s01_f30e_all_panel.svg) | done |
 | F38 | P1-15 | dimensions of a layer | done |
-| F39 | P1-16 | processing a batch, full and strip; meanwhile the current SVG | pending (queue #3) |
+| F39 | P1-16 | processing a batch, full and strip (s01_f39s_batch_strip.svg, P1-17) | done |
 | F26 | P2-02 | identity → step → sigmoid, panel frame; meanwhile the current SVGs | pending (queue #4) |
 | F40 | P2-03 | logistic regression | done |
 | F41 | P2-04 | accuracy staircase | done |
