@@ -700,10 +700,12 @@ for epoca in range(num_epocas):
         optimizador.step()                        # w ← w − η ∂L/∂w
 ```
 
+![](../figures/s01_f28_training_loop.svg){height="245" fig-align="center"}
+
 [Forward, cost, backward, update: the same four steps in every model of the course.]{.pie}
 
 ::: notes
-P2-20. F28 (pending) will draw this loop next to the code. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook.
+P2-20. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook.
 :::
 
 ## Training and validation data

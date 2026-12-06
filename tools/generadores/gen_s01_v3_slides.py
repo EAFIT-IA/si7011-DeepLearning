@@ -440,8 +440,9 @@ for epoca in range(num_epocas):
         optimizador.step()                        # w ← w − η ∂L/∂w
 ```
 
+''' + fig("s01_f28_training_loop.svg", 245) + '''
 [Forward, cost, backward, update: the same four steps in every model of the course.]{.pie}
-''' + notes("P2-20. F28 (pending) will draw this loop next to the code. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook."))
+''' + notes("P2-20. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook."))
 
 add("## Training and validation data\n\n" + pending("F43",
     "The dataset split before training: training part (used to update θ) and validation part (used only to measure).",
