@@ -1,0 +1,1797 @@
+---
+# SI7011 v3 · Session 02 deck, generated from the plan course/plans/v3_S02_plan.md (rev. 2).
+# Slide IDs (O-xx, P1-xx, P2-xx, P3-xx, C-xx) are in the speaker notes.
+# Missing figures appear as dashed placeholders and are registered in ../figures/figures.md.
+# Render: quarto render S02_v3_slides.qmd  ·  PDF: python tools/quarto_pdf.py sessions/02_deep_training/slides/S02_v3_slides.html
+title: "Session 02 · Training well"
+subtitle: "How do we train a network that generalizes?"
+footer: "SI7011 · Deep Learning · Session 02"
+format:
+  revealjs:
+    theme: [default, ../../../course/quarto/si7011.scss]
+    width: 1280
+    height: 720
+    margin: 0.04
+    slide-number: c/t
+    transition: none
+    controls: false
+    html-math-method: mathjax
+    pdf-separate-fragments: true
+    pdf-max-pages-per-slide: 8
+    highlight-style: github
+    code-line-numbers: false
+    chalkboard:
+      buttons: false
+---
+
+## Course overview {#O-02}
+
+:::: {.mapa}
+::: {}
+**S01 · Learning**
+How does a neural network learn?
+:::
+::: {.hoy}
+**S02 · Training well**
+How do we train one that generalizes?
+:::
+::: {}
+**S03 · Vision**
+How does image structure shape the network?
+:::
+::: {}
+**S04 · Without labels**
+Can it learn features with no labels?
+:::
+::: {}
+**S05 · Sequences**
+How does a network remember the past?
+:::
+::: {}
+**S06 · Foundation models**
+What if we keep only attention, at scale?
+:::
+::::
+
+[Session 01: one neuron → a layer → gradient descent → an MLP that we save and reuse.]{.pie}
+
+::: notes
+O-02.
+:::
+
+## Session outline
+
+| | Part | Time | Practice |
+|---|---|---|---|
+| 1 | Multiclass classification | 0:00 – 1:20 | notebooks 2.1, 2.2 · exercises 1.A–1.C |
+| | *Break* | 1:20 – 1:30 | |
+| 2 | Overfitting and regularization | 1:30 – 2:50 | notebooks 2.3, 2.4 · exercises 2.A–2.C |
+| 3 | A training recipe | 2:50 – 4:00 | notebooks 2.5, 2.6 · exercises 3.A–3.C |
+
+[Each part: about 40 minutes of lecture followed by about 40 minutes of notebooks.]{.pie}
+
+::: notes
+O-03.
+:::
+
+## Multiclass classification {.divisor}
+
+[Part 1]{.parte}
+
+[So far: one output, the sigmoid and binary cross-entropy, on two classes.<br>Now: ten classes, and data that arrives through a Dataset.]{.hasta}
+
+::: notes
+P1-01.
+:::
+
+## The Fashion-MNIST dataset
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F30 · pending** · `s02_f30_fashion_grid.svg`
+
+10 classes × 6 images of Fashion-MNIST with class names
+:::
+
+
+:::
+
+[70 000 grayscale images of 28 × 28 pixels, 10 classes. We use 10 000 for training, 2 000 for validation, 2 000 for test.]{.pie}
+
+::: notes
+P1-02. Zalando's drop-in replacement for MNIST: harder (shirts vs T-shirts), same format. It comes back in S04 (autoencoders).
+:::
+
+## Images as vectors
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F31 · pending** · `s02_f31_image_to_vector.svg`
+
+28 × 28 grid → a row of 784 numbers; a batch is (n, 784)
+:::
+
+
+:::
+
+[An MLP takes a vector: the 28 × 28 grid becomes 784 numbers, and a batch of n images is a matrix (n, 784).]{.pie}
+
+::: notes
+P1-03. Flattening throws away which pixel is next to which; S03 (convolutions) gets it back.
+:::
+
+## One score per class
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F32 · pending** · `s02_f32_ten_scores.svg`
+
+the S01 layer drawing with 10 outputs: x (784) → W (10 × 784) → z (10 logits)
+:::
+
+
+:::
+
+::: {.panel}
+[the layer of S01, with 10 outputs]{.rotulo}
+x: 784 numbers<br>
+W: 10 × 784<br>
+z = W x + b: 10 numbers
+
+[logits]{.rotulo}
+one score per class; the largest score is the predicted class
+:::
+::::
+
+[Ten neurons, one per class: each row of W scores how much the image looks like that class.]{.pie}
+
+::: notes
+P1-04. Same object as S01 P1-13 (F30). The scores are called logits.
+:::
+
+## The softmax function
+
+:::: {.figpanel}
+::: {.fig .r-stack}
+
+
+::: {.pendiente}
+**Figure S02-F33a · pending** · `s02_f33a_logits.svg`
+
+logits z as bars (some negative)
+:::
+
+
+
+
+
+::: {.pendiente .fragment fragment-index=1}
+**Figure S02-F33b · pending** · `s02_f33b_exp.svg`
+
+e^z: all bars positive
+:::
+
+
+
+
+
+::: {.pendiente .fragment fragment-index=2}
+**Figure S02-F33c · pending** · `s02_f33c_probs.svg`
+
+divided by their sum: bars add to 1
+:::
+
+
+:::
+
+::: {.panel}
+[equation 1]{.rotulo}
+
+::: {.ecuacion}
+$$
+\text{softmax}(\mathbf{z})_k = \frac{e^{z_k}}{\sum_j e^{z_j}}
+$$
+:::
+
+exponentiate: every score becomes positive
+
+divide by the sum: the numbers add to 1
+:::
+::::
+
+[Softmax turns any scores into probabilities: positive, adding to 1, and the largest score keeps the largest share.]{.pie}
+
+::: notes
+P1-05, equation 1. Build: logits → e^z → normalized. Notebook 2.1 computes it by hand and compares with torch.softmax.
+:::
+
+## Worked example: softmax
+
+:::: {.codigo-panel}
+::: {}
+```python
+z = torch.tensor([2.0, 1.0, 0.1])
+torch.exp(z)               # 7.39, 2.72, 1.11
+torch.exp(z).sum()         # 11.21
+torch.softmax(z, dim=0)    # ?
+```
+:::
+
+::: {.panel}
+[compute p before the reveal]{.rotulo}
+
+::: {.fragment}
+7.39 / 11.21 = **0.66**<br>
+2.72 / 11.21 = **0.24**<br>
+1.11 / 11.21 = **0.10**
+:::
+:::
+::::
+
+[The scores 2, 1 and 0.1 become 66 %, 24 % and 10 %.]{.pie}
+
+::: notes
+P1-06. Ask the class to divide before revealing.
+:::
+
+## Softmax of shifted scores {.prediccion}
+
+:::: {.prediccion-cuerpo}
+::: {}
+::: {.panel .naranja}
+z = (2.0, 1.0, 0.1) → p = (0.66, 0.24, 0.10)<br><br>z + 10 = (12.0, 11.0, 10.1) → p = ?
+:::
+:::
+
+::: {}
+[We add 10 to every score. What happens to the probabilities?]{.pregunta}
+
+::::: {.opciones}
+::: {}
+[A]{.letra} they all grow
+:::
+::: {}
+[B]{.letra} they stay the same
+:::
+::: {}
+[C]{.letra} they become uniform
+:::
+:::::
+:::
+::::
+
+[Write down your answer. You will check it in notebook 2.1.]{.pie}
+
+::: notes
+P1-07, prediction 1. Answer B: e^(z+10) = e^10 · e^z, the factor cancels. Only differences between scores matter. Do not reveal.
+:::
+
+## Softmax and the sigmoid
+
+:::: {.dos}
+::: {}
+[two classes, scores (z, 0)]{.etiqueta}
+
+
+::: {.pendiente}
+**Figure S02-F51a · pending** · `s02_f51a_two_scores.svg`
+
+two classes, scores (z, 0) → softmax
+:::
+
+
+:::
+
+::: {.fragment}
+[the probability of class 1 is σ(z)]{.etiqueta}
+
+
+::: {.pendiente}
+**Figure S02-F51b · pending** · `s02_f51b_sigmoid.svg`
+
+the same probability is σ(z)
+:::
+
+
+:::
+::::
+
+[With two classes softmax gives e^z / (e^z + 1) = σ(z): the S01 neuron is the two-class case.]{.pie}
+
+::: notes
+P1-08. Connects to S01 P2-02. No derivation: one line on the board if asked.
+:::
+
+## Softmax regression
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F37 · pending** · `s02_f37_softmax_regression.svg`
+
+784 → 10 softmax regression with shapes and 7 850 parameters
+:::
+
+
+:::
+
+::: {.panel}
+[the model]{.rotulo}
+one linear layer, 784 → 10, then softmax
+
+[parameters]{.rotulo}
+[784 · 10 + 10 = 7 850]{.cifra}
+:::
+::::
+
+[Logistic regression with ten outputs: one linear layer and softmax.]{.pie}
+
+::: notes
+P1-09. The parameter count as in S01 exercise 1.C.
+:::
+
+## Cross-entropy
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F34 · pending** · `s02_f34_cross_entropy.svg`
+
+−log p of the true class vs p, marks at p = 0.8 / 0.5 / 0.2
+:::
+
+
+:::
+
+::: {.panel}
+[equation 2]{.rotulo}
+
+::: {.ecuacion}
+$$
+\text{loss} = -\log p_y
+$$
+:::
+
+p_y: the probability the model gives to the **true** class
+
+p_y → 1: loss → 0<br>
+p_y → 0: loss grows without limit
+:::
+::::
+
+[Cross-entropy only looks at the probability of the true class, and punishes confident mistakes hardest.]{.pie}
+
+::: notes
+P1-10, equation 2. Same curve as the y = 1 branch of BCE in S01 (F05B). The cost L is still the average over the batch.
+:::
+
+## Confidence and cross-entropy
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F35 · pending** · `s02_f35_confidence.svg`
+
+three probability vectors for true class 2: losses 0.22 / 0.69 / 1.61
+:::
+
+
+:::
+
+[More probability on the true class means a lower loss; a confident wrong answer costs the most.]{.pie}
+
+::: notes
+P1-11. Multiclass half of v2 F05D. 0.22 = −log 0.8; 0.69 = −log 0.5; 1.61 = −log 0.2.
+:::
+
+## Loss of an untrained model {.prediccion}
+
+:::: {.prediccion-cuerpo}
+::: {}
+::: {.panel .naranja}
+an untrained network gives almost the same score to every class
+:::
+:::
+
+::: {}
+[Ten classes, random small weights. What is the loss before any training?]{.pregunta}
+
+::::: {.opciones}
+::: {}
+[A]{.letra} about 0
+:::
+::: {}
+[B]{.letra} about 1
+:::
+::: {}
+[C]{.letra} about 2.3
+:::
+:::::
+:::
+::::
+
+[Write down your answer. You will check it in notebook 2.1; we use it again in Part 3.]{.pie}
+
+::: notes
+P1-12, prediction 2. Answer C: p ≈ 1/10 for every class → −log(1/10) = ln 10 ≈ 2.30. The first sanity check of P3-17.
+:::
+
+## Class labels and one-hot encoding
+
+:::: {.dos}
+::: {}
+[the label as a class index]{.etiqueta}
+
+
+::: {.pendiente}
+**Figure S02-F52a · pending** · `s02_f52a_index.svg`
+
+label 3 as a class index
+:::
+
+
+:::
+
+::: {.fragment}
+[the label as a one-hot vector]{.etiqueta}
+
+
+::: {.pendiente}
+**Figure S02-F52b · pending** · `s02_f52b_onehot.svg`
+
+label 3 as a one-hot vector; only the true class term survives
+:::
+
+
+:::
+::::
+
+[With a one-hot target, the sum over classes keeps only the true class: the same −log p_y. PyTorch takes the index.]{.pie}
+
+::: notes
+P1-12a. v1 2_1 built the one-hot version; we only need to recognize it in other code.
+:::
+
+## Cross-entropy in PyTorch
+
+:::: {.codigoarriba}
+::: {}
+```python
+loss_fn = nn.CrossEntropyLoss()
+logits = model(x)            # (B, 10), float — no softmax in the model
+loss = loss_fn(logits, y)    # y: (B,), long — class indices 0…9
+```
+:::
+
+::: {}
+
+
+::: {.pendiente}
+**Figure S02-F36 · pending** · `s02_f36_loss_inputs.svg`
+
+BCEWithLogitsLoss (one logit, float target) vs CrossEntropyLoss (B × 10 logits, long class index)
+:::
+
+
+:::
+::::
+
+[CrossEntropyLoss applies softmax inside: the model returns raw scores, the target is the class index.]{.pie}
+
+::: notes
+P1-13. Next to S01's BCEWithLogitsLoss. Putting a softmax in the model too is the bug planted in notebook 2.6.
+:::
+
+## Predicted class and accuracy
+
+:::: {.codigo-panel}
+::: {}
+```python
+logits = model(x)                    # (B, 10)
+pred = logits.argmax(dim=1)          # (B,)
+accuracy = (pred == y).float().mean()
+```
+:::
+
+::: {.panel}
+[argmax]{.rotulo}
+the position of the largest score
+
+softmax does not change which score is largest, so it is not needed to pick the class
+:::
+::::
+
+[The predicted class is the one with the largest score.]{.pie}
+
+::: notes
+P1-14. Same accuracy as in S01, with argmax instead of z > 0.
+:::
+
+## Guided practice 2.1 · Softmax regression {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.1]{.rotulo style="color:#167d78;font-weight:700"}
+[Regresión softmax]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_1_regresion_softmax.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_1_regresion_softmax.ipynb)]{.abrir}
+
+
+
+::: {.pendiente}
+**Figure S02-F33c · pending** · `s02_f33c_probs.svg`
+
+divided by their sum: bars add to 1
+:::
+
+
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. Softmax and cross-entropy by hand, then compared with PyTorch.
+2. Check your answers to the two predictions: shifted scores, initial loss.
+3. Train with the loop of session 01; one line changes.
+4. *Tu turno:* which pair of classes is confused most?
+:::
+::::
+
+::: notes
+P1-15.
+:::
+
+## The confusion matrix
+
+::: {.lienzo}
+![](../figures/s02_r01_confusion.svg)
+:::
+
+[Row: true class; column: predicted. Pullover, coat and shirt are mixed up most; trousers and bags almost never.]{.pie}
+
+::: notes
+P1-16. From notebook 2.1 (84 % on validation). Largest off-diagonal cell: pullover → coat (52 images).
+:::
+
+## The `Dataset` class
+
+:::: {.codigo-panel}
+::: {}
+```python
+class Prendas(Dataset):
+    def __init__(self, X, y, transformar):
+        self.X, self.y = X, y
+        self.transformar = transformar
+
+    def __getitem__(self, i):
+        return self.transformar(self.X[i]), int(self.y[i])
+
+    def __len__(self):
+        return len(self.y)
+```
+:::
+
+::: {.panel}
+[`__init__`]{.rotulo}
+keep the raw data and the preparation
+
+[`__getitem__`]{.rotulo}
+one example, prepared when it is asked for
+
+[`__len__`]{.rotulo}
+how many examples there are
+:::
+::::
+
+[A Dataset answers two questions: how many examples, and what is example i.]{.pie}
+
+::: notes
+P1-17. Notebook 2.2 builds it in three steps. The transform is where S03 adds data augmentation.
+:::
+
+## `Dataset` and `DataLoader`
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F38 · pending** · `s02_f38_dataset_loader.svg`
+
+index i → dataset[i] → transform → DataLoader stacks 64 → batch (64, 784)
+:::
+
+
+:::
+
+[The DataLoader asks the Dataset for examples, stacks them into batches and reshuffles every epoch.]{.pie}
+
+::: notes
+P1-18. 10 000 / 64 → 157 iterations per epoch (the last batch is smaller).
+:::
+
+## Guided practice 2.2 · Dataset y DataLoader {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.2]{.rotulo style="color:#167d78;font-weight:700"}
+[Dataset y DataLoader]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_2_dataset.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_2_dataset.ipynb)]{.abrir}
+
+
+
+::: {.pendiente}
+**Figure S02-F38 · pending** · `s02_f38_dataset_loader.svg`
+
+index i → dataset[i] → transform → DataLoader stacks 64 → batch (64, 784)
+:::
+
+
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. Build `Prendas` cell by cell: `__init__` → `__getitem__` → `__len__`.
+2. The preparation uses the training mean and std (session 01).
+3. Train the 2.1 model through it: same result.
+4. *Tu turno:* iterations per epoch with `batch_size=256`.
+:::
+::::
+
+::: notes
+P1-19.
+:::
+
+## Exercises 1.A–1.C
+
+:::: {.ejercicio-tarjetas}
+::: {}
+[1.A]{.id}
+[Softmax by hand]{.tit}
+Write softmax and cross-entropy for a batch; compare with PyTorch.
+
+[from notebook 2.1 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/1A_softmax_a_mano)]{.desde}
+:::
+::: {}
+[1.B]{.id}
+[Dry beans]{.tit}
+The same Dataset with tabular data: 16 measurements, 7 varieties.
+
+[from notebook 2.2 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/1B_frijoles)]{.desde}
+:::
+::: {}
+[1.C]{.id}
+[A hidden layer]{.tit}
+A hidden layer of 128 instead of softmax regression.
+
+[from notebook 2.2 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/1C_capa_oculta)]{.desde}
+:::
+::::
+
+[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P1-20. 1.B is the multiclass tabular exercise moved from S01. 1.C is adapted from Raschka & Lightning AI.
+:::
+
+## Overfitting and regularization {.divisor}
+
+[Part 2]{.parte}
+
+[So far: a model that fits Fashion-MNIST.<br>Now: does it work on images it has not seen, and what to do when it does not.]{.hasta}
+
+::: notes
+P2-01.
+:::
+
+## Training, validation and test sets
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F39 · pending** · `s02_f39_three_sets.svg`
+
+train / validation / test blocks with their roles
+:::
+
+
+:::
+
+[Train to fit θ, validation to choose (epochs, p, λ), test once at the end to report.]{.pie}
+
+::: notes
+P2-02. S01 had train and validation; the test set is new.
+:::
+
+## Learning curves
+
+::: {.lienzo}
+![](../figures/s02_r02_curves.svg)
+:::
+
+[The loss per epoch on training (blue) and validation (orange). Read both curves together.]{.pie}
+
+::: notes
+P2-03. Notebook 2.2, softmax regression on 10 000 images.
+:::
+
+## Underfitting and overfitting
+
+::: {.lienzo .r-stack}
+![](../figures/s02_r02_fit_a.svg)
+
+![](../figures/s02_r02_fit_b.svg){.fragment fragment-index=1}
+
+![](../figures/s02_r02_fit_c.svg){.fragment fragment-index=2}
+:::
+
+[The gap between the curves, not the training loss alone, tells whether the model generalizes.]{.pie}
+
+::: notes
+P2-04. Three real runs: softmax regression (simple model, curves together and high), wide MLP with dropout (small gap), wide MLP on 2 000 images (validation turns up).
+:::
+
+## Overfitting and dataset size {.prediccion}
+
+:::: {.prediccion-cuerpo}
+::: {}
+::: {.panel .naranja}
+MLP 784 → 512 → 512 → 10, about 670 000 parameters, same η, same epochs
+:::
+:::
+
+::: {}
+[The same wide MLP, trained on 2 000 or on 8 000 images. Which run has the larger gap between the curves?]{.pregunta}
+
+::::: {.opciones}
+::: {}
+[A]{.letra} 2 000 images
+:::
+::: {}
+[B]{.letra} 8 000 images
+:::
+::: {}
+[C]{.letra} the same gap
+:::
+:::::
+:::
+::::
+
+[Write down your answer. You will check it in exercise 2.B.]{.pie}
+
+::: notes
+P2-05, prediction 3. Answer A: more data, smaller gap.
+:::
+
+## Remedies for overfitting
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F40a · pending** · `s02_f40a_remedies.svg`
+
+remedies for overfitting: more data · smaller model · regularization · early stopping
+:::
+
+
+:::
+
+[More data, a smaller model, a penalty on the weights, noise in training, or stopping in time. Augmentation: Session 03.]{.pie}
+
+::: notes
+P2-06. Data augmentation is taught in S03, on images.
+:::
+
+## Early stopping
+
+::: {.lienzo}
+![](../figures/s02_r03_early_stopping.svg)
+:::
+
+[Keep the model of the epoch with the lowest validation loss; stop after a few epochs without improvement (patience).]{.pie}
+
+::: notes
+P2-07. Notebook 2.3: best epoch 23; with patience 10 the run would stop at epoch 33.
+:::
+
+## Checkpoint of the best model
+
+:::: {.codigo-panel}
+::: {}
+```python
+if val_loss < best:
+    best = val_loss
+    torch.save(model.state_dict(), "mejor.pt")
+
+# at the end
+model.load_state_dict(torch.load("mejor.pt"))
+```
+:::
+
+::: {.panel}
+[notebook 2.3]{.rotulo}
+last epoch: validation loss 0.68
+
+best epoch: [0.52]{.cifra}
+:::
+::::
+
+[Save the weights whenever validation improves; at the end, reload the best ones.]{.pie}
+
+::: notes
+P2-08. v1 used Lightning's ModelCheckpoint; here it is three lines of PyTorch.
+:::
+
+## Model selection
+
+::: {.ecuacion-grande}
+$$
+\text{train} \;\rightarrow\; \text{choose on validation} \;\rightarrow\; \text{test once}
+$$
+:::
+
+:::: {.tres}
+::: {}
+[choose by validation]{.rotulo}
+epochs, dropout p, weight decay λ, η: every decision
+:::
+::: {}
+[report test once]{.rotulo}
+the number you would publish, measured at the end
+:::
+::: {}
+[never tune on test]{.rotulo}
+a test set used for decisions stops measuring new data
+:::
+::::
+
+[Every decision uses validation; the test set is opened once.]{.pie}
+
+::: notes
+P2-09. Notebook 2.3 evaluates the test set once, with the model chosen by validation (83 %).
+:::
+
+## Guided practice 2.3 · Sobreajuste y early stopping {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.3]{.rotulo style="color:#167d78;font-weight:700"}
+[Sobreajuste y early stopping]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_3_sobreajuste.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_3_sobreajuste.ipynb)]{.abrir}
+
+![](../figures/s02_r03_early_stopping.svg)
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. A wide MLP on 2 000 images: watch the validation loss turn up.
+2. `ajustar` keeps the history and saves `mejor.pt`.
+3. Where would patience 10 stop the run?
+4. *Tu turno:* best epoch vs last epoch: which model would you deliver?
+:::
+::::
+
+::: notes
+P2-10.
+:::
+
+## Regularization
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F40 · pending** · `s02_f40_regularization.svg`
+
+three fits of the same noisy points: no penalty, moderate, too strong
+:::
+
+
+:::
+
+[A penalty on large weights prefers smoother functions: too little fits the noise, too much fits nothing.]{.pie}
+
+::: notes
+P2-11. Adapted from v2 F14 (illustration on synthetic points, not a claim about our data).
+:::
+
+## Weight decay
+
+:::: {.figpanel}
+::: {.fig}
+![](../figures/s02_r04a_weight_norms.svg)
+:::
+
+::: {.panel}
+[equation 3]{.rotulo}
+
+::: {.ecuacion}
+$$
+w \leftarrow w - \eta\left(\frac{\partial L}{\partial w} + \lambda w\right)
+$$
+:::
+
+each step also shrinks every weight by a fraction ηλ
+
+λ: how strong the pull toward zero is
+:::
+::::
+
+[With λ = 0.01 the weights of the same network end up about half as large.]{.pie}
+
+::: notes
+P2-12, equation 3. Notebook 2.4 checks one step by hand against SGD(weight_decay=λ).
+:::
+
+## Weight decay in PyTorch
+
+:::: {.codigo-panel}
+::: {}
+```python
+optimizer = torch.optim.SGD(model.parameters(),
+                            lr=0.01,
+                            weight_decay=0.01)
+```
+:::
+
+::: {.panel}
+[one argument]{.rotulo}
+the update of equation 3 is done inside `step()`
+
+[λ]{.rotulo}
+chosen on validation, like η
+:::
+::::
+
+[Weight decay is one argument of the optimizer.]{.pie}
+
+::: notes
+P2-13. For Adam, use AdamW (P3-07).
+:::
+
+## Dropout
+
+::: {.lienzo .r-stack}
+
+
+::: {.pendiente}
+**Figure S02-F41a · pending** · `s02_f41a_step1.svg`
+
+dropout, training step t: some units switched off
+:::
+
+
+
+
+
+::: {.pendiente .fragment fragment-index=1}
+**Figure S02-F41b · pending** · `s02_f41b_step2.svg`
+
+training step t+1: other units off
+:::
+
+
+
+
+
+::: {.pendiente .fragment fragment-index=2}
+**Figure S02-F41c · pending** · `s02_f41c_step3.svg`
+
+training step t+2
+:::
+
+
+
+
+
+::: {.pendiente .fragment fragment-index=3}
+**Figure S02-F41d · pending** · `s02_f41d_inference.svg`
+
+inference: all units on
+:::
+
+
+:::
+
+[In training, each step switches off a random half of the units; no unit can rely on another. At inference all are on.]{.pie}
+
+::: notes
+P2-14. p = probability of dropping a unit. PyTorch rescales the kept units during training, so nothing changes at inference.
+:::
+
+## Training and evaluation modes
+
+:::: {.codigo-panel}
+::: {}
+```python
+model.train()      # dropout on
+...training...
+
+model.eval()       # dropout off
+with torch.no_grad():
+    logits = model(x_val)
+```
+:::
+
+::: {.panel}
+[`train()`]{.rotulo}
+random: two calls, two outputs
+
+[`eval()`]{.rotulo}
+deterministic: same input, same output
+
+BatchNorm (P3-14) follows the same switch
+:::
+::::
+
+[Always call model.eval() before validating, testing or predicting.]{.pie}
+
+::: notes
+P2-15. Exercise 2.C shows what happens when you forget it; the integrator's TODO 3 needs it.
+:::
+
+## Dropout in PyTorch
+
+:::: {.codigoarriba}
+::: {}
+```python
+nn.Sequential(
+    nn.Linear(784, 512), nn.ReLU(), nn.Dropout(0.5),
+    nn.Linear(512, 512), nn.ReLU(), nn.Dropout(0.5),
+    nn.Linear(512, 10),
+)
+```
+:::
+
+::: {}
+
+
+::: {.pendiente}
+**Figure S02-F37s · pending** · `s02_f37s_mlp_dropout_strip.svg`
+
+strip: Linear → ReLU → Dropout → Linear → ReLU → Dropout → Linear
+:::
+
+
+:::
+::::
+
+[A Dropout layer after each hidden layer; none after the output.]{.pie}
+
+::: notes
+P2-16. The MLP of notebook 2.4.
+:::
+
+## Effect of dropout {.prediccion}
+
+:::: {.prediccion-cuerpo}
+::: {}
+::: {.panel .naranja}
+the wide MLP of notebook 2.3, same data, same η; only Dropout(0.5) is added
+:::
+:::
+
+::: {}
+[With dropout p = 0.5, what happens to the training loss and to the gap?]{.pregunta}
+
+::::: {.opciones}
+::: {}
+[A]{.letra} training loss lower, gap larger
+:::
+::: {}
+[B]{.letra} training loss higher, gap smaller
+:::
+::: {}
+[C]{.letra} both unchanged
+:::
+:::::
+:::
+::::
+
+[Write down your answer. You will check it in notebook 2.4.]{.pie}
+
+::: notes
+P2-17, prediction 4. Answer B.
+:::
+
+## Guided practice 2.4 · Dropout y weight decay {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.4]{.rotulo style="color:#167d78;font-weight:700"}
+[Dropout y weight decay]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_4_regularizacion.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_4_regularizacion.ipynb)]{.abrir}
+
+![](../figures/s02_r04_regularization.svg)
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. `train()` vs `eval()` on the same input.
+2. One weight-decay step by hand.
+3. Three runs, one change each: none, dropout, weight decay.
+4. *Tu turno:* dropout and weight decay together.
+:::
+::::
+
+::: notes
+P2-18.
+:::
+
+## Effect of regularization
+
+::: {.lienzo}
+![](../figures/s02_r04_regularization.svg)
+:::
+
+[Both regularizers delay the turn and keep the validation loss lower at the end: 0.56 and 0.53 against 0.68.]{.pie}
+
+::: notes
+P2-19. Notebook 2.4. Best validation loss: 0.52 (none), 0.50 (dropout), 0.51 (weight decay).
+:::
+
+## Exercises 2.A–2.C
+
+:::: {.ejercicio-tarjetas}
+::: {}
+[2.A]{.id}
+[Dropout probability]{.tit}
+p = 0.2, 0.5 and 0.8: compare the validation curves.
+
+[from notebook 2.4 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/2A_probabilidad_dropout)]{.desde}
+:::
+::: {}
+[2.B]{.id}
+[More data]{.tit}
+8 000 images instead of 2 000 (answers the prediction).
+
+[from notebook 2.3 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/2B_mas_datos)]{.desde}
+:::
+::: {}
+[2.C]{.id}
+[Forgetting model.eval()]{.tit}
+Evaluate in train() mode and in eval() mode.
+
+[from notebook 2.4 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/2C_olvidar_eval)]{.desde}
+:::
+::::
+
+[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P2-20.
+:::
+
+## A training recipe {.divisor}
+
+[Part 3]{.parte}
+
+[So far: a model that generalizes.<br>Now: train it faster, and catch the bugs before a long run.]{.hasta}
+
+::: notes
+P3-01.
+:::
+
+## Effect of the learning rate
+
+::: {.lienzo}
+![](../figures/s02_r05_eta_curves.svg)
+:::
+
+[Too small crawls, a good η drops fast, too large jumps around and never settles.]{.pie}
+
+::: notes
+P3-02. Notebook 2.5: SGD with η = 0.001, 0.03 and 1 on the 784 → 256 → 10 MLP. Same regimes as S01 (E4).
+:::
+
+## Learning-rate search
+
+::: {.lienzo}
+![](../figures/s02_r05a_eta_search.svg)
+:::
+
+[Try values a factor of about 3 apart for a few epochs; the best η sits just below where training breaks.]{.pie}
+
+::: notes
+P3-02a. Notebook 2.5, section 8: 7 values × 3 epochs. Best at 0.1; at 1 it breaks.
+:::
+
+## Gradient descent in a narrow valley
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F53 · pending** · `s02_f53_sgd_valley.svg`
+
+SGD zig-zags across a narrow valley (from the A02 data)
+:::
+
+
+:::
+
+[When the cost is steep in one direction and flat in another, SGD zig-zags across and crawls along.]{.pie}
+
+::: notes
+P3-03. The valley L = ½(u² + 20 v²) of the v2 animation.
+:::
+
+## Momentum
+
+:::: {.figpanel}
+::: {.fig .animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s02_a02_v3_poster.png">
+  <source src="../figures/s02_a02_momentum_valley_v3.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s02_a02_v3_poster.png" alt="final frame of the animation">
+```
+:::
+
+::: {.panel}
+[equation 4]{.rotulo}
+
+::: {.ecuacion}
+$$
+v \leftarrow \beta v + \frac{\partial L}{\partial w}, \quad w \leftarrow w - \eta v
+$$
+:::
+
+v: a velocity that sums past gradients
+
+the zig-zags cancel; the steady direction adds up
+:::
+::::
+
+[Momentum remembers the direction of past steps, so it keeps moving along the valley.]{.pie}
+
+::: notes
+P3-04, equation 4. β = 0.9 is the usual value. Notebook 2.5 checks two steps by hand. Play the animation (A02v3).
+:::
+
+## Adaptive learning rates
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F42 · pending** · `s02_f42_adaptive_steps.svg`
+
+two parameters with very different gradient sizes get steps of similar size
+:::
+
+
+:::
+
+[Divide each step by the recent size of that parameter's gradient: every parameter moves at a similar pace (RMSProp).]{.pie}
+
+::: notes
+P3-05. Named: RMSProp is Adam's second half. No formula.
+:::
+
+## Adam
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F43 · pending** · `s02_f43_optimizer_paths.svg`
+
+SGD · momentum · Adam trajectories on the same narrow valley
+:::
+
+
+:::
+
+[Adam combines momentum with a step size per parameter; η = 10⁻³ is a good default.]{.pie}
+
+::: notes
+P3-06. Adapted from v2 F09 (RMSProp panel dropped).
+:::
+
+## Optimizers in PyTorch
+
+:::: {.codigo-panel}
+::: {}
+```python
+torch.optim.SGD(params, lr=0.01)
+torch.optim.SGD(params, lr=0.01, momentum=0.9)
+torch.optim.Adam(params, lr=1e-3)
+torch.optim.AdamW(params, lr=1e-3, weight_decay=0.01)
+```
+:::
+
+::: {.panel}
+[one line changes]{.rotulo}
+the loop, the model and the data stay the same
+
+[AdamW]{.rotulo}
+Adam with weight decay applied correctly: the default for large models
+:::
+::::
+
+[Changing the optimizer is changing one line.]{.pie}
+
+::: notes
+P3-07. With Adam, weight_decay= mixes the penalty with the per-parameter scaling; AdamW keeps them apart. Exercise 3.B and the integrator use it.
+:::
+
+## Comparison of optimizers {.prediccion}
+
+:::: {.prediccion-cuerpo}
+::: {}
+::: {.panel .naranja}
+MLP 784 → 256 → 10, 10 000 images, batches of 64
+:::
+:::
+
+::: {}
+[Same MLP, same start, 10 epochs. Which reaches the lowest validation loss?]{.pregunta}
+
+::::: {.opciones}
+::: {}
+[A]{.letra} SGD, η = 0.01
+:::
+::: {}
+[B]{.letra} SGD + momentum, η = 0.01
+:::
+::: {}
+[C]{.letra} Adam, η = 10⁻³
+:::
+:::::
+:::
+::::
+
+[Write down your answer. You will check it in notebook 2.5.]{.pie}
+
+::: notes
+P3-08, prediction 5. Real run: SGD 0.49, momentum 0.42, Adam 0.42 — momentum and Adam tie, both far below SGD.
+:::
+
+## Learning-rate schedules
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F44 · pending** · `s02_f44_schedules.svg`
+
+η per epoch: constant (gray dashed) vs cosine (teal)
+:::
+
+
+:::
+
+[Large steps early to move fast, small steps late to settle. Transformers add a short warmup first (exercise 3.A).]{.pie}
+
+::: notes
+P3-09. One schedule taught: cosine. Step and plateau schedules exist; warmup is exercise 3.A and S06.
+:::
+
+## The cosine schedule in PyTorch
+
+:::: {.codigoarriba}
+::: {}
+```python
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
+for epoch in range(epochs):
+    train_one_epoch(model, loader, optimizer)
+    scheduler.step()          # once per epoch, after the batches
+```
+:::
+
+::: {}
+
+
+::: {.pendiente}
+**Figure S02-F44s · pending** · `s02_f44s_schedules_strip.svg`
+
+strip: cosine η per epoch
+:::
+
+
+:::
+::::
+
+[The scheduler changes η inside the optimizer; call step() once per epoch.]{.pie}
+
+::: notes
+P3-10.
+:::
+
+## Guided practice 2.5 · Tasa de aprendizaje y optimizadores {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.5]{.rotulo style="color:#167d78;font-weight:700"}
+[Tasa de aprendizaje y optimizadores]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_5_optimizadores.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_5_optimizadores.ipynb)]{.abrir}
+
+![](../figures/s02_r06_optimizers.svg)
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. Three values of η: slow, good, unstable.
+2. Two momentum steps by hand.
+3. SGD → momentum → Adam → Adam + cosine: check your prediction.
+4. *Tu turno:* the largest η that still works for Adam.
+:::
+::::
+
+::: notes
+P3-11.
+:::
+
+## Results of the optimizers
+
+::: {.lienzo}
+![](../figures/s02_r06_optimizers.svg)
+:::
+
+[Momentum and Adam reach in 3 epochs what SGD reaches in 10; the cosine schedule adds a last improvement.]{.pie}
+
+::: notes
+P3-12. Notebook 2.5. Final validation loss: SGD 0.49, momentum 0.42, Adam 0.42, Adam + cosine 0.37 (87 %).
+:::
+
+## Choice of activation function
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F45 · pending** · `s02_f45_activations.svg`
+
+sigmoid, tanh, ReLU with their derivatives; saturation shaded
+:::
+
+
+:::
+
+[Sigmoid and tanh flatten out, and their slope vanishes there; ReLU keeps slope 1. Use ReLU in hidden layers; GELU in Transformers (S06).]{.pie}
+
+::: notes
+P3-13. The output layer has no activation: the loss applies softmax. S01 exercise 3.B compared them on the moons.
+:::
+
+## Batch normalization
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F46 · pending** · `s02_f46_batchnorm.svg`
+
+per feature over the batch: standardize, then scale and shift
+:::
+
+
+:::
+
+::: {.panel}
+[in the model]{.rotulo}
+`nn.Linear(784, 256)`<br>
+`nn.BatchNorm1d(256)`<br>
+`nn.ReLU()`
+
+[train vs eval]{.rotulo}
+statistics of the batch in `train()`; stored averages in `eval()`
+:::
+::::
+
+[Standardize each unit over the batch, then let the network learn the scale and shift it needs.]{.pie}
+
+::: notes
+P3-14. One slide; details → Further reading. Exercise 3.C: plain SGD goes from 0.49 to 0.42 with BatchNorm. CNNs in S03 use BatchNorm2d.
+:::
+
+## Vanishing and exploding gradients
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F47 · pending** · `s02_f47_gradient_depth.svg`
+
+gradient size per layer, 8-layer MLP, sigmoid vs ReLU (real run)
+:::
+
+
+:::
+
+::: {.panel}
+[the problem]{.rotulo}
+backpropagation multiplies one factor per layer: the signal can shrink or grow with depth
+
+[what practice does]{.rotulo}
+ReLU, PyTorch's default initialization, BatchNorm, residual connections (S03)
+
+[*Para leer más →* D2L §5.4]{.rotulo}
+:::
+::::
+
+[In a deep network with sigmoid the first layers get almost no gradient; with ReLU they still learn.]{.pie}
+
+::: notes
+P3-15. Named, not taught: not in Part A. Link on Further reading.
+:::
+
+## Weight initialization
+
+:::: {.figpanel}
+::: {.fig}
+
+
+::: {.pendiente}
+**Figure S02-F48 · pending** · `s02_f48_zero_init.svg`
+
+training loss, all-zero weights vs PyTorch default (real run)
+:::
+
+
+:::
+
+::: {.panel}
+[the problem]{.rotulo}
+if all weights start equal, all units compute and learn the same thing
+
+[what PyTorch does]{.rotulo}
+`nn.Linear` already starts from small random weights at a scale suited to its size (Kaiming-style)
+
+[*Para leer más →* deeplearning.ai, Initializing neural networks]{.rotulo}
+:::
+::::
+
+[All-zero weights never break the symmetry: the loss stays flat. The default initialization just works.]{.pie}
+
+::: notes
+P3-16. Named, not taught: not in Part A.
+:::
+
+## Sanity checks
+
+:::: {.figpanel}
+::: {.fig}
+![](../figures/s02_r07_overfit_batch.svg)
+:::
+
+::: {.panel}
+1. the initial loss is ≈ ln C
+2. the shapes and the parameter count are what you expect
+3. the model memorizes one batch: loss → 0
+4. every gradient is finite and non-zero
+:::
+::::
+
+[Seconds of checks before hours of training. Here a softmax put in the model by mistake passes check 1 and fails check 3.]{.pie}
+
+::: notes
+P3-17. Notebook 2.6: the healthy MLP reaches 0.0005 on 64 examples; with the extra softmax the loss cannot go below about 1.46.
+:::
+
+## Diagnosing a training run
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F49 · pending** · `s02_f49_diagnostics.svg`
+
+symptom → what to check → what to try, five rows
+:::
+
+
+:::
+
+[Read the symptom, measure, then change one thing at a time.]{.pie}
+
+::: notes
+P3-18. Adapted from v2 F19, cut to the topics of S01–S02.
+:::
+
+## Reproducibility
+
+:::: {.codigo-panel}
+::: {}
+```python
+def una_epoca(semilla=None):
+    if semilla is not None:
+        torch.manual_seed(semilla)
+    modelo = MLP()                          # initial weights
+    cargador = DataLoader(..., shuffle=True)  # batch order
+    ...
+una_epoca(0), una_epoca(0)   # (0.8429, 0.8429)
+una_epoca(), una_epoca()     # (0.8410, 0.8564)
+```
+:::
+
+::: {.panel}
+[a seed fixes]{.rotulo}
+the initial weights, the order of the batches, dropout
+
+[still varies]{.rotulo}
+some GPU operations, other library versions
+:::
+::::
+
+[Fix the seed before building the model and the DataLoader, and record it with the run.]{.pie}
+
+::: notes
+P3-19. Notebook 2.6, section 8. The integrator logs the seed in MLflow.
+:::
+
+## Guided practice 2.6 · Depurar y reproducir {.practica}
+
+:::: {.tarjeta}
+::: {}
+[Notebook 2.6]{.rotulo style="color:#167d78;font-weight:700"}
+[Depurar y reproducir]{.nombre}
+
+[12 min]{.tiempo-grande}
+
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_6_depurar.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_6_depurar.ipynb)]{.abrir}
+
+![](../figures/s02_r07_overfit_batch.svg)
+:::
+
+::: {.mirar}
+**What to look at**
+
+1. The four checks on a healthy MLP.
+2. A planted bug: which check catches it?
+3. Same seed, same number; no seed, different numbers.
+4. *Tu turno:* remove `zero_grad()` — which check catches it?
+:::
+::::
+
+::: notes
+P3-20.
+:::
+
+## Exercises 3.A–3.C
+
+:::: {.ejercicio-tarjetas}
+::: {}
+[3.A]{.id}
+[Warmup + cosine]{.tit}
+Two epochs of warmup before the cosine schedule.
+
+[from notebook 2.5 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/3A_warmup_coseno)]{.desde}
+:::
+::: {}
+[3.B]{.id}
+[AdamW]{.tit}
+Adam → AdamW with weight decay.
+
+[from notebook 2.5 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/3B_adamw)]{.desde}
+:::
+::: {}
+[3.C]{.id}
+[BatchNorm]{.tit}
+Add BatchNorm1d to the MLP trained with plain SGD.
+
+[from notebook 2.5 · 5 min · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/02_deep_training/notebooks/ejercicios/3C_batchnorm)]{.desde}
+:::
+::::
+
+[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P3-21. 3.A and 3.B are adapted from Raschka & Lightning AI, Deep Learning Fundamentals.
+:::
+
+## Summary: a training recipe
+
+::: {.lienzo}
+
+
+::: {.pendiente}
+**Figure S02-F50 · pending** · `s02_f50_recipe.svg`
+
+data → model → loss → optimizer → checks → best checkpoint → prediction
+:::
+
+
+:::
+
+[Prepare the data, pick a model and a loss, train with Adam and a schedule, check first, keep the best, then predict.]{.pie}
+
+::: notes
+C-01.
+:::
+
+## Exit question
+
+::: {.salida}
+Your validation loss starts rising at epoch 8 while the training loss keeps falling. Name two things you would try, and how you would know which one helped.
+:::
+
+[Answer in one or two sentences.]{.pie}
+
+::: notes
+C-02. Discussed in class, not collected.
+:::
+
+## Evaluation event 1
+
+:::: {.tres}
+::: {}
+[Part A · in class]{.rotulo}
+six short questions on figures from real runs · 30 min · individual, no computer · next session
+:::
+::: {}
+[Part B · at home]{.rotulo}
+the Covertype integrator: your model, your optimizer, prediction on raw rows · pairs · one week
+:::
+::: {}
+[delivery]{.rotulo}
+one private GitHub repo per pair for the whole course, folder `evento1/`
+:::
+::::
+
+[Details in `evaluations/event_1/README.md`. Only what was taught is asked; named topics are not.]{.pie}
+
+::: notes
+C-03. 40 % Part A, 60 % Part B.
+:::
+
+## Further reading
+
+:::: {.lecturas}
+::: {}
+**Vanishing gradients and initialization**<br>
+[Dive into Deep Learning, §5.4](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) · deeplearning.ai, [Initializing neural networks](https://www.deeplearning.ai/ai-notes/initialization/)
+:::
+::: {}
+**The optimizer family**<br>
+S. Ruder, [An overview of gradient descent optimization algorithms](https://www.ruder.io/optimizing-gradient-descent/) · Distill, [Why momentum really works](https://distill.pub/2017/momentum/)
+:::
+::: {}
+**Batch normalization**<br>
+[Dive into Deep Learning, §8.5](https://d2l.ai/chapter_convolutional-modern/batch-norm.html)
+:::
+::: {}
+**A practical recipe**<br>
+A. Karpathy, [A recipe for training neural networks](https://karpathy.github.io/2019/04/25/recipe/)
+:::
+::::
+
+[*Para leer más*: optional, not evaluated. Several notebooks adapt S. Raschka & Lightning AI, [Deep Learning Fundamentals](https://lightning.ai/courses/deep-learning-fundamentals/).]{.pie}
+
+::: notes
+C-04.
+:::
