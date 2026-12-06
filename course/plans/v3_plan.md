@@ -204,4 +204,5 @@ Rough effort: S01–S02 and S05 are mostly **adaptation of v1** (port Lightning 
 1. **Slide language.** v1 decks were in Spanish; v2 are in English. Keep English, or go back to Spanish to lower the load?
 2. **Old v1 PDF decks.** Reuse them as they are for S01–S02 (fast, proven) or rebuild in Marp in the v2 visual style (consistent, slower)?
 3. **Deployment.** v1 had a FastAPI/inference notebook in L03-04 and L06; v2 left it out. Keep out, or add one optional notebook in S06?
-4. **Integrative project (35 %).** Keep as in `evaluation_strategy.md`, or simplify its checkpoints in line with the lighter course?
+4. **Slide tool: Marp or Quarto (Reveal.js).** Decided after a pilot of one S01 part in Quarto, checking the exported PDF on the tablet (see `CLAUDE.md`).
+5. **Integrative project (35 %).** Keep as in `evaluation_strategy.md`, or simplify its checkpoints in line with the lighter course?
