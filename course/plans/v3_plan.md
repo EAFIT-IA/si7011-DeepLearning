@@ -16,7 +16,7 @@ Instructor planning document, same role as `S04_plan.md`–`S06_plan.md`, at cou
 |---|---|---|---|
 | Slides per session | long PDFs, but mostly incremental builds of one figure; almost no derivations | 70–84 Marp slides, 5 parts | **≤ 70 slides, 3 parts**, one idea each (4-hour session: ~2 h lecture + ~2 h practice) |
 | Display equations per deck | a handful | S01: 42 · S02: 51 · S03: 22 · S04–S06: 12–16 | **≤ 8**, only the ones students use in a notebook |
-| Notebooks per session | many, but short (~100–200 lines, 8–15 code cells), one change each | 5 worked + 1 integrating, 30–54 cells, 230–360 lines each | **6 short worked notebooks + 3 exercise notebooks** (2 + 1 per part, solutions public) + an integrating exercise only where it is graded |
+| Notebooks per session | many, short (120–250 lines, 8–26 one-line-ish code cells), one change each, plus 5+ tiny exercises per lecture | 5 worked + 1 integrating, 30–54 cells, 230–360 lines each | **6 worked notebooks + 6–9 tiny exercises** (2 + 2–3 per part, v1 format, solutions public) + an integrating exercise only where it is graded |
 | Tooling | PyTorch (+ Lightning) | PyTorch + MLflow + Optuna + HF + TRL | PyTorch; MLflow only inside graded integrators; HF/TRL only in S06; **no Optuna** |
 
 The three things you flagged as the problem: **math/notation density, too many ideas per session, notebook load.** Every rule in section 2 attacks one of them.
@@ -36,8 +36,8 @@ What v2 got right and stays: the guiding question per session, prediction-before
    Each deck ends with one *Para leer más* slide that collects that session's links (section 4b).
 3. **Three parts per session** of ~80 min: ~40 min of slides (~23), then ~40 min of notebooks. ≤ 2 prediction slides per part. *(Revised 2026-12-05: the first draft's 40 slides were too little for a 4-hour session; the fix for v2 is density per slide, not fewer slides.)*
 4. **Minimal notation.** Keep x, ŷ, θ, L, η, φ (activation), σ (sigmoid only). Drop J(θ), J_B, L_i, δ as slide notation; say it in words ("the loss of the batch", "the signal that flows back").
-5. **Notebook chains in v1 style.** Each notebook ≤ 15 code cells, ≤ ~150 lines, runs in < 10 min on a Colab T4, and adds **one** change to the previous one. Worked (solved) examples with code comments that point to the slide; a short *Tu turno* at the end. Each part closes with an **exercise notebook** (3–5 TODOs, new dataset or variation, ungraded) with its solution in `notebooks/soluciones/`.
-6. **Integrating exercises only where graded** (S02, S03, S06 — the Part B of each event), in addition to the three exercise notebooks.
+5. **Notebooks in v1 style** (rules in `CLAUDE.md`): the same numbered skeleton in every notebook, short inspection cells, models built step by step, ≤ ~250 lines, < 10 min on a Colab T4, each adding **one** change to the previous one. Each part closes with **2–3 tiny exercises**, each changing one thing in a worked notebook (README + marked copy, solution in `notebooks/soluciones/`). Material adapted from Raschka & Lightning AI's *Deep Learning Fundamentals* carries an attribution line.
+6. **Integrating exercises only where graded** (S02, S03, S06 — the Part B of each event), in addition to the small exercises.
 7. **Every taught topic must be used later or graded.** If it does not feed a notebook, an exam question or a later session, it drops to *name it* or *skip*.
 
 ---
@@ -57,7 +57,7 @@ What v2 got right and stays: the guiding question per session, prediction-before
 
 ## 4. Session by session
 
-> The per-session tables below were drafted for 4 notebooks per session. Each session's own plan (`v3_S0X_plan.md`) expands them to 6 worked + 3 exercise notebooks and ~70 slides; S01 is done.
+> The per-session tables below were drafted for 4 notebooks per session. Each session's own plan (`v3_S0X_plan.md`) expands them to 6 worked notebooks + 6–9 small exercises and ~70 slides; S01 is done. v1 exercises to reuse are listed in each session plan.
 
 Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo. "Adapt" means rewrite to the rules in section 2.
 
@@ -73,15 +73,15 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 
 | Notebook | Source |
 |---|---|
-| 1.1 La neurona artificial | v1 `what-is-pytorch.ipynb` (tensors) + new: one neuron by hand, dot product, boundary |
-| 1.2 La capa lineal | new: rows of W, batches `X @ W.T + b`, `nn.Linear` shapes |
-| ✎ Ejercicio 1 · Una capa lineal a mano | new |
-| 1.3 Autograd y descenso de gradiente | v1 `automatic-differentiation.ipynb` (adapt); learning-rate experiment |
-| 1.4 Regresión logística en PyTorch | v1 `logreg-part.ipynb` / `1_3-LogisticRegression-HalfMoon` (adapt); the loop later sessions reuse |
-| ✎ Ejercicio 2 · Autenticación de billetes | v1 `excercises/banknotes` (adapt) |
-| 1.5 MLP: XOR y media luna | v1 L2 `mlp-pytorch-xor.ipynb` (adapt) |
+| 1.1 La neurona artificial | v1 `what-is-pytorch` (tensors) + new, built in the v1 perceptron notebook's style |
+| 1.2 La capa lineal | new |
+| ✎ 1.A–1.C | random weights (v1 ex. 2 idea) · a layer by hand · counting parameters |
+| 1.3 Autograd y descenso de gradiente | v1 `automatic-differentiation` (adapt) |
+| 1.4 Regresión logística en PyTorch | v1 `logreg-part` (Raschka, unit 3.6; adapt + attribution) |
+| ✎ 2.A–2.C | learning rate (v1 ex. 3 idea) · standardization (v1) · banknotes (v1) |
+| 1.5 MLP: XOR y media luna | v1 `mlp-pytorch-xor` (Raschka, unit 4; adapt + attribution) |
 | 1.6 Del entrenamiento a la predicción | new: save → load → predict |
-| ✎ Ejercicio 3 · Un MLP en datos tabulares | new (breast cancer, scikit-learn); the v2 multiclass tabular exercise moves to 2.1 (needs softmax) |
+| ✎ 3.A–3.C | changing the layers (v1) · another activation · a tabular dataset (breast cancer) |
 
 ### S02 · Training well
 
@@ -183,7 +183,7 @@ The *named* topics can show up in the integrative project (a student who hits ex
 | | v2 | v3 |
 |---|---:|---:|
 | Worked notebooks | 30 | 36 (6 per session) |
-| Exercise notebooks (ungraded, solutions public) | — | 18 (3 per session) |
+| Exercises (ungraded, v1 format, solutions public) | — | 36–54 (6–9 per session) |
 | Integrating exercises | 6 | 3 |
 | Typical size | 30–50 cells | ≤ 15 code cells |
 

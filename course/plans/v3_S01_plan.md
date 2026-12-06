@@ -9,6 +9,7 @@ Instructor planning document for v3 (rules in `CLAUDE.md`, course map in `v3_pla
 **Status: draft, revision 3 (2026-12-05).**
 - Rev. 2: S01 opens with one neuron (weights and bias), goes to a layer (w·x → W x, each row of W is a neuron), then cost, loop and gradients. Perceptron dropped.
 - Rev. 3: a 4-hour session needs more than 40 slides. **~2 h lecture + ~2 h practice, 70 slides, 6 worked notebooks + 3 exercise notebooks** (solutions public). Density rules unchanged: one idea per slide, ≤ 25 words, ≤ 8 equations.
+- Rev. 4: notebooks follow the v1 notebooks (same numbered skeleton, short cells, models built step by step, ≤ ~250 lines) and the exercises follow v1's format: **2–3 tiny exercises per part**, each changing one thing in a worked notebook. Perceptron stays out (instructor's decision).
 - Built so far: Opening + Part 1 of rev. 2 (`slides/S01_v3_slides.qmd`), Part 2 pilot (`slides/S01_part2_pilot.qmd`); both get the new slides of rev. 3.
 
 ---
@@ -41,9 +42,9 @@ What S01 **does not** cover, so later sessions own it: softmax and multiclass, t
 | Notation | L, L_i, J(θ), J_B, δ, ∇L, ℒ | x, ŷ, θ, L, η, φ, σ — everything else in words |
 | Regression thread (MSE, residuals, E1) | Part 1 | **cut**: S01 is classification from the first slide |
 | Perceptron and its update rule | — | **skip**: one historical slide (P1-05) |
-| One neuron → a layer (w·x → W x, batches) | 2 slides | **the spine of Part 1** (12 slides, 2 notebooks, 1 exercise) |
+| One neuron → a layer (w·x → W x, batches) | 2 slides | **the spine of Part 1** (12 slides, 2 notebooks, 3 exercises) |
 | Chain rule, δ signals, per-parameter gradients | 6 slides | computational graph + autograd (2 slides), backprop as one animated slide + *Para leer más* |
-| Notebooks | 1 long tutorial (60 min) + 1 exercise | **6 short worked notebooks + 3 exercises** with solutions |
+| Notebooks | 1 long tutorial (60 min) + 1 exercise | **6 worked notebooks in the v1 skeleton + 9 tiny exercises** (v1 format) with solutions |
 
 ---
 
@@ -85,7 +86,7 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | P1-18 | **P** Parameters of a linear layer | `nn.Linear(3, 4)`: 7, 12 or 16? | | ✓ built |
 | P1-19 | ★ Guided practice 1.2 · The linear layer · 12 min | | | |
 | P1-20 ✓ | Parameter count of `nn.Linear` | `weight.shape == (4, 3)`, 16 parameters | | code |
-| P1-21 | ✎ Exercise 1 · A linear layer by hand · 15 min | | | |
+| P1-21 | ✎ Exercises 1.A–1.C · 15 min | one line each: random weights · a layer by hand · counting parameters | | |
 
 ### Part 2 · Learning by gradient descent (24) · ~80 min
 
@@ -111,12 +112,12 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | P2-16 | The gradient of a layer | build F31: W next to its gradient, row i ↔ neuron i; `W.grad.shape == W.shape` | | new F31 |
 | P2-17 | Gradient descent in two parameters | E3, two-weight ending: steps across the contours of the cost | | E3 (relabel) |
 | P2-18 ✓ | Mini-batch gradient descent | full batch vs mini-batch of 32, same η; caption defines *batch*, *iteration*, *epoch* | | R02 |
-| P2-19 | **P** Effect of the batch size | batch 8 vs 128: which curve is noisier, which reaches a lower cost per epoch? | | — (answered in Exercise 2) |
+| P2-19 | **P** Effect of the batch size | batch 8 vs 128: which curve is noisier, which reaches a lower cost per epoch? | | — (answered in the *Tu turno* of 1.4) |
 | P2-20 | The training loop in PyTorch | `ŷ = model(x)` → `loss` → `backward()` fills `.grad` → `step()` moves W and b | | new F28 (F16 without J) |
 | P2-21 | Training and validation data | the model is judged on examples it did not train on; split before training | | new F43 |
 | P2-22 | ★ Guided practice 1.4 · Logistic regression in PyTorch · 12 min | | | |
 | P2-23 | Results on the half moons | boundary and validation accuracy of 1.4 (≈ 85 %): a line is not enough | | R03 |
-| P2-24 | ✎ Exercise 2 · Banknote authentication · 15 min | | | |
+| P2-24 | ✎ Exercises 2.A–2.C · 15 min | one line each: the learning rate · standardization · banknotes | | |
 
 ### Part 3 · Nonlinear models (19) · ~70 min
 
@@ -142,7 +143,7 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | P3-16 | From training to prediction | the pipeline: data → training → saved model → prediction on new inputs | | new F46 |
 | P3-17 | Saving and loading a model | `torch.save(state_dict)` → new model → `load_state_dict` → `predecir(x_nuevo)` | | code |
 | P3-18 | ★ Guided practice 1.6 · From training to prediction · 12 min | | | |
-| P3-19 | ✎ Exercise 3 · An MLP on tabular data · 15 min | | | |
+| P3-19 | ✎ Exercises 3.A–3.C · 15 min | one line each: changing the layers · another activation · a tabular dataset | | |
 
 ### Closing (3)
 
@@ -152,7 +153,7 @@ Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway
 | C-02 | Exit question | *Why can a single neuron not separate the half moons, and what changes with a hidden layer?* | |
 | C-03 | Further reading (*Para leer más*) | links §5 | |
 
-**Count:** 3 + 21 + 24 + 19 + 3 = **70 slides**; 5 predictions (P1-11, P1-18, P2-11, P2-19, P3-10); 6 guided practices; 3 exercises. In the PDF, with build steps as pages, roughly 110–120 pages.
+**Count:** 3 + 21 + 24 + 19 + 3 = **70 slides**; 5 predictions (P1-11, P1-18, P2-11, P2-19, P3-10); 6 guided practices; 9 small exercises in 3 exercise slides. In the PDF, with build steps as pages, roughly 110–120 pages.
 
 ---
 
@@ -193,7 +194,7 @@ Eight animations. In the PDF each one shows its poster without player controls; 
 |---|---|---|---|
 | 1 | z = w₁x₁ + w₂x₂ + w₃x₃ + b = w·x + b | P1-06 | 1.1 |
 | 2 | z = W x + b | P1-14 | 1.2 |
-| 3 | Z = X Wᵀ + b | P1-16 | 1.2, Exercise 1 |
+| 3 | Z = X Wᵀ + b | P1-16 | 1.2, exercise 1.B |
 | 4 | σ(z) = 1 / (1 + e^(−z)) | P2-02 | 1.3 |
 | 5 | loss = −[y log ŷ + (1 − y) log(1 − ŷ)] | P2-05 | 1.3 → 1.4 (`BCEWithLogitsLoss`) |
 | 6 | L(θ) = (1/n) Σ loss(ŷᵢ, yᵢ) | P2-07 | 1.3 (`.mean()`), 1.4 |
@@ -215,42 +216,55 @@ L is the cost (the average); the loss of one example is the word *loss*, never L
 
 ## 6. Notebooks
 
-Per part: two worked notebooks (~12 min each) and one exercise notebook (~15 min). Each worked notebook adds **one** change to the previous one. All ≤ 15 code cells, ≤ ~150 lines, CPU in < 2 min. Spanish, comments that point to the slide (`# P2-10: w ← w − η ∂L/∂w`), Colab / Kaggle / Lightning badges.
+### Format (from the v1 notebooks)
 
-**Files:** `sessions/01_learning/notebooks/sesion_01_X_<tema>.ipynb` (worked), `sesion_01_ejercicio_X_<tema>.ipynb` (exercise), `soluciones/sesion_01_ejercicio_X_<tema>_solucion.ipynb`.
+Every notebook uses the v1 skeleton, in Spanish: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Sections a notebook does not need are skipped, numbering kept (1.1 and 1.2 have no training, so they stop at 4 and 8). Short cells that show every intermediate result; the model class re-declared cell by cell as it grows; the slide's figure embedded where the code implements it; comments that name the slide (`# P2-10: w ← w − η ∂L/∂w`). ≤ ~250 lines, CPU in < 2 min. Colab / Kaggle / Lightning badges.
 
-### Part 1
+Data in `sessions/01_learning/data/`, read by raw GitHub URL: `datos_juguete.tsv` (the v1 toy data, 2 features), `xor.csv` (v1), `billetes.txt` (v1 banknotes). The half moons come from `make_moons`, the breast cancer data from scikit-learn (no download).
 
-| Notebook | The one change | Data | Content | Answers | From |
-|---|---|---|---|---|---|
-| **1.1 La neurona artificial** | — (start) | the slide's numbers, then 2-D toy data | tensors and shapes; the neuron of P1-06 by hand (z = −1.5); `w @ x + b`; the dot product for aligned / orthogonal / opposed vectors; a hand-chosen boundary drawn over the toy data; which points are positive. *Tu turno*: move w and b until the boundary separates the toy data | P1-11 | v1 `what-is-pytorch` (tensors) + new |
-| **1.2 La capa lineal** | **many neurons at once**: rows of W | same toy data | three neurons as the rows of W, checked against 1.1 row by row; a batch: `X @ W.T + b` with its shapes; `nn.Linear(3, 4)`: shapes, parameter count, copy our W in and get the same Z. *Tu turno*: `nn.Linear(784, 10)` — how many parameters? | P1-18 | new |
-| ✎ **Ejercicio 1 · Una capa lineal a mano** | | toy data | TODO 1: write `capa(X, W, b)` for a batch; TODO 2: check it against `nn.Linear` with copied weights; TODO 3: choose W (2 × 2) and b by hand so that each neuron draws one of two given boundaries; TODO 4: count the parameters of three layers | | new |
+**Attribution** (first cell): 1.3, 1.4, 1.5, 2.B, 2.C and 3.A adapt notebooks or exercises from Raschka & Lightning AI, *Deep Learning Fundamentals* (course site and `github.com/Lightning-AI/dl-fundamentals`).
 
-### Part 2
+**Files:**
+```
+sessions/01_learning/notebooks/
+  sesion_01_1_neurona.ipynb … sesion_01_6_prediccion.ipynb
+  ejercicios/1A_pesos_aleatorios/{README.md, ejercicio_1A.ipynb}  … 3C_datos_tabulares/
+  soluciones/ejercicio_1A_solucion.ipynb …
+```
 
-| Notebook | The one change | Data | Content | Answers | From |
-|---|---|---|---|---|---|
-| **1.3 Autograd y descenso de gradiente** | the parameters **learn**: autograd gives the slope, the update moves them | L(w) = (w − 3)², then the toy data | `requires_grad`, `backward()`, `w.grad` = 2(w − 3); gradient descent by hand with η = 0.05 / 0.4 / 1.1; the 1.1 neuron with σ and the BCE cost, trained by hand; `W.grad.shape == W.shape`. *Tu turno*: the largest η that still converges on the toy data | P2-11 | v1 `automatic-differentiation` (adapt) |
-| **1.4 Regresión logística en PyTorch** | the hand-written update becomes **the PyTorch loop** | half moons (`make_moons`, 1 000 points, train/validation split) | `nn.Linear`, `BCEWithLogitsLoss`, `torch.optim.SGD`, `DataLoader`; the loop as `entrenar_epoca(...)`, reused by every later notebook; full batch vs mini-batch of 32; validation accuracy (≈ 85 %); saves `resultados_1_4.json` (→ R02, R03). *Tu turno*: batch of 8 and of 128 | — | v1 `logreg-part` / `1_3-LogisticRegression-HalfMoon` |
-| ✎ **Ejercicio 2 · Autenticación de billetes** | | banknote authentication (4 features, 1 372 rows; the v1 exercise data) | the 1.4 loop on a new dataset: TODO 1 split and standardize; TODO 2 define the model; TODO 3 train with batch 8 and 128 (answers P2-19); TODO 4 report validation accuracy | P2-19 | v1 `excercises/banknotes` (adapt) |
-
-### Part 3
+### Worked notebooks (one change each)
 
 | Notebook | The one change | Data | Content | Answers | From |
 |---|---|---|---|---|---|
-| **1.5 MLP: XOR y media luna** | **a hidden layer + ReLU**; the loop of 1.4 is unchanged | XOR, then the moons of 1.4 | 2-2-1 on XOR; 1, 2 and 8 hidden units on the moons; boundaries next to 1.4's line; saves `resultados_1_5.json` (→ R04). *Tu turno*: tanh instead of ReLU | P3-10 | v1 `mlp-pytorch-xor` (adapt) |
-| **1.6 Del entrenamiento a la predicción** | **the trained model leaves the notebook**: save → load → predict | the moons | train the 8-unit MLP of 1.5; `torch.save(model.state_dict())`; a fresh model + `load_state_dict`; `predecir(x_nuevo)` returning class and probability; check that a reloaded model gives identical outputs. *Tu turno*: predict five points typed by hand | — | new (pipeline thread) |
-| ✎ **Ejercicio 3 · Un MLP en datos tabulares** | | breast cancer (`sklearn.datasets.load_breast_cancer`, 30 features, no download) | TODO 1 logistic regression (Exercise 2 code) as baseline; TODO 2 an MLP with one hidden layer; TODO 3 compare validation accuracy; TODO 4 save the better model and predict five held-out rows | | new |
+| **1.1 La neurona artificial** | — (start) | the slide's numbers, then the toy data | 2) load and inspect the toy data; 3) scatter plot; 4) class `Neurona` built step by step: `__init__` (w, b) → `forward` (z = w·x + b, first with a loop, then with `w @ x`) → `predecir` (z > 0); the numbers of P1-07 (z = −1.5); dot products of aligned / orthogonal / opposed vectors; 8) boundary for hand-chosen w and b, accuracy on the toy data. *Tu turno*: move w and b until all toy points are on the right side | P1-11 | v1 `perceptron.ipynb` (structure; no update rule) + `what-is-pytorch` (tensors) |
+| **1.2 La capa lineal** | **many neurons at once** | the toy data | 4) `Neurona` ×3 → their weights stacked as the rows of W; `W @ x + b` checked neuron by neuron; a batch `X @ W.T + b` with every shape printed; `nn.Linear(3, 4)`: shapes, parameter count, copy our W in and get the same Z. *Tu turno*: parameters of `nn.Linear(784, 10)` | P1-18 | new, same skeleton |
+| **1.3 Autograd y descenso de gradiente** | the parameters **learn**: autograd gives the slope, the update moves them | L(w) = (w − 3)², then the toy data | `requires_grad`, `backward()`, `w.grad` = 2(w − 3); gradient descent by hand with η = 0.05 / 0.4 / 1.1 (plot of L per step); 4) the 1.1 neuron with σ, 6) trained by hand on the BCE cost with autograd; `W.grad.shape == W.shape`; 7) accuracy; 8) the boundary before and after training | P2-11 | v1 `automatic-differentiation` (adapt) |
+| **1.4 Regresión logística en PyTorch** | the hand-written update becomes **the PyTorch loop** | half moons (`make_moons`, train / validation) | 4) `RegresionLogistica(nn.Module)`; 5) `TensorDataset` + `DataLoader`; 6) the loop as `entrenar_epoca(...)`, reused by every later notebook; full batch vs mini-batch of 32 (→ R02); 7) `calcular_exactitud(...)` on validation (≈ 85 %); 8) the straight boundary on the moons (→ R03). *Tu turno*: batch 8 vs 128 (answers P2-19) | P2-19 | v1 `logreg-part` (Raschka 3.6; adapt) |
+| **1.5 MLP: XOR y media luna** | **a hidden layer + ReLU**; sections 5–7 unchanged from 1.4 | XOR, then the moons | 4) `MLP(nn.Module)` with `nn.Sequential`; XOR with 2 hidden units; the moons with 1, 2 and 8 (→ R04); 8) boundaries next to 1.4's line | P3-10 | v1 `mlp-pytorch-xor` (Raschka 4.x; adapt) |
+| **1.6 Del entrenamiento a la predicción** | **the trained model leaves the notebook** | the moons | the 8-unit MLP of 1.5; `torch.save(model.state_dict())`; a fresh model + `load_state_dict`; identical outputs checked; `predecir(x_nuevo)` → class and probability. *Tu turno*: five points typed by hand | — | new (pipeline thread) |
 
-**Pipeline thread:** each notebook opens with the same three-box figure (data → training → use) and highlights what it adds. 1.1–1.2 data → scores; 1.3 → learning; 1.4 → split, loop, validation; 1.5 → a better model; 1.6 → save, load, predict.
+### Exercises (v1 format: each changes one thing in a worked notebook, ~5 min)
+
+| Exercise | Starts from | The one change asked | From |
+|---|---|---|---|
+| **1.A Pesos aleatorios** | 1.1 | initialize w and b at random (seeded) instead of by hand; draw the boundary and the accuracy for five seeds — why do we need learning? | v1 perceptron ex. 2 (idea) |
+| **1.B Una capa a mano** | 1.2 | write `capa(X, W, b)` for a batch and check it against `nn.Linear` with the same weights | new |
+| **1.C Contar parámetros** | 1.2 | parameter count of `nn.Linear(784, 10)` and of a stack 784 → 128 → 10, by formula, then checked with `numel()` | new |
+| **2.A La tasa de aprendizaje** | 1.3 | find the largest η that still converges on the toy data; plot the cost for three values | v1 perceptron ex. 3 (idea) |
+| **2.B Estandarización** | 1.4 | train without and with standardized features; compare the cost curves | v1 logistic-regression ex. 2 (Raschka) |
+| **2.C Autenticación de billetes** | 1.4 | swap the moons for the banknote data (4 features); report validation accuracy | v1 logistic-regression ex. 1 (Raschka) |
+| **3.A Cambiar las capas** | 1.5 | two hidden layers instead of one; compare the boundary and accuracy | v1 MLP ex. 1 (Raschka) |
+| **3.B Otra activación** | 1.5 | tanh and sigmoid instead of ReLU | new |
+| **3.C Datos tabulares** | 1.6 | the breast cancer data (30 features): train, save, reload, predict five held-out rows | new |
+
+**Pipeline thread:** 1.1–1.2 data → scores; 1.3 → learning; 1.4 → split, loop, validation; 1.5 → a better model; 1.6 → save, load, predict.
 
 ---
 
 ## 7. Changes to `v3_plan.md` (made in this conversation)
 
-1. **Course rules** (also in `CLAUDE.md` and `style_guide.md`): 4-hour sessions, ≤ 70 slides, ≤ 6 predictions, per part 2 worked notebooks + 1 exercise notebook, solutions public in `notebooks/soluciones/`; academic slide titles.
-2. **S01 row and notebooks:** spine one neuron → layer → logistic regression → MLP; perceptron dropped; notebooks 1.1–1.6 and exercises 1–3 as in §6.
+1. **Course rules** (also in `CLAUDE.md` and `style_guide.md`): 4-hour sessions, ≤ 70 slides, ≤ 6 predictions, per part 2 worked notebooks + 2–3 small exercises in v1 format, solutions public in `notebooks/soluciones/`; notebooks in the v1 skeleton, ≤ ~250 lines; attribution for Raschka-derived material; academic slide titles.
+2. **S01 row and notebooks:** spine one neuron → layer → logistic regression → MLP; perceptron dropped; notebooks 1.1–1.6 and exercises 1.A–3.C as in §6.
 3. **1.4 *Tu turno* of rev. 1** (multiclass tabular exercise) moved to S02 2.1 — multiclass needs softmax. *To confirm.*
 4. **§4b:** the two S01 *Para leer más* rows.
 5. **§8 Slide tool:** pilot built; waiting for the tablet check.
@@ -261,5 +275,6 @@ Per part: two worked notebooks (~12 min each) and one exercise notebook (~15 min
 
 1. **Marp or Quarto** — the pilot and Part 1 are in Quarto. Check `S01_part2_pilot.pdf` and `S01_v3_slides.pdf` on the tablet.
 2. **Multiclass tabular exercise** in S02 (§7.3).
-3. **Exercise datasets:** banknotes (v1, file in the repo) and breast cancer (scikit-learn, no download) — fine, or a dataset closer to the students' fields?
-4. **Exit question** — one sentence, collected how (paper, form)?
+3. **Exercise datasets:** toy data, XOR and banknotes (v1 files, copied to `data/`), breast cancer (scikit-learn) — fine, or a dataset closer to the students' fields for 3.C?
+4. **License of the Raschka material:** the `dl-fundamentals` README states none; adapted notebooks carry an attribution line. Ask Lightning AI if the course will be published beyond the class?
+5. **Exit question** — one sentence, collected how (paper, form)?

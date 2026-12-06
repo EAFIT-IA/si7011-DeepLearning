@@ -34,9 +34,9 @@ Every taught topic must feed a notebook, an exam question or a later session; ot
 | Slides per session | ≤ 70 (~23 per part); a build sequence counts as one slide |
 | Display equations per deck | ≤ 8, only ones a notebook uses; picture first, formula after |
 | Prediction-before-experiment slides | ≤ 6 per session (≤ 2 per part) |
-| Notebooks per session | per part: **2 worked notebooks + 1 exercise notebook** → 6 worked + 3 exercises |
-| Notebook size | ≤ 15 code cells, ≤ ~150 lines, < 10 min on a Colab T4 (worked and exercise alike) |
-| Exercise notebooks | 3–5 TODOs, ungraded; solutions in the public repo, `notebooks/soluciones/` |
+| Notebooks per session | per part: **2 worked notebooks + 2–3 small exercises** → 6 worked + 6–9 exercises |
+| Notebook size | ≤ ~250 lines, short cells (one-line inspection cells encouraged, no cell limit), < 10 min on a Colab T4 |
+| Exercises | v1 style: each changes **one** thing in a worked notebook (a function, a hyperparameter, the dataset); ~5 min each, ungraded; solutions in the public repo, `notebooks/soluciones/` |
 | Integrating exercises | only where graded: S02 (Event 1), S03 (Event 2), S06 (Event 3); 3 TODOs each; in addition to the exercises |
 
 ## Conventions
@@ -46,7 +46,15 @@ Every taught topic must feed a notebook, an exam question or a later session; ot
 - **Slide tool — pending decision, Marp or Quarto:** v2 decks are Marp. Since v3 rewrites every deck, it is the moment to move to **Quarto (Reveal.js)** if it is worth it: native fragments for v1-style builds, one shared `.scss` theme, figures drawn in the deck from saved notebook results, a path to a course book. **First task of the S01 conversation:** convert one cut-down part of S01 to Quarto as a pilot, with `pdf-separate-fragments: true`, and export the PDF; the instructor checks it on the tablet (the PDF is what is presented). Decide then, record the decision here and in `v3_plan.md` §8, and build all v3 decks with the chosen tool. Until decided, write slide content as plain Markdown and keep Marp-only syntax (`![bg]`, `_class`) to a minimum so either tool works.
 - **Slide titles are academic:** short noun phrases, as textbook section headings ("The artificial neuron", "Gradient descent", "Matrix form of a layer"). No claim-sentences, catchy or conversational titles; the takeaway goes in the caption under the figure (`style_guide.md` §2).
 - **Slides:** one idea per slide; more slides is fine, denser slides are not (v2 failed on density: equations, several figures and derivations per slide). Animations are kept where they show something a still figure cannot; the PDF is presented from a tablet, animations from the PC.
-- **Notebooks:** v1-style chains — each worked notebook adds **one** change to the previous one. Worked (solved) examples with a short *Tu turno* at the end; each part closes with an **exercise notebook** (TODOs on a new dataset or variation, solution in `notebooks/soluciones/`). Code comments link the code to the slide. Insist on the data → training → deployment pipeline. Pure PyTorch (no Lightning); Hugging Face / TRL / peft only in S06; MLflow only inside graded integrators; no Optuna. Every notebook has open-in Colab, Kaggle and Lightning badges (`tools/add_open_in_badges.py`).
+- **Notebooks follow the v1 notebooks** (`jdmartinev/SI7011-DeepLearning`, Lecture01–02), which students rated highly:
+  - **One skeleton for every notebook**, numbered sections in Spanish: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. A notebook that does not need a section skips it but keeps the numbering. Students learn the skeleton once; each notebook changes one section.
+  - **Short cells**: look at every intermediate result (`X.shape`, `np.bincount(y)`, the first rows).
+  - **Models built step by step**: the class is re-declared cell by cell (`__init__` → `forward` → …) so students see it grow.
+  - **Plain code, little prose**: explicit loops; the slide's figure embedded where the notebook implements it.
+  - **Chains**: each worked notebook adds **one** change to the previous one, on the same data where possible. Worked (solved) examples with a short *Tu turno* at the end.
+  - **Exercises as in v1**: one folder per exercise, `ejercicios/<id>_<tema>/` with a `README.md` (the task, with the code to modify) and a copy of the worked notebook with the cell to change marked; solution in `notebooks/soluciones/`.
+  - **Data files in the repo** (`sessions/0X_*/data/`), read by raw GitHub URL so Colab and Kaggle need no download step.
+  - **Attribution**: a notebook adapted from Raschka & Lightning AI's *Deep Learning Fundamentals* says so in its first cell, with links to the course and to `Lightning-AI/dl-fundamentals`. Code comments link the code to the slide. Insist on the data → training → deployment pipeline. Pure PyTorch (no Lightning); Hugging Face / TRL / peft only in S06; MLflow only inside graded integrators; no Optuna. Every notebook has open-in Colab, Kaggle and Lightning badges (`tools/add_open_in_badges.py`).
 - **Datasets reused across sessions** so each result has a reference: Fashion-MNIST, CIFAR-10, EuroSAT, Bike Sharing, IMDB.
 - **Figures:** `figures/figure_prompts.md` holds only figures for an image generator; figures and animations made by script do not go there.
 - **Student-facing READMEs** are written for students: no instructor or maintenance notes.
