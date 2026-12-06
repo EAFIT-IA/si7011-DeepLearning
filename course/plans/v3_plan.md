@@ -27,12 +27,18 @@ What v2 got right and stays: the guiding question per session, prediction-before
 
 ## 2. Design rules for v3
 
-1. **One idea per slide, intuition first.** A formula appears only after the picture, and only if a notebook uses it. Derivations (variance-preserving init, InfoNCE as cross-entropy, √d_k, BPTT products, scaling laws) move to a short *"Para profundizar"* appendix at the end of each deck, not presented in class.
-2. **Three parts per session**, each ending in a practice block or a prediction-before-experiment slide. Max three predictions per session.
-3. **Minimal notation.** Keep x, ŷ, θ, L, η, φ (activation), σ (sigmoid only). Drop J(θ), J_B, L_i, δ as slide notation; say it in words ("the loss of the batch", "the signal that flows back").
-4. **Notebook chains in v1 style.** Each notebook ≤ 15 code cells, ≤ ~150 lines, runs in < 10 min on a Colab T4, and adds **one** change to the previous one. Worked (solved) examples with code comments that point to the slide; a short *Tu turno* at the end.
-5. **Integrating exercises only where graded** (S02, S03, S06 — the Part B of each event). S01, S04 and S05 end with a *Tu turno* instead.
-6. **Every topic must be used later or graded.** If a slide does not feed a notebook, an exam question or a later session, it goes.
+1. **One idea per slide, intuition first.** A formula appears only after the picture, and only if a notebook uses it.
+2. **Three tiers per topic, so nothing valuable is lost:**
+   - **Teach** — slides + notebook + can be asked in an exam.
+   - **Name it, show it, link it** — at most 2 slides: the problem in words, one figure or curve, what PyTorch / practice does about it, and a *Para leer más* link. No derivation, no notebook, not in Part A. Students know the problem exists and where to read about it.
+   - **Skip** — not in the deck.
+
+   Each deck ends with one *Para leer más* slide that collects that session's links (section 4b).
+3. **Three parts per session**, each ending in a practice block or a prediction-before-experiment slide. Max three predictions per session.
+4. **Minimal notation.** Keep x, ŷ, θ, L, η, φ (activation), σ (sigmoid only). Drop J(θ), J_B, L_i, δ as slide notation; say it in words ("the loss of the batch", "the signal that flows back").
+5. **Notebook chains in v1 style.** Each notebook ≤ 15 code cells, ≤ ~150 lines, runs in < 10 min on a Colab T4, and adds **one** change to the previous one. Worked (solved) examples with code comments that point to the slide; a short *Tu turno* at the end.
+6. **Integrating exercises only where graded** (S02, S03, S06 — the Part B of each event). S01, S04 and S05 end with a *Tu turno* instead.
+7. **Every taught topic must be used later or graded.** If it does not feed a notebook, an exam question or a later session, it drops to *name it* or *skip*.
 
 ---
 
@@ -41,7 +47,7 @@ What v2 got right and stays: the guiding question per session, prediction-before
 | Session | Guiding question | Spine comes from | Brought in from v2 | Cut from v2 |
 |---|---|---|---|---|
 | **S01 · Learning** | How does a neural network learn? | v1 L1 (perceptron → logistic regression → PyTorch) | gradient-descent and ReLU-building-block animations, decision-boundary figures | dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
-| **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator | signal propagation, Xavier/He derivations, RMSProp, BN train/inference details, residuals (→ S03), Optuna |
+| **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, **optimizers: momentum, Adam**, activation functions, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator; *named + linked*: vanishing/exploding gradients, initialization | Xavier/He derivations, variance-propagation math, BN train/inference details, residuals (→ S03), Optuna |
 | **S03 · Vision** | How does image structure shape the network? | v1 L3-04 (CNN, augmentation, ResNet, transfer) | **ViT** (patches → tokens → pretrained ViT), EuroSAT integrator | equivariance formalism, 1×1 conv, params-vs-compute, ViT from scratch, no-position ablation |
 | **S04 · Learning without labels** | Can a network learn useful features with no labels? | v2 S04, trimmed (v1 only had SimCLR) | **autoencoders, denoising, SimCLR, k-NN / linear probe / few labels** | linear AE = PCA, pretext-task zoo, MAE part (one bridge slide only), InfoNCE derivation, temperature, collapse, negatives/batch size, S04 integrator |
 | **S05 · Sequences** | How does a network remember the past? | v1 L5 (windows, RNN, LSTM, Bike Sharing) | leakage/temporal split, baseline, text as sequence (tokens, embeddings) | BPTT math, truncated BPTT, recurrent regularization, seq2seq + Bahdanau attention (its intuition opens S06), S05 integrator |
@@ -74,13 +80,14 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 |---|---|
 | 1 · Many classes | softmax + cross-entropy, Fashion-MNIST, `Dataset`/`DataLoader` (v1 2_1) |
 | 2 · Overfitting and regularization | reading train/val curves, dropout, weight decay, early stopping + checkpoint of the best model, augmentation as an idea (v1 2_2 + v2 curve figures) |
-| 3 · A training recipe | learning rate and schedulers, momentum → Adam/AdamW (intuition only), BatchNorm in one slide, sanity checks (overfit one batch), reproducibility (v1 2_2–2_3 + v2 diagnostics map) |
+| 3 · A training recipe | learning rate and schedulers; **optimizers as in v1**: SGD → momentum → Adam (RMSProp named as Adam's second half), AdamW; choosing an activation (sigmoid vs ReLU, as in v1 2_2); BatchNorm in one slide; sanity checks (overfit one batch), reproducibility (v1 2_2–2_3 + v2 diagnostics map) |
+| *Named + linked* (2 slides) | **Gradients can vanish or explode with depth** — v2 per-layer gradient figure, one sentence on why ReLU and residuals help. **Initialization matters** — v2 "all-zeros vs default" curve, "PyTorch already uses Kaiming/Xavier-style init in `nn.Linear`/`nn.Conv2d`", no formulas. Links in 4b |
 
 | Notebook | Source |
 |---|---|
 | 2.1 MLP en Fashion-MNIST con DataLoaders | v1 `mlp-pytorch-mnist` + `dataloaders-*` (adapt to Fashion-MNIST) |
 | 2.2 Sobreajuste y regularización | v2 2.3, cut to dropout / weight decay / early stopping |
-| 2.3 Tasa de aprendizaje, schedulers y Adam | v2 2.2 cut to these three; v1 `part5-*` scheduler notebooks as reference (Lightning → PyTorch) |
+| 2.3 Optimizadores y tasa de aprendizaje | SGD → momentum → Adam on the same model, then one scheduler; v2 2.2 cut to this; v1 `part5-*` scheduler notebooks as reference (Lightning → PyTorch) |
 | 2.4 Depurar y reproducir | v1 `4_debugging` + `3_reproducibility` (port from Lightning) |
 | **Integrador** (Evento 1, Parte B) | v2 2.6 Covertype + MLflow, fewer TODOs (3 instead of 4) |
 
@@ -146,6 +153,18 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 | 6.4 Ajuste supervisado con TRL | v2 6.3 (Dolly-15k español) |
 | **Integrador** (Evento 3, Parte B) | v2 6.6, 3 TODOs |
 
+### 4b · *Para leer más* — what gets named and linked
+
+| Session | Named, not taught (≤ 2 slides each) | Link |
+|---|---|---|
+| S02 | vanishing / exploding gradients; initialization (Xavier, Kaiming) | [D2L §4.4 Numerical Stability and Initialization](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) · [deeplearning.ai — Initializing neural networks](https://www.deeplearning.ai/ai-notes/initialization/) (interactive) |
+| S02 | the optimizer family in depth (Nesterov, AdaGrad, RMSProp, Adam variants) | [Ruder — An overview of gradient descent optimization algorithms](https://www.ruder.io/optimizing-gradient-descent/) · [Distill — Why Momentum Really Works](https://distill.pub/2017/momentum/) |
+| S04 | InfoNCE, temperature, collapse, other contrastive methods | [Lilian Weng — Contrastive Representation Learning](https://lilianweng.github.io/posts/2021-05-31-contrastive/) |
+| S05 | backpropagation through time and why gradients vanish over long windows | [D2L §8.5 Backpropagation Through Time](https://d2l.ai/chapter_recurrent-neural-networks/bptt.html) |
+| S06 | the Transformer step by step (scaled dot product, √d_k, positions) | [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) |
+
+The *named* topics can show up in the integrative project (a student who hits exploding gradients knows the word and where to read), but not in Part A of an event.
+
 ---
 
 ## 5. Notebook count
@@ -162,7 +181,7 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 
 Structure unchanged (Part A short questions in class, Part B integrator in pairs, one repo per pair). What changes:
 
-- **Event 1 (S01–S02):** questions rewritten to the trimmed content (no initialization variance, no ln C initial loss); still 6 questions, 30 min.
+- **Event 1 (S01–S02):** questions rewritten to the trimmed content: curves, regularization, optimizers and learning rate are in; initialization and vanishing gradients are only named, so they are not asked; still 6 questions, 30 min.
 - **Event 2 (S03–S04):** add 1–2 questions on autoencoders / SimCLR / linear probe, since S04 is now in scope; Part B stays EuroSAT.
 - **Event 3 (S05–S06):** drop questions on seq2seq, Transformer parameters and attention cost; 6 questions instead of 8, 30 min.
 - Evaluator-agent packages (rubric, xlsx, instructions) updated per event after its sessions are rebuilt; rubrics stay private.
@@ -173,7 +192,7 @@ Structure unchanged (Part A short questions in class, Part B integrator in pairs
 
 1. Approve this plan (or edit it).
 2. Course-level files: `course_structure.md`, root `README.md`, `evaluation_strategy.md`.
-3. Per session, in order S01 → S06: slide deck cut to ≤ 40 + *Para profundizar* appendix, then notebook chain, then the event that closes the pair.
+3. Per session, in order S01 → S06: slide deck cut to ≤ 40 + *Para leer más* slide, then notebook chain, then the event that closes the pair.
 4. Old v2 material stays in git history; nothing is deleted from `main` until the v3 branch is merged.
 
 Rough effort: S01–S02 and S05 are mostly **adaptation of v1** (port Lightning parts to PyTorch, rewrite to the notebook rules). S03, S04, S06 are mostly **cutting v2** — less new writing, more deletion.
