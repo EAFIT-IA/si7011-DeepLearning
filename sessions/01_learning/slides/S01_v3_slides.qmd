@@ -1125,7 +1125,7 @@ P3-04. Only the shapes; choosing an activation is S02.
 ## The ReLU unit as a building block
 
 ::: {.lienzo}
-![](../figures/s01_f12_two_relu_components.png)
+![](../figures/s01_f12_relu_components.svg)
 :::
 
 [Two shifted and scaled ReLUs add up to a function with two bends.]{.pie}

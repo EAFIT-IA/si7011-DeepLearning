@@ -616,7 +616,7 @@ add("## Activation functions\n\n" + fig("s01_f29_activations.svg",
     "An activation φ applied after each linear layer bends the output; ReLU keeps positive values and zeroes negative ones.",
     "P3-04. Only the shapes; choosing an activation is S02."))
 
-add("## The ReLU unit as a building block\n\n" + fig("s01_f12_two_relu_components.png",
+add("## The ReLU unit as a building block\n\n" + fig("s01_f12_relu_components.svg",
     "Two shifted and scaled ReLUs add up to a function with two bends.",
     "P3-05."))
 

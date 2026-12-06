@@ -42,7 +42,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 | 8 ✓ | **F42** | P2-12 (full), P2-13 (strip) | content 44 %; 11 px in the strip | redraw | `make_s01_f42_graph.py` (numbers, nodes) | forward: the same graph (x = 2, w = 1, b = −2 → z = 0 → ŷ = 0.5 → L ≈ 0.69, y = 1) with boxes and text ~1.5× larger spread over the canvas; backward: a strip `s01_f42s_backward_strip.svg` (11 × 2.8) with ∂L/∂(value) under each node and `w.grad = −1` highlighted. Not v2 F14/F15: they use δ, z₁/a₁ and no numbers |
 | 9 ✓ | **F28** | P2-20 (strip), practice 1.4 | content 41 %; 10–14 px in the strip | adapt v2 | v2 `s01_f01_learning_loop.svg` (composition) + `make_s01_f28_training_loop.py` | strip 11 × 2.8: four coloured stage boxes in a row, each with its PyTorch call — 1 forward `modelo(x)` · 2 cost `binary_cross_entropy_with_logits` · 3 backward `perdida.backward()` · 4 update `optimizador.step()` — and a return arrow "next batch". v3 notation only: L, ∂L/∂w, η (no g, θ′, ∇, J) |
 | 10 ✓ | **F43** | P2-21 (full) | content 41 % | redraw | `make_s01_f43_data_split.py` | the numbers of notebook 1.4: 640 examples → 512 training / 128 validation (a bar split 80 / 20); training → "fit W and b"; validation → "accuracy: 81 %". Not v2 F02 (image generator) |
-| 11 | **F12A** | P3-05 (full) | v2 PNG, no script, small axis text | redraw (same composition) | `s01_f12_two_relu_components.png` | `make_s01_f12_relu_components.py`: the same three panels (r₁, r₂, their sum), ≥ 16 pt, SVG output |
+| 11 ✓ | **F12A** | P3-05 (full) | v2 PNG, no script, small axis text | redraw (same composition) | `s01_f12_two_relu_components.png` | `make_s01_f12_relu_components.py`: the same three panels (r₁, r₂, their sum), ≥ 16 pt, SVG output |
 | 12 ✓ | **F30φ** | P3-07 (figure + panel) | content 38 % | adapt | `make_s01_f30phi_hidden.py` (from F30) | 7.5 × 5.5: the F30 layer with a φ box on each output, filling the canvas; same drawing as F30 (style_guide §4: the same object drawn the same way) |
 | 13 | **F45** | P3-08 (full), practice 1.5 | content 39 % | redraw | F30 primitives (`tools/diagramas.py`) | 2 inputs → 8 hidden units (all 8 drawn) → 1 output, with W₁ (8 × 2), b₁ (8), W₂ (1 × 8), b₂ (1) under each layer and the count 24 + 9 = 33 large. Not v2 F13 / F11A (other style, no shapes) |
 | 14 | **F46** | P3-16 (full), practice 1.6 | content 38 % | adapt v2 | v2 `s01_f04_training_vs_inference.svg` (composition) | two columns like F04 — *training* (data → model → cost → backward / update, looping) and *prediction* (new x → `preparar` → model → σ → class) — joined by the saved files `mlp.pt` and `preparacion.pt` in the middle. Replace ∇θL with "gradients"; colours by role |
@@ -76,7 +76,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 4 scripted figures and 1 from notebook results**. Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 3 scripted figures and 1 from notebook results**. Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F43 | P2-21 | training / validation split | done |
 | R03 | P2-23 | logistic boundary on the moons, from resultados_1_4.json | done |
 | F29 | P3-04 | ReLU, sigmoid, tanh | done |
-| F12A | P3-05 | two ReLU components; meanwhile the v2 PNG | pending (queue #11) |
+| F12A | P3-05 | two ReLU components (s01_f12_relu_components.svg; v2 PNG kept for the v2 deck) | done |
 | F30φ | P3-07 | hidden layer, panel frame | done |
 | F44 | P3-02 | the XOR problem | done |
 | F45 | P3-08 | MLP 2 → 8 → 1 with shapes; meanwhile the current SVG | pending (queue #13) |
