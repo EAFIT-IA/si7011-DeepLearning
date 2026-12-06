@@ -696,7 +696,7 @@ P2-09. Build in three steps: at w = 1 the cost is 4; the slope is −4, so the c
 
 :::: {.figpanel}
 ::: {.fig}
-![](../figures/s01_f20c_step.svg)
+![](../figures/s01_f20c_step_panel.svg)
 :::
 
 ::: {.panel}
@@ -726,7 +726,7 @@ P2-10, equation 7. L(w) = (w − 3)², ∂L/∂w = 2(w − 3). Same numbers as t
 
 :::: {.prediccion-cuerpo}
 ::: {}
-![](../figures/s01_f20a_point.svg)
+![](../figures/s01_f20a_point_panel.svg)
 :::
 
 ::: {}

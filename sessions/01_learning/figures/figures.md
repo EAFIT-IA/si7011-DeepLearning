@@ -35,7 +35,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 | 3 ✓ | **F39** | P1-16 (full), P1-17 (strip) | text 10.6 px full, 6.4 px in the strip | adapt | `make_s01_f39_batch.py` | full version: larger cells and labels (≥ 16 pt), the shapes (5, 3) · (3, 4) + (4) = (5, 4) as the largest text; plus a strip `s01_f39s_batch_strip.svg` (11 × 2.8): only the four blocks and their shapes |
 | 4 ✓ | **F26 a–c** | P2-02 (figure + panel, build) | text 9.5–12 px | adapt | `make_s01_f26_sigmoid_build.py` | re-export the three steps at 7.5 × 5.5 with axis labels and annotations ≥ 16 pt; same axes ranges in the three steps |
 | 5 ✓ | **F05B** | P2-05 (figure + panel) | v2 hand-written SVG with a title baked in; small in the panel | adapt → script | `s01_f05b_binary_cross_entropy_curves.svg` (composition) | new `make_s01_f05b_bce.py`, 7.5 × 5.5: the two curves (y = 1 blue, y = 0 orange) on two small axes or one shared axis, labels "true label y = 1 / y = 0", **no title**; the equation stays in the panel |
-| 6 | **F20 a, c** | P2-10 (figure + panel), P2-11 (prediction) | text 10–11 px in those frames (fine at P2-09) | adapt | `make_s01_f20_slope_build.py` | add 7.5 × 5.5 outputs `s01_f20c_step_panel.svg` and `s01_f20a_point_panel.svg`; the full-width build of P2-09 stays |
+| 6 ✓ | **F20 a, c** | P2-10 (figure + panel), P2-11 (prediction) | text 10–11 px in those frames (fine at P2-09) | adapt | `make_s01_f20_slope_build.py` | add 7.5 × 5.5 outputs `s01_f20c_step_panel.svg` and `s01_f20a_point_panel.svg`; the full-width build of P2-09 stays |
 | 7 | **F31** | P2-16 (full, build ×4) | content 36 % of the canvas | adapt | `make_s01_f31_gradient_rows.py` | the same four steps with W and W.grad drawn ~1.6× larger, filling the canvas; row highlight unchanged |
 | 8 | **F42** | P2-12 (full), P2-13 (strip) | content 44 %; 11 px in the strip | redraw | `make_s01_f42_graph.py` (numbers, nodes) | forward: the same graph (x = 2, w = 1, b = −2 → z = 0 → ŷ = 0.5 → L ≈ 0.69, y = 1) with boxes and text ~1.5× larger spread over the canvas; backward: a strip `s01_f42s_backward_strip.svg` (11 × 2.8) with ∂L/∂(value) under each node and `w.grad = −1` highlighted. Not v2 F14/F15: they use δ, z₁/a₁ and no numbers |
 | 9 | **F28** | P2-20 (strip), practice 1.4 | content 41 %; 10–14 px in the strip | adapt v2 | v2 `s01_f01_learning_loop.svg` (composition) + `make_s01_f28_training_loop.py` | strip 11 × 2.8: four coloured stage boxes in a row, each with its PyTorch call — 1 forward `modelo(x)` · 2 cost `binary_cross_entropy_with_logits` · 3 backward `perdida.backward()` · 4 update `optimizador.step()` — and a return arrow "next batch". v3 notation only: L, ∂L/∂w, η (no g, θ′, ∇, J) |
@@ -74,7 +74,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 9 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 8 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F41 | P2-04 | accuracy staircase | done |
 | F05B | P2-05 | BCE curves, panel frame (s01_f05b_bce.svg; v2 file kept for the v2 deck) | done |
 | F27 | P2-08 | cost vs parameters | done |
-| F20 | P2-09 | slope build; panel outputs for P2-10, P2-11 meanwhile the full ones | pending (queue #6) |
+| F20 | P2-09 | slope build; panel outputs for P2-10, P2-11 meanwhile the full ones | done |
 | F31 | P2-16 | W next to its gradient (build); meanwhile the current SVGs | pending (queue #7) |
 | F42 | P2-12 | computational graph, full and strip; meanwhile the current SVGs | pending (queue #8) |
 | R02 | P2-18 | full batch vs mini-batch, from resultados_1_4.json | pilot (numpy stand-in still drawn) |

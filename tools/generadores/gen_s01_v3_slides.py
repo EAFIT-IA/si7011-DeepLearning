@@ -443,7 +443,7 @@ add("## The derivative as local slope\n\n" + build(["s01_f20a_point.svg", "s01_f
     "The sign of the slope indicates the direction in which the cost decreases.",
     "P2-09. Build in three steps: at w = 1 the cost is 4; the slope is −4, so the cost decreases if w grows; a small step to the right gives w = 1.4 and a cost of 2.56."))
 
-add("## Gradient descent\n\n" + figpanel("s01_f20c_step.svg",
+add("## Gradient descent\n\n" + figpanel("s01_f20c_step_panel.svg",
     eqp(r"w \;\leftarrow\; w - \eta \,\frac{\partial L}{\partial w}", "equation 7") + '''
 the slope gives the direction; η, the **learning rate**, gives the size of the step.
 
@@ -457,7 +457,7 @@ the slope gives the direction; η, the **learning rate**, gives the size of the 
 add("## Effect of the learning rate {.prediccion}\n\n" + prediction(
     "Six steps from w = 1. Which η reaches the minimum?",
     ["η = 0.05", "η = 0.4", "η = 1.1"], "Write down your answer. You will check it in notebook 1.3.",
-    visual=img("s01_f20a_point.svg")) + notes(
+    visual=img("s01_f20a_point_panel.svg")) + notes(
     "P2-11, prediction 3. Same cost L(w) = (w − 3)². Do not reveal; E4 closes the loop after the practice."))
 
 add("## The computational graph\n\n" + fig("s01_f42_forward.svg",
