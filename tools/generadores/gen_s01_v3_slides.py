@@ -356,8 +356,7 @@ add("## Effect of the learning rate {.prediccion}\n\n" + prediction(
     ["η = 0.05", "η = 0.4", "η = 1.1"], "Write down your answer. You will check it in notebook 1.3.") + notes(
     "P2-11, prediction 3. Do not reveal; E4 closes the loop after the practice."))
 
-add("## The computational graph\n\n" + pending("F42",
-    "x, w, b → z = w·x + b → ŷ = σ(z) → loss, with the numeric value of each node written on it (forward pass).",
+add("## The computational graph\n\n" + fig("s01_f42_forward.svg", 455,
     "The forward pass computes and records every intermediate value.",
     "P2-12."))
 
@@ -365,15 +364,16 @@ add('''## Automatic differentiation
 
 ```python
 w = torch.tensor(1.0, requires_grad=True)
-
-L = (w - 3) ** 2        # forward: PyTorch records the graph
-L.backward()            # backward: slopes flow back through the graph
-
-w.grad                  # tensor(-4.)  = 2(w − 3) at w = 1
+z = w * 2 - 2           # x = 2, b = −2
+L = -torch.nn.functional.logsigmoid(z)   # binary loss for y = 1
+L.backward()
+w.grad                  # tensor(-1.)
 ```
 
+''' + fig("s01_f42_backward.svg", 245) + '''
+
 [`backward()` traverses the recorded graph in reverse and stores ∂L/∂w in `w.grad`.]{.pie}
-''' + notes("P2-13. Same number as the slope of P2-09. With F42 (pending), the same graph is shown read backwards."))
+''' + notes("P2-13. Here the classifier gives w.grad = −1. For the quadratic in P2-09, the corresponding slope was −4."))
 
 add("## Guided practice 1.3 · Automatic differentiation {.practica}\n\n" + practice(
     "1.3", "Autograd y descenso de gradiente", 12,
