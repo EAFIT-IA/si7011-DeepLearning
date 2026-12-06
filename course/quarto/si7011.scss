@@ -101,3 +101,157 @@ $code-block-font-size: 0.72em;
 // Exercises slide: one line per exercise.
 .reveal .ejercicios li { margin: 0.35em 0; font-size: 0.85em; }
 .reveal .ejercicios code { font-size: 0.85em; }
+
+// ======================================================================
+// Layouts (style_guide.md §2b). Every idea slide uses one of these, so the
+// figure fills the slide and the text sits next to what it explains.
+// ======================================================================
+
+// Caption band: the takeaway, right under the figure, readable from the back.
+.reveal .pie {
+  font-size: 0.8em; line-height: 1.3; color: $tinta;
+  border-left: 6px solid $teal; padding: 0.15em 0 0.15em 0.6em; margin-top: 0.35em;
+}
+
+// 1) Full figure: the figure takes all the space between title and caption.
+.reveal .lienzo { display: flex; justify-content: center; align-items: center; height: 500px; }
+.reveal .lienzo img { width: 100%; height: 100%; object-fit: contain; margin: 0; }
+.reveal .lienzo.r-stack { display: grid; }
+.reveal .lienzo.r-stack img { max-height: none; }
+
+// 2) Figure + side panel (about 64 / 36). The panel holds the equation, the numbers
+//    or 2–3 short points about the figure.
+.reveal .figpanel { display: grid; grid-template-columns: 64fr 36fr; gap: 1.2em; align-items: center; height: 520px; }
+.reveal .figpanel > .fig { height: 100%; display: flex; align-items: center; }
+.reveal .figpanel > .fig img { width: 100%; height: 100%; object-fit: contain; margin: 0; }
+.reveal .figpanel > .fig.r-stack { display: grid; }
+.reveal .panel {
+  background: $fondo-teal; border-radius: 14px; padding: 0.8em 1em;
+  font-size: 0.82em; line-height: 1.35;
+}
+.reveal .panel.naranja { background: $fondo-naranja; }
+.reveal .panel p { margin: 0.35em 0; }
+.reveal .panel ul { margin: 0.2em 0 0 1em; }
+.reveal .panel li { margin: 0.3em 0; }
+.reveal .panel .ecuacion { font-size: 1.05em; margin: 0.3em 0 0.6em; }
+.reveal .panel .rotulo {
+  display: block; font-size: 0.72em; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: $teal; margin-bottom: 0.3em;
+}
+
+// 3) Two panels: a comparison (before / after, A / B), each with a short label.
+.reveal .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; height: 500px; }
+.reveal .dos > div { display: flex; flex-direction: column; min-height: 0; }
+.reveal .dos img { flex: 1; min-height: 0; width: 100%; object-fit: contain; margin: 0; }
+.reveal .dos .etiqueta {
+  font-size: 0.7em; font-weight: 700; color: $teal; text-align: center;
+  border-bottom: 3px solid $fondo-teal; padding-bottom: 0.2em; margin-bottom: 0.2em;
+}
+.reveal .dos .etiqueta.gris { color: $gris; }
+
+// 4) Code + figure: code on the left at a readable size, its picture on the right.
+.reveal .codigofig { display: grid; grid-template-columns: 52fr 48fr; gap: 1em; align-items: center; height: 520px; }
+.reveal .codigofig img { width: 100%; max-height: 500px; object-fit: contain; margin: 0; }
+.reveal .codigofig pre { font-size: 0.62em; margin: 0; box-shadow: none; width: 100%; }
+.reveal .codigofig pre code { padding: 0.8em 1em; }
+.reveal .codigo-grande pre { font-size: 0.78em; }
+
+// 5a) Practice slide: one large card that uses the whole slide.
+.reveal .tarjeta {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; align-items: stretch;
+  background: $fondo-teal; border-left: 10px solid $teal; border-radius: 16px;
+  padding: 1em 1.3em; height: 470px; font-size: 0.85em;
+}
+.reveal .tarjeta .nombre { font-size: 1.35em; font-weight: 700; color: $titulo; line-height: 1.2; }
+.reveal .tarjeta .tiempo-grande { font-size: 2.6em; font-weight: 700; color: $teal; line-height: 1; margin: 0.25em 0; }
+.reveal .tarjeta .abrir a {
+  display: inline-block; background: white; border: 2px solid $teal; border-radius: 10px;
+  padding: 0.15em 0.6em; margin: 0.2em 0.3em 0 0; font-weight: 700; font-size: 0.85em;
+}
+.reveal .tarjeta .mirar { background: white; border-radius: 12px; padding: 0.6em 0.9em; }
+.reveal .tarjeta .mirar ol { margin: 0.3em 0 0 1.1em; }
+.reveal .tarjeta .mirar li { margin: 0.35em 0; }
+.reveal .tarjeta img { width: 100%; max-height: 210px; object-fit: contain; margin: 0.4em 0 0; }
+
+// 5b) Exercises slide: one card per exercise, side by side.
+.reveal .ejercicio-tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9em; height: 450px; }
+.reveal .ejercicio-tarjetas > div {
+  border: 3px solid $gris-claro; border-top: 10px solid $teal; border-radius: 14px;
+  padding: 0.6em 0.8em; font-size: 0.68em; line-height: 1.35; display: flex; flex-direction: column;
+}
+.reveal .ejercicio-tarjetas .id { font-size: 2.2em; font-weight: 700; color: $teal; line-height: 1; }
+.reveal .ejercicio-tarjetas .tit { font-size: 1.25em; font-weight: 700; color: $titulo; margin: 0.2em 0 0.4em; }
+.reveal .ejercicio-tarjetas .desde { color: $gris; font-weight: 700; margin-top: auto; }
+
+// 5c) Prediction slide: the setup drawn on the left, the options as tiles on the right.
+.reveal .prediccion-cuerpo { display: grid; grid-template-columns: 55fr 45fr; gap: 1.2em; align-items: center; height: 500px; }
+.reveal .prediccion-cuerpo img { width: 100%; max-height: 480px; object-fit: contain; margin: 0; }
+.reveal .prediccion-cuerpo .opciones { flex-direction: column; gap: 0.6em; margin: 0; }
+.reveal .prediccion-cuerpo .opciones > div {
+  display: flex; align-items: center; gap: 0.8em; text-align: left; font-size: 0.85em; padding: 0.45em 0.8em;
+}
+.reveal .prediccion-cuerpo .opciones .letra { display: inline; font-size: 1.5em; }
+.reveal .pregunta { font-size: 0.95em; font-weight: 600; margin-bottom: 0.6em; }
+
+// Pandoc wraps each image in a <p>: let the image itself be the grid / flex item.
+.reveal .lienzo > p, .reveal .figpanel > .fig > p, .reveal .dos > div > p,
+.reveal .codigofig > div > p, .reveal .prediccion-cuerpo > div > p { display: contents; }
+.reveal .lienzo.r-stack { grid-template-rows: 100%; grid-template-columns: 100%; }
+.reveal .lienzo.r-stack img, .reveal .figpanel > .fig.r-stack img { grid-area: 1 / 1; height: 100%; width: 100%; }
+.reveal .figpanel > .fig.r-stack { grid-template-rows: 100%; grid-template-columns: 100%; }
+.reveal .figpanel { grid-template-columns: minmax(0, 64fr) minmax(0, 36fr); }
+.reveal .dos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.reveal .codigofig { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+.reveal .codigofig pre { font-size: 0.66em; }
+.reveal .codigofig .code-copy-outer-scaffold, .reveal .codigofig div.sourceCode { margin: 0; }
+.reveal .prediccion-cuerpo { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+.reveal .tarjeta .nombre { display: block; }
+.reveal .tarjeta .rotulo { display: block; }
+.reveal .ejercicio-tarjetas > div { font-size: 0.82em; }
+.reveal .ejercicio-tarjetas .id, .reveal .ejercicio-tarjetas .tit { display: block; }
+.reveal .ejercicio-tarjetas > div > p:last-child { margin-top: auto; }
+
+// 4b) Code above a wide figure (batch products, loops drawn as a row of boxes).
+.reveal .codigoarriba { display: flex; flex-direction: column; gap: 0.3em; height: 530px; }
+.reveal .codigoarriba > div:first-child pre { font-size: 0.74em; margin: 0; box-shadow: none; width: 100%; }
+.reveal .codigoarriba div.sourceCode, .reveal .codigoarriba .code-copy-outer-scaffold { margin: 0; }
+.reveal .codigoarriba > div:last-child { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.reveal .codigoarriba > div:last-child > p { display: contents; }
+.reveal .codigoarriba img { height: 100%; width: 100%; object-fit: contain; margin: 0; }
+.reveal .ejercicio-tarjetas { height: auto; min-height: 330px; margin-bottom: 0.4em; }
+
+// Full figure with no caption: a bit taller.
+.reveal .lienzo.alto { height: 570px; }
+
+// Code alone (no figure): readable from the back, side panel optional.
+.reveal .codigo-solo pre { font-size: 0.8em; margin: 0.4em 0; box-shadow: none; width: 100%; }
+.reveal .codigo-panel { display: grid; grid-template-columns: minmax(0, 62fr) minmax(0, 38fr); gap: 1.2em; align-items: center; height: 500px; }
+.reveal .codigo-panel pre { font-size: 0.72em; margin: 0; box-shadow: none; width: 100%; }
+.reveal .codigo-panel div.sourceCode, .reveal .codigo-panel .code-copy-outer-scaffold,
+.reveal .codigo-solo div.sourceCode, .reveal .codigo-solo .code-copy-outer-scaffold { margin: 0; }
+.reveal .panel .cifra { font-size: 2.4em; font-weight: 700; color: $teal; line-height: 1.1; }
+
+// Equation-led slide: the equation large, then up to three short definition cards.
+.reveal .ecuacion-grande { font-size: 1.5em; text-align: center; margin: 0.5em 0 0.6em; }
+.reveal .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9em; }
+.reveal .tres > div { background: $fondo-teal; border-radius: 14px; padding: 0.6em 0.9em; font-size: 0.78em; line-height: 1.35; }
+.reveal .tres .rotulo, .reveal .tres strong { display: block; font-size: 1.3em; color: $teal; }
+
+// Prediction with no picture: the setup as a large panel on the left.
+.reveal .prediccion-cuerpo .panel { font-size: 1em; line-height: 1.4; }
+.reveal .prediccion-cuerpo > div > .sourceCode, .reveal .prediccion-cuerpo .cell { margin: 0; }
+.reveal .prediccion-cuerpo .cell-output-display img { width: 100%; max-height: 480px; object-fit: contain; }
+
+// Exit question: one large card.
+.reveal .salida {
+  background: $fondo-teal; border-left: 10px solid $teal; border-radius: 16px;
+  padding: 1.2em 1.4em; font-size: 1.25em; font-weight: 600; line-height: 1.35; margin-top: 1.2em;
+}
+
+// Further reading: one card per link.
+.reveal .lecturas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em; }
+.reveal .lecturas > div { border: 3px solid $gris-claro; border-left: 8px solid $teal; border-radius: 12px; padding: 0.5em 0.8em; font-size: 0.72em; line-height: 1.35; }
+
+// Animations: the poster / video fills the slide like a full figure.
+.reveal .animacion video { width: 100%; max-height: 540px; }
+.print-pdf .reveal .animacion .poster-pdf { max-height: 540px; }

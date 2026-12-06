@@ -53,6 +53,27 @@ Fixed template:
 3. **One line:** what PyTorch or common practice already does about it.
 4. **Footer:** *Para leer más →* link. No derivation, never in Part A.
 
+## 2b. Slide layouts
+
+Every slide uses one of these layouts (classes in `course/quarto/si7011.scss`, helpers in `tools/generadores/gen_s01_v3_slides.py`). They exist so the figure fills the slide and the text sits next to what it explains; a slide that leaves half the page empty uses the wrong layout. The S01 deck is the reference.
+
+| Layout | Class / helper | Use it for | Example (S01) |
+|---|---|---|---|
+| **Full figure** | `.lienzo` · `fig()`, `build()` | one diagram or plot that carries the idea; builds go here (`.r-stack`) | the artificial neuron, the decision boundary |
+| **Figure + side panel** (64 / 36) | `.figpanel` + `.panel` · `figpanel()` | a figure with its equation, its numbers or 2–3 short points; this is where display equations go | worked example, sigmoid, gradient descent, hidden layer |
+| **Two panels** | `.dos` · `dos()` | a comparison (before / after, change A / change B), each panel with a short label; the second as a fragment | weights and bias |
+| **Code above a wide figure** | `.codigoarriba` · `code_fig()` | code (≤ 8 lines) whose result is a wide diagram | `nn.Linear`, the training loop, autograd |
+| **Code + panel** | `.codigo-panel` · `code_panel()` | code whose point is a number or a few steps; the panel holds them, the key number as `.cifra` | parameter count, saving and loading |
+| **Equation-led** | `.ecuacion-grande` + `.tres` · `eq_cards()` | an equation without a natural picture, with ≤ 3 definition cards | the cost function |
+| **Prediction** | `.prediccion-cuerpo` · `prediction()` | the setup drawn (or written in an orange panel) on the left, the options as tiles on the right | P1-11, P2-11, P3-10 |
+| **Practice card** | `.tarjeta` · `practice()` | notebook name, time, open buttons, a thumbnail of the slide figure it implements, and a numbered *What to look at* (≤ 4 items) | guided practices |
+| **Exercise cards** | `.ejercicio-tarjetas` · `exercises()` | one card per exercise: id, title, the task in one sentence, source notebook, folder link | exercises slides |
+
+Rules that go with them:
+- The **caption** (`.pie`) is a band with a teal bar right under the figure, ≤ 25 words. It is the only text under a figure.
+- **Display equations** sit in a side panel or in the caption band, never alone under a small figure.
+- **Figures are drawn to fill their frame**: elements and text sized for a full slide, little empty canvas (see §3). A figure that looks small in the full-figure layout needs redrawing, not a bigger frame.
+
 ---
 
 ## 3. Plots
@@ -99,6 +120,23 @@ Blue–orange is safe for color-blind readers; never put red and green side by s
 - **The same object is drawn the same way all course long:** a neuron, a layer, a residual block, an attention head look identical in S01 and in S06. Reuse the figure instead of redrawing it.
 - **Animations** (manim) only when movement *is* the idea: gradient descent stepping, a kernel sliding, attention weights forming. The PDF gets a poster frame; the animation plays from the PC.
 - **Image-generator figures** are listed in `figures/figure_prompts.md`; everything made by script is not.
+- **Draw for the frame.** A figure is drawn for the layout frame it goes in (§2b): canvas with the frame's aspect (full figure 11 × 5.5 in, figure + panel 7.5 × 5.5, two panels 6 × 5.5 each, strip under code 11 × 2.8), content filling at least ~60 % of the canvas, every label ≥ 14 px at slide size. A figure used in two frames gets two outputs from the same script.
+
+## 4b. Reuse, adapt or redraw
+
+Earlier versions (v1 decks, v2 figures, other sessions) are the first place to look for a figure, but a figure is reused only if it meets today's rules. For each figure on the pending list, check the candidate against the questions below, in order, and record the decision and the file it starts from in the session's `figures/figures.md`.
+
+| Decision | When | What it means |
+|---|---|---|
+| **Reuse as is** | **all** of these hold: it shows exactly the slide's one idea · notation is v3 (§5: no J, J_B, L_i, δ, ∇θ, g, θ′) · no title or slide text baked in · not an image-generator picture (unless the session plan asks for one) · it fills its layout frame (fill ≥ ~60 %, labels ≥ 14 px at slide size) · for a result: drawn from the current notebook's saved results | link the file; nothing to produce |
+| **Adapt** | the **composition** (what is drawn, where, in what order) is right for the slide, and what fails is local: notation, a label, a baked title, font size, colours not by role, the canvas aspect for a different frame, missing build steps | keep the composition and change only what fails. The source must be a script or an editable SVG; a PNG without source is re-made as a script that copies its composition. Name the starting file in the inventory |
+| **Redraw** | any of: the composition carries several ideas, a derivation or a removed topic (δ signals, the regression thread, J_B) · the course already has its own drawing of that object (the F22 neuron, the F30 layer: §4, *same object drawn the same way*) · the content is small and enlarging it needs a new layout · it is an image-generator picture and the plan asks for none · it claims a training result that is not from the current notebook run | a new `make_s0X_fYY_*.py`; it may borrow numbers or ideas from the old figure, which the inventory names |
+
+Rules of thumb:
+- **A good composition is worth adapting even when everything else is wrong** (v2 F01 → the v3 training loop strip; v2 F04 → the v3 pipeline). A correct figure with the wrong composition is not worth keeping.
+- **Never reuse a figure with forbidden notation unchanged**, even for one slide: students meet the symbol and ask.
+- **Results are never reused across versions.** A curve or a boundary is redrawn from the JSON the current notebook writes, so the number on the slide is the number students get (§3, rule 6).
+- **Figures that do not fit this session can fit another.** Note them in the inventory with where they could go (e.g. v2 F05C–F05E, softmax and multiclass cross-entropy → S02 Part 1).
 
 ---
 

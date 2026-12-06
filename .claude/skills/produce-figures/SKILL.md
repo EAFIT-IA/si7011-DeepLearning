@@ -31,9 +31,15 @@ invent a plan for a session without an approved v3 plan.
 
 ## Per-figure loop
 
-- Read the exact specification, adjacent slides and shared notation. Reuse
-  the same neuron/layer/architecture primitives and v1/v2 assets where they
-  already meet the new spec. Adapt only what is necessary.
+- Read the exact specification, adjacent slides and shared notation. Apply
+  course/style_guide.md §4b (reuse, adapt or redraw) using the decision and
+  "start from" file recorded in the inventory; if the inventory has none,
+  decide with §4b and record it before producing. Reuse the course's own
+  neuron/layer/architecture primitives. Adapt only what fails.
+- Draw for the layout frame the deck puts the figure in (style_guide §2b and
+  §4, the frame table in the session's figures.md): canvas aspect, content
+  fill ≥ ~60 %, labels ≥ 14 px at slide size. A figure used in two frames gets
+  two outputs from one script.
 - Select the tool based on content: NumPy/Matplotlib for exact curves and
   numeric examples; programmatic SVG/Matplotlib (or Graphviz where suitable)
   for diagrams; Manim only when motion is the concept; actual notebook runs
@@ -41,7 +47,7 @@ invent a plan for a session without an approved v3 plan.
   calls for an illustrative image and the tool is available; otherwise mark
   that task blocked. S01 v3 explicitly uses no image-generator figures.
 - Create reproducible source and final assets next to the session inventory.
-  Use shared palette and drawing helpers, fixed seeds, 11 × 5.5 in white
+  Use shared palette and drawing helpers, fixed seeds, a white canvas sized for its frame (default 11 × 5.5 in);
   canvas, English labels, course notation, readable typography, no title
   duplicating the slide heading. Preserve frame sizes and axes across builds.
   Use the approved experiment's actual saved results, and record provenance.
