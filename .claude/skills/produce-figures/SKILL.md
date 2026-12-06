@@ -14,10 +14,11 @@ invent a plan for a session without an approved v3 plan.
 ## Preflight
 
 1. Inspect git status, current branch, remote and upstream. Never discard or
-   stash another agent's changes without permission. Fetch remote v3-plan;
-   fast-forward a clean working branch only when appropriate. Do not force
-   push, rebase shared history or modify main. If working on a separate
-   explicitly requested branch, preserve it.
+   stash another agent's changes without permission. Work on main (v3-plan
+   is retired) unless the instructor names another branch; fetch it and
+   fast-forward a clean working tree only when appropriate. Do not force
+   push or rebase shared history. Never delete or overwrite a v2 asset that
+   a v2 deck still references: give the v3 version a new name.
 2. Locate sessions/0X_*/figures/figures.md and the actual v3 deck and generator.
    Run the validators in the workflow guide. Use the v3 inventory (not legacy
    v2 "pending production") and reconcile placeholder IDs with actual assets,

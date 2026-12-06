@@ -2,8 +2,8 @@
 
 Read [CLAUDE.md](CLAUDE.md) first; it defines the course rules for **all** agents.
 Also read [course/style_guide.md](course/style_guide.md), the course map and the
-session plan before editing. Keep v1 and main read-only. Work on v3-plan or a
-branch explicitly requested by the instructor.
+session plan before editing. Keep v1 read-only. Work on `main` (v3-plan is retired)
+or on a branch explicitly requested by the instructor; keep v2 files as reference.
 
 ## Batch figure production
 

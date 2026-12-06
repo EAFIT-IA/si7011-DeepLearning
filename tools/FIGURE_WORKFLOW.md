@@ -11,7 +11,7 @@ is [produce-figures](../.claude/skills/produce-figures/SKILL.md).
 From the repository root, in Claude Code or Codex, request:
 
 > Use the produce-figures skill to complete all pending figures for S01 on
-> v3-plan. Commit and push each validated figure. Do not stop for intermediate
+> main. Commit each validated figure. Do not stop for intermediate
 > approval. Report notebook-dependent blockers and show a final contact sheet.
 
 Replace S01 with an approved later v3 session. Existing session plans,

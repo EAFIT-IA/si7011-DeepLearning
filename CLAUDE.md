@@ -1,6 +1,6 @@
 # SI7011 — Deep Learning · working rules for v3
 
-This branch (`v3-plan`) rebuilds the course as **v3**: the spine of the 2026-1 course (v1, `jdmartinev/SI7011-DeepLearning`, read-only reference) plus the parts of the 2026-2 course (v2, `main` of this repo) worth keeping — **Vision Transformers, self-supervised / representation learning, foundation models.**
+This repository rebuilds the course as **v3**, on `main`: the spine of the 2026-1 course (v1, `jdmartinev/SI7011-DeepLearning`, read-only reference) plus the parts of the 2026-2 course (v2, still in this repo as reference) worth keeping — **Vision Transformers, self-supervised / representation learning, foundation models.**
 
 v2 was too hard to follow for this audience (master's students, many not from CS). The three problems to avoid: **math/notation density, too many ideas per session, notebook load.**
 
@@ -14,7 +14,7 @@ v2 was too hard to follow for this audience (master's students, many not from CS
 - Each session plan starts with a table of **what earlier sessions promised it** (forward references in their plans, slides or notebooks), as in `course/plans/S06_plan.md`.
 - If a session plan moves, adds or drops a topic, **update the course map in `v3_plan.md` in the same conversation**.
 - Evaluation events are planned in the conversation of the second session of their pair: Event 1 with S02, Event 2 with S04, Event 3 with S06.
-- Work on `v3-plan` (or a branch from it). Nothing is deleted from `main` until v3 is merged. v2 material is reference: cut and adapt it, do not rewrite from zero what already works.
+- Work on `main` (since 2026-12-06; `v3-plan` is retired), or on a branch the instructor asks for. v2 files stay in the repo as reference until every v3 session is built: cut and adapt them, do not rewrite from zero what already works, and do not delete them. New v3 assets get new names when a v2 deck still uses the old file.
 
 ## Three levels per topic
 
