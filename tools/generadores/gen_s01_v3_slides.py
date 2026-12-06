@@ -301,8 +301,7 @@ add("## The sigmoid function\n\n" + build(["s01_f26a_identity.svg", "s01_f26b_st
     note="P2-02, equation 4. The v1 sequence: three activations side by side, then the sigmoid alone.") + "\n" +
     eq(r"\sigma(z) = \frac{1}{1 + e^{-z}}"))
 
-add("## Logistic regression\n\n" + pending("F40",
-    "The F22 neuron with σ as its activation: ŷ = σ(w·x + b) is the probability of class 1; threshold ŷ > 0.5.",
+add("## Logistic regression\n\n" + fig("s01_f40_logistic_regression.svg", 480,
     "Logistic regression is one neuron with a sigmoid: ŷ > 0.5 exactly when z > 0.",
     "P2-03. Same boundary as Part 1; what changes is that the output is now a probability."))
 

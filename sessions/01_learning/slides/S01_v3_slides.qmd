@@ -403,11 +403,7 @@ $$
 
 ## Logistic regression
 
-::: {.pendiente}
-**Figure S01-F40 · pending**
-
-The F22 neuron with σ as its activation: ŷ = σ(w·x + b) is the probability of class 1; threshold ŷ > 0.5.
-:::
+![](../figures/s01_f40_logistic_regression.svg){height="480" fig-align="center"}
 
 [Logistic regression is one neuron with a sigmoid: ŷ > 0.5 exactly when z > 0.]{.pie}
 
