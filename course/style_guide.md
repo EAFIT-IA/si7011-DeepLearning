@@ -14,12 +14,13 @@ Every session deck has the same skeleton, so students always know where they are
 |---|---:|---|
 | Title | 1 | session number, guiding question |
 | Where we are | 1 | the course map with today's session highlighted; one line recalling last session |
-| **Part 1–3**, each: | ~10 | divider slide → idea slides → (≤ 1) prediction slide → practice slide |
+| Session outline | 1 | the three parts with their times (4 h: ~2 h lecture + ~2 h practice) |
+| **Part 1–3**, each: | ~22 | divider slide → idea slides → (≤ 2) prediction slides → 2 guided-practice slides → 1 exercise slide |
 | Mental model | 1 | one figure that summarizes the session |
 | Exit question | 1 | one question students answer in a sentence |
 | *Para leer más* | 1 | the links of that session's *named* topics (`v3_plan.md` §4b) |
 
-Total ≤ 40 slides. A **build sequence** — the same figure revealed in 2–4 steps on consecutive pages, the way v1 did it — counts as **one slide** in the budget. Builds are encouraged: they are how a complex figure becomes digestible.
+Total ≤ 70 slides; each part is ~40 min of slides followed by ~40 min of notebooks (two worked notebooks, ~12 min each, and one exercise notebook, ~15 min). A **build sequence** — the same figure revealed in 2–4 steps on consecutive pages, the way v1 did it — counts as **one slide** in the budget. Builds are encouraged: they are how a complex figure becomes digestible.
 
 ### Divider slide
 Part number and an academic title ("Learning by gradient descent"), plus one line: *"So far: …  Now: …"*. No content.
@@ -42,7 +43,7 @@ Part number and an academic title ("Learning by gradient descent"), plus one lin
 - The answer is revealed in the notebook, not on the next slide.
 
 ### Practice slide
-- Title: "Guided practice 1.X · " + the notebook's topic.
+- Title: "Guided practice 1.X · " + the notebook's topic for worked notebooks, "Exercise X · " + topic for exercise notebooks.
 - Notebook name, the open-in badges, the time (e.g. *25 min*), and **one** sentence of what to look at.
 
 ### Named-and-linked slide (level 2 topics, ≤ 2 slides each)
@@ -112,7 +113,7 @@ Blue–orange is safe for color-blind readers; never put red and green side by s
 
 ## 6. Checklist before a deck is done
 
-- [ ] ≤ 40 slides (build sequences count once), 3 parts, ≤ 3 prediction slides
+- [ ] ≤ 70 slides (build sequences count once), 3 parts, ≤ 6 prediction slides, 2 guided practices + 1 exercise per part
 - [ ] Every title is an academic noun phrase; every takeaway is in a caption
 - [ ] No slide has more than one figure, ~25 words, one equation
 - [ ] Every plot uses `usar_estilo()` and the color roles; before/after is gray vs teal
