@@ -543,8 +543,7 @@ add("## Effect of hidden-layer width\n\n" + pending("R04",
     "With enough hidden units the boundary bends to follow the data.",
     "P3-15, answers P3-10. Needs notebook 1.5."))
 
-add("## From training to prediction\n\n" + pending("F46",
-    "Pipeline: data → training → saved model (file) → prediction on new inputs. The notebooks of S01 marked along it.",
+add("## From training to prediction\n\n" + fig("s01_f46_pipeline.svg", 455,
     "A trained model is a file of parameters that can be loaded elsewhere to make predictions.",
     "P3-16."))
 

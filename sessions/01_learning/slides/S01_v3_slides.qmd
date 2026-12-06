@@ -981,11 +981,7 @@ P3-15, answers P3-10. Needs notebook 1.5.
 
 ## From training to prediction
 
-::: {.pendiente}
-**Figure S01-F46 · pending**
-
-Pipeline: data → training → saved model (file) → prediction on new inputs. The notebooks of S01 marked along it.
-:::
+![](../figures/s01_f46_pipeline.svg){height="455" fig-align="center"}
 
 [A trained model is a file of parameters that can be loaded elsewhere to make predictions.]{.pie}
 
