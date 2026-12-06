@@ -43,16 +43,16 @@ def dibujar():
         ax.set(xlim=(-2.65, 2.65), ylim=(-2.65, 2.65), aspect='equal')
         ax.set_xticks(range(-2, 3))
         ax.set_yticks(range(-2, 3))
-        ax.tick_params(axis='both', length=0, labelsize=11, pad=3)
+        ax.tick_params(axis='both', length=0, labelsize=14, pad=3)
         for spine in ax.spines.values():
             spine.set_visible(False)
         ax.grid(color=C['gris_claro'], linewidth=0.75, alpha=0.65)
         ax.axhline(0, color=C['gris'], lw=1.25, zorder=1)
         ax.axvline(0, color=C['gris'], lw=1.25, zorder=1)
         ax.set_axisbelow(True)
-        ax.text(2.52, -0.18, '$x_1$', ha='right', va='top', fontsize=12,
+        ax.text(2.52, -0.18, '$x_1$', ha='right', va='top', fontsize=17,
                 color=C['tinta'])
-        ax.text(0.15, 2.50, '$x_2$', ha='left', va='top', fontsize=12,
+        ax.text(0.15, 2.50, '$x_2$', ha='left', va='top', fontsize=17,
                 color=C['tinta'])
         vector(ax, x, C['azul'], 3.8, 3)
         vector(ax, W, C['teal'], 3.0, 4)
