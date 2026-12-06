@@ -4,6 +4,8 @@ This branch (`v3-plan`) rebuilds the course as **v3**: the spine of the 2026-1 c
 
 v2 was too hard to follow for this audience (master's students, many not from CS). The three problems to avoid: **math/notation density, too many ideas per session, notebook load.**
 
+**Style of decks and plots:** [`course/style_guide.md`](course/style_guide.md) — deck skeleton, slide types, color roles, plot rules; plots use `tools/si7011.mplstyle` via `tools/paleta.py`.
+
 **Source of truth for content:** [`course/plans/v3_plan.md`](course/plans/v3_plan.md) — course map, session-by-session sources, the *Para leer más* links, evaluation changes, open questions. Read it before planning or building anything.
 
 ## Workflow

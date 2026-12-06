@@ -1,0 +1,43 @@
+# SI7011 — matplotlib style shared by slide figures and notebooks.
+# Use:  plt.style.use("tools/si7011.mplstyle")   (or the raw GitHub URL in Colab)
+# Colors and roles: tools/paleta.py and course/style_guide.md, section 3.
+
+figure.figsize      : 11, 5.5
+figure.dpi          : 110
+figure.facecolor    : white
+savefig.dpi         : 200
+savefig.facecolor   : white
+savefig.bbox        : tight
+svg.fonttype        : none
+
+font.family         : sans-serif
+font.sans-serif     : Arial, Liberation Sans, DejaVu Sans
+font.size           : 16
+axes.titlesize      : 17
+axes.labelsize      : 16
+xtick.labelsize     : 14
+ytick.labelsize     : 14
+legend.fontsize     : 14
+mathtext.fontset    : dejavusans
+
+text.color          : 172033
+axes.labelcolor     : 172033
+axes.edgecolor      : 5b6577
+xtick.color         : 5b6577
+ytick.color         : 5b6577
+
+axes.spines.top     : False
+axes.spines.right   : False
+axes.grid           : True
+grid.color          : c4cbd5
+grid.alpha          : 0.5
+grid.linewidth      : 0.8
+axes.titlelocation  : left
+axes.titleweight    : bold
+
+lines.linewidth     : 2.6
+lines.markersize    : 7
+legend.frameon      : False
+
+# order: main (blue), comparison (orange), teal, red, gray reference
+axes.prop_cycle     : cycler('color', ['1f6fb4', 'd9631e', '167d78', 'c0392b', '9aa0a6'])
