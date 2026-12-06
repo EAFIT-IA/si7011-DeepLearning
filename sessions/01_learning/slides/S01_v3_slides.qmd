@@ -109,11 +109,7 @@ P1-03. Vocabulary used for the rest of the course. S01 is classification through
 
 ## Data as tensors
 
-::: {.pendiente}
-**Figure S01-F34 · pending**
-
-Scalar → vector → matrix → batch, each with its shape. A dataset is X with shape (n, d) and y with shape (n,).
-:::
+![](../figures/s01_f34_tensors.svg){height="480" fig-align="center"}
 
 [A dataset of n examples with d features is a matrix X of shape (n, d).]{.pie}
 

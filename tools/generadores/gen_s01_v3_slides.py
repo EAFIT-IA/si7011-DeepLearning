@@ -177,8 +177,7 @@ add("## Supervised learning: terminology\n\n" + fig("s01_f33_terminology.svg", 4
     "Each example pairs features x with a target y; the model produces a prediction ŷ.",
     "P1-03. Vocabulary used for the rest of the course. S01 is classification throughout."))
 
-add("## Data as tensors\n\n" + pending("F34",
-    "Scalar → vector → matrix → batch, each with its shape. A dataset is X with shape (n, d) and y with shape (n,).",
+add("## Data as tensors\n\n" + fig("s01_f34_tensors.svg", 480,
     "A dataset of n examples with d features is a matrix X of shape (n, d).",
     "P1-04. Notebook 1.1 starts by printing X.shape and np.bincount(y), as in the v1 notebooks."))
 
