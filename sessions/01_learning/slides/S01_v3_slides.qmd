@@ -1,7 +1,8 @@
 ---
-# SI7011 v3 · Session 01 deck. Plan: course/plans/v3_S01_plan.md (slide IDs in the notes).
+# SI7011 v3 · Session 01 deck, generated from the plan course/plans/v3_S01_plan.md (rev. 4).
+# Slide IDs (O-xx, P1-xx, P2-xx, P3-xx, C-xx) are in the speaker notes.
+# Missing figures appear as dashed placeholders and are registered in ../figures/figures.md.
 # Render: quarto render S01_v3_slides.qmd  ·  PDF: python tools/quarto_pdf.py sessions/01_learning/slides/S01_v3_slides.html
-# Status: Opening + Part 1 built; Part 2 lives in S01_part2_pilot.qmd until the slide tool is decided.
 title: "Session 01 · Learning"
 subtitle: "How does a neural network learn?"
 footer: "SI7011 · Deep Learning · Session 01"
@@ -19,6 +20,9 @@ format:
     pdf-max-pages-per-slide: 8
     highlight-style: github
     code-line-numbers: false
+execute:
+  echo: false
+jupyter: python3
 ---
 
 ## Course overview {#O-02}
@@ -52,22 +56,87 @@ What if we keep only attention, at scale?
 
 [Session 01: from a single neuron to a network trained from examples, and its implementation in PyTorch.]{.pie}
 
+::: notes
+O-02.
+:::
+
+## Session outline
+
+| | Part | Time | Practice |
+|---|---|---|---|
+| 1 | The neuron and the linear layer | 0:00 – 1:20 | notebooks 1.1, 1.2 · exercises 1.A–1.C |
+| | *Break* | 1:20 – 1:30 | |
+| 2 | Learning by gradient descent | 1:30 – 2:50 | notebooks 1.3, 1.4 · exercises 2.A–2.C |
+| 3 | Nonlinear models | 2:50 – 4:00 | notebooks 1.5, 1.6 · exercises 3.A–3.C |
+
+[Each part: about 40 minutes of lecture followed by about 40 minutes of notebooks.]{.pie}
+
+::: notes
+O-03.
+:::
+
 ## The neuron and the linear layer {.divisor}
 
 [Part 1]{.parte}
 
 [So far: nothing yet.<br>Now: what one neuron computes, and what many neurons compute together.]{.hasta}
 
+::: notes
+P1-01.
+:::
+
 ## Learning from examples
 
 ::: {.r-stack}
-![](../figures/s01_f32a_examples.svg){height="540"}
+![](../figures/s01_f32a_examples.svg){height="500"}
 
-![](../figures/s01_f32b_learning.svg){.fragment height="540"}
+![](../figures/s01_f32b_learning.svg){.fragment height="500"}
 :::
 
 ::: notes
-P1-02. We do not write the rule; we give examples (x, y) and let the model's numbers θ change until its predictions ŷ agree with the targets y. History in one sentence: the first machine that learned its weights from examples was Rosenblatt's perceptron (1958) — today's neuron is its direct descendant.
+P1-02. We do not write the rule; we give examples (x, y) and let the model's numbers θ change until its predictions ŷ agree with the targets y.
+:::
+
+## Supervised learning: terminology
+
+::: {.pendiente}
+**Figure S01-F33 · pending**
+
+Annotated table of examples: one row = an *example*; columns x₁…x_d = *features*; last column y = *target*; a model's output ŷ = *prediction*. One line below: classification (y is a class) vs regression (y is a number).
+:::
+
+[Each example pairs features x with a target y; the model produces a prediction ŷ.]{.pie}
+
+::: notes
+P1-03. Vocabulary used for the rest of the course. S01 is classification throughout.
+:::
+
+## Data as tensors
+
+::: {.pendiente}
+**Figure S01-F34 · pending**
+
+Scalar → vector → matrix → batch, each with its shape. A dataset is X with shape (n, d) and y with shape (n,).
+:::
+
+[A dataset of n examples with d features is a matrix X of shape (n, d).]{.pie}
+
+::: notes
+P1-04. Notebook 1.1 starts by printing X.shape and np.bincount(y), as in the v1 notebooks.
+:::
+
+## Historical note: from the perceptron to deep learning
+
+::: {.pendiente}
+**Figure S01-F35 · pending**
+
+Timeline: perceptron (Rosenblatt, 1958) · limits of single-layer networks, XOR (Minsky & Papert, 1969) · backpropagation (Rumelhart, Hinton & Williams, 1986) · AlexNet (2012) · the Transformer (2017).
+:::
+
+[The artificial neuron of today is the direct descendant of the perceptron.]{.pie}
+
+::: notes
+P1-05. One minute. The XOR point comes back in Part 3 (P3-02); the Transformer in S06.
 :::
 
 ## The artificial neuron
@@ -80,8 +149,6 @@ P1-02. We do not write the rule; we give examples (x, y) and let the model's num
 ![](../figures/s01_f22c_bias.svg){.fragment fragment-index=2 height="450"}
 
 ![](../figures/s01_f22d_activation.svg){.fragment fragment-index=3 height="450"}
-
-![](../figures/s01_f22e_numbers.svg){.fragment fragment-index=5 height="450"}
 :::
 
 ::: {.fragment fragment-index=4 .ecuacion}
@@ -91,7 +158,31 @@ $$
 :::
 
 ::: notes
-P1-03, equation 1. Build: inputs (data, blue) → one weight per input (the model's numbers, teal) → sum → bias → the score z → activation φ (Part 2 picks it). The equation appears after the picture. Last step: the same neuron with numbers — ask the class to compute z before revealing it: 2·0.5 + 1·(−1) + (−1)·2 + 0.5 = −1.5. Notebook 1.1 starts with exactly these numbers.
+P1-06, equation 1. Inputs (data, blue) → one weight per input (the model's numbers, teal) → sum → bias → the score z → activation φ (chosen in Part 2). The equation appears after the picture.
+:::
+
+## Worked example: the score of a neuron
+
+![](../figures/s01_f22e_numbers.svg){height="480" fig-align="center"}
+
+[With x = (2, 1, −1), w = (0.5, −1, 2) and b = 0.5, the score is z = −1.5.]{.pie}
+
+::: notes
+P1-07. Ask the class to compute z before revealing the last line. Notebook 1.1 starts with exactly these numbers.
+:::
+
+## The dot product
+
+::: {.pendiente}
+**Figure S01-F36 · pending**
+
+Three panels with the same w: x aligned with w (w·x large and positive), x orthogonal (w·x = 0), x opposed (w·x negative).
+:::
+
+[The dot product w·x measures how much x points in the direction of w.]{.pie}
+
+::: notes
+P1-08. Prepares the geometric reading of the boundary: w points to the positive side.
 :::
 
 ## Weights and bias
@@ -107,7 +198,57 @@ P1-03, equation 1. Build: inputs (data, blue) → one weight per input (the mode
 [The weights rotate the decision boundary z = 0; the bias translates it.]{.pie}
 
 ::: notes
-P1-04. With two inputs, the points where z = 0 form a line; the neuron says "positive" where z > 0 (shaded). (1) w = (1, 1), b = 0. (2) Change only w: the line turns — w always points to the positive side. (3) Change only b: the line moves without turning. Training will be: move these numbers until the line separates the classes.
+P1-09. (1) w = (1, 1), b = 0. (2) Change only w: the line turns; w always points to the positive side. (3) Change only b: the line moves without turning.
+:::
+
+## The decision boundary
+
+::: {.pendiente}
+**Figure S01-F37 · pending**
+
+Left: the toy data with a hand-chosen line z = 0 and the two sides. Right: with three inputs, z = 0 is a plane.
+:::
+
+[The points where z = 0 form a line in 2-D, a plane in 3-D and a hyperplane in d dimensions.]{.pie}
+
+::: notes
+P1-10. A single neuron can only separate classes with a flat boundary — the limitation Part 3 removes.
+:::
+
+## Classification by a single neuron {.prediccion}
+
+A neuron with w = (1, 1) and b = −1. Which points does it classify as positive (z > 0)?<br>P = (2, 1) · Q = (0, 0) · R = (1, 0.5)
+
+::::: {.opciones}
+::: {}
+[A]{.letra} P only
+:::
+::: {}
+[B]{.letra} P and R
+:::
+::: {}
+[C]{.letra} P, Q and R
+:::
+:::::
+
+[Write down your answer. You will check it in notebook 1.1.]{.pie}
+
+::: notes
+P1-11, prediction 1. z_P = 2, z_Q = −1, z_R = 0.5 → P and R. Do not reveal.
+:::
+
+## Guided practice 1.1 · The artificial neuron {.practica}
+
+::: {.practica-caja}
+**Notebook 1.1 · La neurona artificial** · [12 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+**Objective:** build a `Neurona` class step by step, compute z for the example of P1-07, and draw its decision boundary on the toy data.
+
+::: notes
+P1-12.
 :::
 
 ## From one neuron to a layer
@@ -125,7 +266,7 @@ P1-04. With two inputs, the points where z = 0 form a line; the neuron says "pos
 [Each neuron has its own weights; row i of W holds the weights of neuron i.]{.pie}
 
 ::: notes
-P1-05. Three neurons, three inputs. Each neuron is the neuron of the previous slide with its own weights. Light them one at a time: neuron 1's three weights are row 1 of W, and so on. w_ij = weight from input j to neuron i.
+P1-13. Light the neurons one at a time. w_ij = weight from input j to neuron i.
 :::
 
 ## Matrix form of a layer
@@ -134,14 +275,61 @@ P1-05. Three neurons, three inputs. Each neuron is the neuron of the previous sl
 
 ::: {.ecuacion}
 $$
-\underbrace{z = \mathbf{w}\cdot\mathbf{x} + b}_{\text{one neuron}}
-\qquad\longrightarrow\qquad
-\underbrace{\mathbf{z} = W\mathbf{x} + \mathbf{b}}_{\text{a layer}}
+\underbrace{z = \mathbf{w}\cdot\mathbf{x} + b}_{\text{one neuron}}\qquad\longrightarrow\qquad\underbrace{\mathbf{z} = W\mathbf{x} + \mathbf{b}}_{\text{a layer}}
 $$
 :::
 
 ::: notes
-P1-06, equation 2. The vector w of one neuron becomes the matrix W of the layer by stacking the neurons' weights as rows; b becomes a vector with one bias per neuron, and z one score per neuron. Shape of W: (neurons × inputs). Nothing new is computed — it is the same neuron, several times, written at once.
+P1-14, equation 2. The vector w of one neuron becomes the matrix W of the layer by stacking the neurons' weights as rows; b becomes one bias per neuron, z one score per neuron.
+:::
+
+## Dimensions of a layer
+
+::: {.pendiente}
+**Figure S01-F38 · pending**
+
+Blocks drawn to scale: W (m × d) · x (d) + b (m) = z (m), with m = 4 neurons and d = 3 inputs.
+:::
+
+[W has one row per neuron (m) and one column per input (d).]{.pie}
+
+::: notes
+P1-15. The shapes students will print in notebook 1.2.
+:::
+
+## Processing a batch
+
+::: {.pendiente}
+**Figure S01-F39 · pending**
+
+X (n × d) times Wᵀ (d × m) plus b gives Z (n × m): one row per example, one column per neuron. Row k of X highlighted with row k of Z.
+:::
+
+::: notes
+P1-16, equation 3. PyTorch puts the batch first, hence X Wᵀ.
+:::
+
+::: {.ecuacion}
+$$
+Z = X\,W^{\top} + \mathbf{b}
+$$
+:::
+
+## The linear layer in PyTorch
+
+```python
+capa = nn.Linear(3, 4)       # 3 inputs, 4 neurons
+
+X = torch.randn(5, 3)        # a batch: 5 examples, 3 features
+Z = capa(X)                  # Z = X Wᵀ + b
+
+Z.shape                      # torch.Size([5, 4])   one row per example
+```
+
+[`nn.Linear` stores W and b and computes X Wᵀ + b for a whole batch at once.]{.pie}
+
+::: notes
+P1-17.
 :::
 
 ## Parameters of a linear layer {.prediccion}
@@ -160,23 +348,25 @@ How many numbers does `nn.Linear(3, 4)` learn — a layer with **3 inputs** and 
 :::
 :::::
 
-[Write down your answer. You will check it in notebook 1.1.]{.pie}
+[Write down your answer. You will check it in notebook 1.2.]{.pie}
 
 ::: notes
-P1-07, prediction 1 of 3. Typical answers: 7 (3 + 4, counting units), 12 (only the weights). Do not reveal; the notebook counts them.
+P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not reveal.
 :::
 
-## Guided practice 1.1 · A neuron and a layer in PyTorch {.practica}
+## Guided practice 1.2 · The linear layer {.practica}
 
 ::: {.practica-caja}
-**Notebook 1.1 · Una neurona y una capa** · [20 min]{.tiempo}
+**Notebook 1.2 · La capa lineal** · [12 min]{.tiempo}
 
-[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona_capa.ipynb) ·
-[Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona_capa.ipynb) ·
-[Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
 :::
 
-**Objective:** verify that each entry of `W @ x + b` equals one neuron computed by hand, and count the parameters of `nn.Linear(3, 4)`.
+**Objective:** stack three neurons as the rows of W, check `W @ x + b` neuron by neuron, process a batch, and count the parameters of `nn.Linear(3, 4)`.
+
+::: notes
+P1-19.
+:::
 
 ## Parameter count of `nn.Linear`
 
@@ -192,5 +382,745 @@ sum(p.numel() for p in capa.parameters())   # 16 = 4 × 3 + 4
 [W has one row per neuron: shape (4, 3). Training adjusts these 16 parameters (Part 2).]{.pie}
 
 ::: notes
-P1-09, answers P1-07. PyTorch stores W as (out, in) — exactly the picture of P1-06: one row per neuron. For a batch X of n examples (n × 3) PyTorch computes X Wᵀ + b, which gives an n × 4 table of scores; notebook 1.1 shows it.
+P1-20, answers P1-18.
+:::
+
+## Exercises 1.A–1.C
+
+::: {.ejercicios}
+- **1.A · Random weights** · from notebook 1.1 — initialize w and b at random (five seeds) and compare the boundaries and accuracies · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/1A_pesos_aleatorios)
+- **1.B · A layer by hand** · from notebook 1.2 — write `capa(X, W, b)` for a batch and check it against `nn.Linear` · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/1B_capa_a_mano)
+- **1.C · Counting parameters** · from notebook 1.2 — parameters of `nn.Linear(784, 10)` and of a stack 784 → 128 → 10, by formula and with `numel()` · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/1C_contar_parametros)
+:::
+
+[About 5 minutes each. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P1-21. 1.A motivates Part 2: random weights rarely separate the data — we need a way to learn them.
+:::
+
+## Learning by gradient descent {.divisor}
+
+[Part 2]{.parte}
+
+[So far: a layer computes z = W x + b for any W and b.<br>Now: how to find good ones — a cost, its slope, and the loop that repeats.]{.hasta}
+
+::: notes
+P2-01.
+:::
+
+## The sigmoid function
+
+::: {.pendiente}
+**Figure S01-F26 · pending**
+
+Build on the same axes: identity f(z) = z → step (1 if z > 0) → sigmoid; mark σ(0) = 0.5 and the range (0, 1).
+:::
+
+::: notes
+P2-02, equation 4. The v1 sequence: three activations side by side, then the sigmoid alone.
+:::
+
+::: {.ecuacion}
+$$
+\sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+:::
+
+## Logistic regression
+
+::: {.pendiente}
+**Figure S01-F40 · pending**
+
+The F22 neuron with σ as its activation: ŷ = σ(w·x + b) is the probability of class 1; threshold ŷ > 0.5.
+:::
+
+[Logistic regression is one neuron with a sigmoid: ŷ > 0.5 exactly when z > 0.]{.pie}
+
+::: notes
+P2-03. Same boundary as Part 1; what changes is that the output is now a probability.
+:::
+
+## Accuracy as a training criterion
+
+::: {.pendiente}
+**Figure S01-F41 · pending**
+
+Accuracy on the toy data as a function of one weight: a staircase, flat almost everywhere (real values).
+:::
+
+[Accuracy changes in jumps: its slope is zero almost everywhere, so it gives no direction to move the weights.]{.pie}
+
+::: notes
+P2-04. Motivates a smooth loss.
+:::
+
+## Binary cross-entropy
+
+![](../figures/s01_f05b_binary_cross_entropy_curves.svg){height="380" fig-align="center"}
+
+::: {.ecuacion}
+$$
+\text{loss} = -\big[\,y\log\hat y + (1-y)\log(1-\hat y)\,\big]
+$$
+:::
+
+::: notes
+P2-05, equation 5. Read the curves first: for y = 1 the loss grows without bound as ŷ → 0, and symmetrically for y = 0.
+:::
+
+## Confident errors
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e2_poster.png">
+  <source src="../figures/E2_PuntajeProbabilidad.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e2_poster.png" alt="final frame of the animation">
+```
+
+[A confident wrong prediction costs far more than an uncertain one. Animation E2 plays from the PC.](../figures/E2_PuntajeProbabilidad.mp4){.enlace}
+:::
+
+::: notes
+P2-06. Three acts: a sure hit, a sure miss, then the true label flips without moving the point. (Re-render pending: L_i → loss.)
+:::
+
+## The cost function
+
+::: {.ecuacion}
+$$
+L(\theta) = \frac{1}{n}\sum_{i=1}^{n}\text{loss}(\hat y_i, y_i)
+$$
+:::
+
+- **θ**: all the weights and biases of the model
+- **loss**: the error on one example (binary cross-entropy)
+- **L**: the average over the n examples — the cost
+
+[The cost is a single number for every choice of the parameters; training means making it small.]{.pie}
+
+::: notes
+P2-07, equation 6. In PyTorch, the loss returned for a batch is already this average.
+:::
+
+## The cost as a function of the parameters
+
+::: {.pendiente}
+**Figure S01-F27 · pending**
+
+Toy data, logistic regression: the cost as a function of one weight (curve), and as a function of (w, b) (level curves).
+:::
+
+[Each choice of the parameters gives one value of the cost; training looks for the lowest point.]{.pie}
+
+::: notes
+P2-08.
+:::
+
+## The derivative as local slope
+
+::: {.r-stack}
+![](../figures/s01_f20a_point.svg){height="480"}
+
+![](../figures/s01_f20b_slope.svg){.fragment height="480"}
+
+![](../figures/s01_f20c_step.svg){.fragment height="480"}
+:::
+
+[The sign of the slope indicates the direction in which the cost decreases.]{.pie}
+
+::: notes
+P2-09. Build in three steps: at w = 1 the cost is 4; the slope is −4, so the cost decreases if w grows; a small step to the right gives w = 1.4 and a cost of 2.56.
+:::
+
+## Gradient descent
+
+::: {.ecuacion}
+$$
+w \;\leftarrow\; w - \eta \,\frac{\partial L}{\partial w}
+$$
+:::
+
+[The slope gives the direction of the step; η, the **learning rate**, gives its size.]{.pie}
+
+::: {.numeros}
+η = 0.1, from w = 1:
+[w = 1.4, L = 2.56]{.fragment} [→ w = 1.72, L = 1.64]{.fragment} [→ … → w ≈ 3]{.fragment}
+:::
+
+::: notes
+P2-10, equation 7. L(w) = (w − 3)², ∂L/∂w = 2(w − 3). Same numbers as the previous build and as notebook 1.3.
+:::
+
+## Effect of the learning rate {.prediccion}
+
+Same cost L(w) = (w − 3)², same start w = 1, six steps of gradient descent. Which learning rate reaches the minimum?
+
+::::: {.opciones}
+::: {}
+[A]{.letra} η = 0.05
+:::
+::: {}
+[B]{.letra} η = 0.4
+:::
+::: {}
+[C]{.letra} η = 1.1
+:::
+:::::
+
+[Write down your answer. You will check it in notebook 1.3.]{.pie}
+
+::: notes
+P2-11, prediction 3. Do not reveal; E4 closes the loop after the practice.
+:::
+
+## The computational graph
+
+::: {.pendiente}
+**Figure S01-F42 · pending**
+
+x, w, b → z = w·x + b → ŷ = σ(z) → loss, with the numeric value of each node written on it (forward pass).
+:::
+
+[The forward pass computes and records every intermediate value.]{.pie}
+
+::: notes
+P2-12.
+:::
+
+## Automatic differentiation
+
+```python
+w = torch.tensor(1.0, requires_grad=True)
+
+L = (w - 3) ** 2        # forward: PyTorch records the graph
+L.backward()            # backward: slopes flow back through the graph
+
+w.grad                  # tensor(-4.)  = 2(w − 3) at w = 1
+```
+
+[`backward()` traverses the recorded graph in reverse and stores ∂L/∂w in `w.grad`.]{.pie}
+
+::: notes
+P2-13. Same number as the slope of P2-09. With F42 (pending), the same graph is shown read backwards.
+:::
+
+## Guided practice 1.3 · Automatic differentiation {.practica}
+
+::: {.practica-caja}
+**Notebook 1.3 · Autograd y descenso de gradiente** · [12 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+**Objective:** compute ∂L/∂w with autograd, compare η = 0.05, 0.4 and 1.1 on L(w) = (w − 3)², and train the neuron of 1.1 by gradient descent.
+
+::: notes
+P2-14.
+:::
+
+## Learning-rate regimes
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e4_poster.png">
+  <source src="../figures/E4_TasaAprendizaje.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e4_poster.png" alt="final frame of the animation">
+```
+
+[η = 0.05 converges slowly, η = 0.4 quickly, η = 1.1 diverges. Animation E4 plays from the PC.](../figures/E4_TasaAprendizaje.mp4){.enlace}
+:::
+
+::: notes
+P2-15, answers P2-11. These thresholds belong to this function; they are not a recipe for networks. (Re-render pending: drop the baked-in title.)
+:::
+
+## The gradient of a layer
+
+::: {.pendiente}
+**Figure S01-F31 · pending**
+
+Build: W (3 × 3) next to its gradient (3 × 3); row i of the gradient highlighted with neuron i; `W.grad.shape == W.shape`.
+:::
+
+[The gradient has one slope per parameter, arranged with the same shape as W.]{.pie}
+
+::: notes
+P2-16. Row i of the gradient tells neuron i how to change its weights.
+:::
+
+## Gradient descent in two parameters
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e3_poster.png">
+  <source src="../figures/E3_DescensoGradiente.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e3_poster.png" alt="final frame of the animation">
+```
+
+[Each step follows the gradient at the current point across the level curves of the cost. Animation E3 plays from the PC.](../figures/E3_DescensoGradiente.mp4){.enlace}
+:::
+
+::: notes
+P2-17. Re-render pending: keep only the two-weight ending, J → L, ∇J → gradient. The current poster still shows J.
+:::
+
+## Mini-batch gradient descent
+
+```{python}
+#| fig-align: center
+import json, sys
+from pathlib import Path
+raiz = Path.cwd().parents[2]
+sys.path.insert(0, str(raiz))
+import matplotlib.pyplot as plt
+from tools.paleta import usar_estilo, ROLES
+usar_estilo()
+
+r = json.loads(Path("../figures/resultados_s01_minibatch.json").read_text())
+N = r["full_batch"]["examples_seen"][1]
+fig, ax = plt.subplots(figsize=(11, 4.0))
+for clave, etiqueta, rol in [("full_batch", "full batch", "referencia"),
+                             ("mini_batch_32", "mini-batch of 32", "cambio")]:
+    h = r[clave]
+    epocas = [v / N for v in h["examples_seen"]]
+    ax.plot(epocas, h["loss"], **ROLES[rol])
+    ax.annotate(etiqueta, (epocas[-1], h["loss"][-1]), xytext=(8, 0),
+                textcoords="offset points", va="center", color=ROLES[rol]["color"], fontsize=15)
+ax.set_xlabel("epochs (passes over the data)")
+ax.set_ylabel("training cost (BCE)")
+ax.set_xlim(0, r["epochs"])
+plt.show()
+```
+
+[One update per **batch**; one **epoch** = one pass over the data. With batches of 32: sixteen updates per epoch instead of one.]{.pie}
+
+::: notes
+P2-18. Drawn from resultados_s01_minibatch.json; in v3 notebook 1.4 writes that file (numpy stand-in until then). Same η and epochs for both runs.
+:::
+
+## Effect of the batch size {.prediccion}
+
+Same model, same η, ten epochs. Batch of 8 or batch of 128: which reaches the lower cost?
+
+::::: {.opciones}
+::: {}
+[A]{.letra} batch of 8
+:::
+::: {}
+[B]{.letra} batch of 128
+:::
+::: {}
+[C]{.letra} about the same
+:::
+:::::
+
+[Write down your answer. You will check it in notebook 1.4.]{.pie}
+
+::: notes
+P2-19, prediction 4. Batch 8 makes 16× more updates per epoch (lower cost, noisier curve).
+:::
+
+## The training loop in PyTorch
+
+```python
+for epoca in range(num_epocas):
+    for x, y in cargador_entrenamiento:          # one mini-batch at a time
+        logits = modelo(x)                        # forward: z = W x + b
+        perdida = F.binary_cross_entropy_with_logits(logits, y)   # cost of the batch
+        optimizador.zero_grad()
+        perdida.backward()                        # one slope per parameter
+        optimizador.step()                        # w ← w − η ∂L/∂w
+```
+
+[Forward, cost, backward, update: the same four steps in every model of the course.]{.pie}
+
+::: notes
+P2-20. F28 (pending) will draw this loop next to the code. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook.
+:::
+
+## Training and validation data
+
+::: {.pendiente}
+**Figure S01-F43 · pending**
+
+The dataset split before training: training part (used to update θ) and validation part (used only to measure).
+:::
+
+[A model is judged on examples it did not train on.]{.pie}
+
+::: notes
+P2-21. Overfitting and curves are S02; here only the split and the validation accuracy.
+:::
+
+## Guided practice 1.4 · Logistic regression in PyTorch {.practica}
+
+::: {.practica-caja}
+**Notebook 1.4 · Regresión logística en PyTorch** · [12 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+**Objective:** train logistic regression on the half moons with the PyTorch loop, compare full batch and mini-batches, and measure validation accuracy.
+
+::: notes
+P2-22.
+:::
+
+## Results on the half moons
+
+::: {.pendiente}
+**Figure S01-R03 · pending**
+
+Drawn from resultados_1_4.json: the straight boundary of logistic regression on the half moons, with its validation accuracy (≈ 85 %).
+:::
+
+[A single neuron draws a straight boundary; the half moons need a curved one.]{.pie}
+
+::: notes
+P2-23. Needs notebook 1.4. Bridge to Part 3.
+:::
+
+## Exercises 2.A–2.C
+
+::: {.ejercicios}
+- **2.A · The learning rate** · from notebook 1.3 — find the largest η that still converges on the toy data; plot the cost for three values · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/2A_tasa_aprendizaje)
+- **2.B · Standardization** · from notebook 1.4 — train without and with standardized features and compare the cost curves · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/2B_estandarizacion)
+- **2.C · Banknote authentication** · from notebook 1.4 — replace the half moons by the banknote data (4 features) and report validation accuracy · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/2C_billetes)
+:::
+
+[About 5 minutes each. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P2-24. 2.B and 2.C are adapted from Raschka & Lightning AI, Deep Learning Fundamentals.
+:::
+
+## Nonlinear models {.divisor}
+
+[Part 3]{.parte}
+
+[So far: one neuron learns a straight boundary with gradient descent.<br>Now: curved boundaries, and a trained model ready to use.]{.hasta}
+
+::: notes
+P3-01.
+:::
+
+## The XOR problem
+
+::: {.pendiente}
+**Figure S01-F44 · pending**
+
+The four XOR points (0,0), (1,1) in one class and (0,1), (1,0) in the other; two candidate lines, each misclassifying a point.
+:::
+
+[No straight line separates the XOR classes (Minsky & Papert, 1969).]{.pie}
+
+::: notes
+P3-02. The same limit seen on the half moons in P2-23.
+:::
+
+## Composition of linear layers
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e5_poster.png">
+  <source src="../figures/E5_Activacion.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e5_poster.png" alt="final frame of the animation">
+```
+
+[A linear layer after a linear layer is still linear: stacking alone adds no new boundaries. Animation E5 plays from the PC.](../figures/E5_Activacion.mp4){.enlace}
+:::
+
+::: notes
+P3-03. Re-render pending: keep only the first part (weighted lines add up to a line).
+:::
+
+## Activation functions
+
+::: {.pendiente}
+**Figure S01-F29 · pending**
+
+ReLU, sigmoid and tanh on the same axes, z from −4 to 4.
+:::
+
+[An activation φ applied after each linear layer bends the output; ReLU keeps positive values and zeroes negative ones.]{.pie}
+
+::: notes
+P3-04. Only the shapes; choosing an activation is S02.
+:::
+
+## The ReLU unit as a building block
+
+![](../figures/s01_f12_two_relu_components.png){height="430" fig-align="center"}
+
+[Two shifted and scaled ReLUs add up to a function with two bends.]{.pie}
+
+::: notes
+P3-05.
+:::
+
+## Approximation with ReLU units
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e7_poster.png">
+  <source src="../figures/E7_AproximacionReLU.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e7_poster.png" alt="final frame of the animation">
+```
+
+[Enough ReLU units can approximate any continuous curve on an interval. Animation E7 plays from the PC.](../figures/E7_AproximacionReLU.mp4){.enlace}
+:::
+
+::: notes
+P3-06. Named, not taught: universal approximation → Further reading.
+:::
+
+## The hidden layer
+
+![](../figures/s01_f30e_all.svg){height="380" fig-align="center"}
+
+::: {.ecuacion}
+$$
+\mathbf{h} = \varphi(W\mathbf{x} + \mathbf{b})
+$$
+:::
+
+[The linear layer of Part 1 followed by an activation φ on each output.]{.pie}
+
+::: notes
+P3-07, equation 8. A variant of F30e with φ on each output is registered as pending.
+:::
+
+## The multilayer perceptron
+
+::: {.pendiente}
+**Figure S01-F45 · pending**
+
+2 → 8 → 1: input, hidden layer (W₁: 8 × 2, b₁: 8, ReLU), output (W₂: 1 × 8, b₂: 1, σ); parameter count 24 + 9 = 33.
+:::
+
+[A multilayer perceptron stacks layers with an activation between them.]{.pie}
+
+::: notes
+P3-08.
+:::
+
+## The multilayer perceptron in PyTorch
+
+```python
+modelo = nn.Sequential(
+    nn.Linear(2, 8),     # hidden layer: W₁ (8 × 2), b₁ (8)
+    nn.ReLU(),           # φ
+    nn.Linear(8, 1),     # output: W₂ (1 × 8), b₂ (1)
+)
+
+sum(p.numel() for p in modelo.parameters())   # 33
+```
+
+[The training loop of Part 2 does not change: only the model does.]{.pie}
+
+::: notes
+P3-09.
+:::
+
+## Width of the hidden layer {.prediccion}
+
+How many hidden units does an MLP need to separate the half moons well?
+
+::::: {.opciones}
+::: {}
+[A]{.letra} 1
+:::
+::: {}
+[B]{.letra} 2
+:::
+::: {}
+[C]{.letra} 8
+:::
+:::::
+
+[Write down your answer. You will check it in notebook 1.5.]{.pie}
+
+::: notes
+P3-10, prediction 5.
+:::
+
+## Hidden representations
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e6_poster.png">
+  <source src="../figures/E6_TransformacionEspacio.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e6_poster.png" alt="final frame of the animation">
+```
+
+[The hidden layer bends the input space until a straight line separates the classes. Animation E6 plays from the PC.](../figures/E6_TransformacionEspacio.mp4){.enlace}
+:::
+
+::: notes
+P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidden space, V-shaped boundary back in x.
+:::
+
+## Successive transformations of the input space
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e8_poster.png">
+  <source src="../figures/E8_CapasTransformanEspacio.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e8_poster.png" alt="final frame of the animation">
+```
+
+[Each layer of a deeper network bends the space again. Animation E8 plays from the PC.](../figures/E8_CapasTransformanEspacio.mp4){.enlace}
+:::
+
+::: notes
+P3-12.
+:::
+
+## Backpropagation
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e10_poster.png">
+  <source src="../figures/E10_GrafoForwardBackward.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e10_poster.png" alt="final frame of the animation">
+```
+
+[Values flow forward; the error signal flows backward and `backward()` fills a gradient for every W. Animation E10 plays from the PC.](../figures/E10_GrafoForwardBackward.mp4){.enlace}
+:::
+
+::: notes
+P3-13. Re-render pending: no δ, no ∇L labels. The chain rule step by step is in Further reading.
+:::
+
+## Guided practice 1.5 · MLP on XOR and the half moons {.practica}
+
+::: {.practica-caja}
+**Notebook 1.5 · MLP: XOR y media luna** · [12 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+**Objective:** add a hidden layer with ReLU to the model of 1.4, solve XOR, and compare 1, 2 and 8 hidden units on the half moons.
+
+::: notes
+P3-14.
+:::
+
+## Effect of hidden-layer width
+
+::: {.pendiente}
+**Figure S01-R04 · pending**
+
+Drawn from resultados_1_5.json: decision boundaries and validation accuracy for 1, 2 and 8 hidden units on the half moons.
+:::
+
+[With enough hidden units the boundary bends to follow the data.]{.pie}
+
+::: notes
+P3-15, answers P3-10. Needs notebook 1.5.
+:::
+
+## From training to prediction
+
+::: {.pendiente}
+**Figure S01-F46 · pending**
+
+Pipeline: data → training → saved model (file) → prediction on new inputs. The notebooks of S01 marked along it.
+:::
+
+[A trained model is a file of parameters that can be loaded elsewhere to make predictions.]{.pie}
+
+::: notes
+P3-16.
+:::
+
+## Saving and loading a model
+
+```python
+torch.save(modelo.state_dict(), "mlp_lunas.pt")        # after training
+
+nuevo = nn.Sequential(nn.Linear(2, 8), nn.ReLU(), nn.Linear(8, 1))
+nuevo.load_state_dict(torch.load("mlp_lunas.pt"))
+nuevo.eval()
+
+with torch.no_grad():
+    p = torch.sigmoid(nuevo(torch.tensor([[0.5, -0.2]])))   # probability of class 1
+```
+
+[The file stores only the parameters; the architecture is defined again in code before loading them.]{.pie}
+
+::: notes
+P3-17.
+:::
+
+## Guided practice 1.6 · From training to prediction {.practica}
+
+::: {.practica-caja}
+**Notebook 1.6 · Del entrenamiento a la predicción** · [12 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb) · [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb) · [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+**Objective:** save the trained MLP, load it into a new model, check that the outputs are identical, and predict new points.
+
+::: notes
+P3-18.
+:::
+
+## Exercises 3.A–3.C
+
+::: {.ejercicios}
+- **3.A · Changing the layers** · from notebook 1.5 — two hidden layers instead of one; compare the boundary and the accuracy · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/3A_cambiar_capas)
+- **3.B · Another activation** · from notebook 1.5 — tanh and sigmoid instead of ReLU · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/3B_otra_activacion)
+- **3.C · Tabular data** · from notebook 1.6 — the breast cancer data (30 features): train, save, reload and predict five held-out rows · [folder](https://github.com/EAFIT-IA/si7011-DeepLearning/tree/main/sessions/01_learning/notebooks/ejercicios/3C_datos_tabulares)
+:::
+
+[About 5 minutes each. Solutions in `notebooks/soluciones/` after class.]{.pie}
+
+::: notes
+P3-19. 3.A is adapted from Raschka & Lightning AI, Deep Learning Fundamentals.
+:::
+
+## Summary: the learning loop
+
+![](../figures/s01_f01_learning_loop.svg){height="470" fig-align="center"}
+
+[Layer → cost → gradient → update, repeated over mini-batches and epochs.]{.pie}
+
+::: notes
+C-01. v2 figure; check its labels against the v3 notation.
+:::
+
+## Exit question
+
+::: {.practica-caja}
+Why can a single neuron not separate the half moons, and what changes with a hidden layer?
+:::
+
+[Answer in one or two sentences.]{.pie}
+
+::: notes
+C-02.
+:::
+
+## Further reading
+
+- **Backpropagation step by step** — 3Blue1Brown, [What is backpropagation really doing?](https://3blue1brown.com/lessons/backpropagation) and [Backpropagation calculus](https://3blue1brown.com/lessons/backpropagation-calculus)
+- **Forward and backward propagation, computational graphs** — [Dive into Deep Learning, §5.3](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html)
+- **Neural networks, visually; universal approximation** — 3Blue1Brown, [Neural networks series](https://3blue1brown.com/neural-networks)
+- **The source of several notebooks of this session** — S. Raschka & Lightning AI, [Deep Learning Fundamentals](https://lightning.ai/courses/deep-learning-fundamentals/)
+
+[*Para leer más*: optional, not evaluated.]{.pie}
+
+::: notes
+C-03.
 :::

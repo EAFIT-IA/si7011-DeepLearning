@@ -88,3 +88,16 @@ $code-block-font-size: 0.72em;
 
 // Code slides: larger code, the line that matters in teal.
 .reveal pre code { line-height: 1.5; max-height: none; }
+
+// Placeholder for a figure not produced yet (registered in figures/figures.md).
+.reveal .pendiente {
+  border: 3px dashed $gris; border-radius: 14px; background: #fafbfc;
+  min-height: 380px; margin: 0.3em auto; padding: 1em 1.4em;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: $gris; font-size: 0.68em; line-height: 1.35;
+}
+.reveal .pendiente strong { color: $naranja; font-size: 1.15em; }
+
+// Exercises slide: one line per exercise.
+.reveal .ejercicios li { margin: 0.35em 0; font-size: 0.85em; }
+.reveal .ejercicios code { font-size: 0.85em; }

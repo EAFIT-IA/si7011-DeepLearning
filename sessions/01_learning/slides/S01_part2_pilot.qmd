@@ -1,5 +1,6 @@
 ---
 # v3 pilot (CLAUDE.md, "Slide tool"): a cut-down Part 2 of S01, built to decide Marp vs Quarto.
+# SUPERSEDED by S01_v3_slides.qmd (full deck); kept only for the tablet check.
 # Render: quarto render S01_part2_pilot.qmd  ·  PDF: python tools/quarto_pdf.py sessions/01_learning/slides/S01_part2_pilot.html
 title: "Session 01 · Part 2"
 subtitle: "How does a neural network learn? — Learning by gradient descent"
