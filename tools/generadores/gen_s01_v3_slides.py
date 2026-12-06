@@ -239,8 +239,7 @@ add("## Matrix form of a layer\n\n" + '''![](../figures/s01_f30e_all.svg){height
 ''' + eq(r"\underbrace{z = \mathbf{w}\cdot\mathbf{x} + b}_{\text{one neuron}}\qquad\longrightarrow\qquad\underbrace{\mathbf{z} = W\mathbf{x} + \mathbf{b}}_{\text{a layer}}")
     + notes("P1-14, equation 2. The vector w of one neuron becomes the matrix W of the layer by stacking the neurons' weights as rows; b becomes one bias per neuron, z one score per neuron."))
 
-add("## Dimensions of a layer\n\n" + pending("F38",
-    "Blocks drawn to scale: W (m × d) · x (d) + b (m) = z (m), with m = 4 neurons and d = 3 inputs.",
+add("## Dimensions of a layer\n\n" + fig("s01_f38_layer_dimensions.svg", 480,
     "W has one row per neuron (m) and one column per input (d).",
     "P1-15. The shapes students will print in notebook 1.2."))
 

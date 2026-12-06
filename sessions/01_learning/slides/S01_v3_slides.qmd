@@ -265,11 +265,7 @@ P1-14, equation 2. The vector w of one neuron becomes the matrix W of the layer 
 
 ## Dimensions of a layer
 
-::: {.pendiente}
-**Figure S01-F38 · pending**
-
-Blocks drawn to scale: W (m × d) · x (d) + b (m) = z (m), with m = 4 neurons and d = 3 inputs.
-:::
+![](../figures/s01_f38_layer_dimensions.svg){height="480" fig-align="center"}
 
 [W has one row per neuron (m) and one column per input (d).]{.pie}
 
