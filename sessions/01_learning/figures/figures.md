@@ -94,3 +94,60 @@ Plan: `course/plans/v3_S01_plan.md`. New v3 figures use IDs F20+ (scripted) and 
 | **S01-F30** | P1-05, P1-06, P3-06 | Build: 3 inputs → 3 neurons; neuron i lights up with row i of W in z = W x + b | SVG ×5 (`make_s01_f30_layer_rows.py`) | [a](s01_f30a_layer.svg) · [b](s01_f30b_row1.svg) · [c](s01_f30c_row2.svg) · [d](s01_f30d_row3.svg) · [e](s01_f30e_all.svg) | Done |
 | **S01-F20** | P2-05 | Build: point → slope → step on L(w) = (w − 3)², η = 0.1 | SVG ×3 (`make_s01_f20_slope_build.py`) | [a](s01_f20a_point.svg) · [b](s01_f20b_slope.svg) · [c](s01_f20c_step.svg) | Done (Quarto pilot) |
 | **S01-R02** | P2-12 | Full batch vs mini-batch of 32, same η, training loss per epoch | drawn in the deck from `resultados_s01_minibatch.json` | [make_s01_r01_minibatch_run.py](make_s01_r01_minibatch_run.py) (numpy stand-in until notebook 1.3 writes the file) | Pilot |
+
+### v3 inventory by production method (plan rev. 4)
+
+**By code — matplotlib scripts** (`make_s01_fYY_*.py`, `tools/paleta.py`, `tools/diagramas.py`)
+
+| ID | Slide | Figure | Status |
+|---|---|---|---|
+| F20 | P2-09 | derivative as local slope (build) | done |
+| F22 | P1-06, P1-07 | the artificial neuron (build + numbers) | done |
+| F23 | P1-09 | weights and bias in the plane (build) | done |
+| F30 | P1-13, P1-14, P3-07 | neurons → rows of W (build) | done |
+| F32 | P1-02 | learning from examples (build) | done |
+| F26 | P2-02 | identity → step → sigmoid (build) | to do |
+| F27 | P2-08 | cost vs one weight and vs (w, b) | to do |
+| F28 | P2-20 | the training loop in PyTorch | to do |
+| F29 | P3-04 | ReLU, sigmoid, tanh | to do |
+| F31 | P2-16 | W next to its gradient (build) | to do |
+| F33 | P1-03 | supervised-learning terminology | to do |
+| F34 | P1-04 | data as tensors | to do |
+| F35 | P1-05 | historical timeline | to do |
+| F36 | P1-08 | the dot product | to do |
+| F37 | P1-10 | the decision boundary (line, plane) | to do |
+| F38 | P1-15 | dimensions of a layer | to do |
+| F39 | P1-16 | processing a batch | to do |
+| F40 | P2-03 | logistic regression (the F22 neuron with σ) | to do |
+| F41 | P2-04 | accuracy vs one weight (staircase) | to do |
+| F42 | P2-12, P2-13 | computational graph | to do |
+| F43 | P2-21 | training / validation split | to do |
+| F44 | P3-02 | the XOR problem | to do |
+| F45 | P3-08 | MLP 2 → 8 → 1 with shapes | to do |
+| F46 | P3-16 | from training to prediction (pipeline) | to do |
+| R02 | P2-18 | full batch vs mini-batch (drawn in the deck from results) | pilot (numpy stand-in until 1.4) |
+| R03 | P2-23 | 1.4 boundary on the moons (from results) | needs notebook 1.4 |
+| R04 | P3-15 | 1.5 boundaries for 1, 2, 8 units (from results) | needs notebook 1.5 |
+
+**By code — v2 files reused** (SVG written by hand, or matplotlib without a script in the repo)
+
+| ID | Slide | Figure | Note |
+|---|---|---|---|
+| F01 | C-01 | learning loop | hand-written SVG; check notation (θ only) |
+| F05B | P2-05 | BCE for y = 1 and y = 0 | hand-written SVG |
+| F12A | P3-05 | two ReLU components and their sum | matplotlib PNG, script missing → add `make_s01_f12_*.py` |
+
+**Manim** (`escenas_s01.py`, `escena_*.py`)
+
+| Scene | Slide | Status |
+|---|---|---|
+| E2 PuntajeProbabilidad | P2-06 | re-render: L_i → loss |
+| E3 DescensoGradiente | P2-17 | re-render: two-weight ending only, J → L |
+| E4 TasaAprendizaje | P2-15 | re-render without the baked-in title |
+| E5 Activacion | P3-03 | re-render: first part only |
+| E6 TransformacionEspacio | P3-11 | as is |
+| E7 AproximacionReLU | P3-06 | as is; poster missing |
+| E8 CapasTransformanEspacio | P3-12 | as is |
+| E10 GrafoForwardBackward | P3-13 | re-render: no δ, no ∇L; poster missing |
+
+**Image generator:** none in v3 S01. The v2 image-generator PNGs (F01A, F02, F03, F10, F11) are not used in v3.
