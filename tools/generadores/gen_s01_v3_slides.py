@@ -697,10 +697,9 @@ add("## Guided practice 1.5 · MLP on XOR and the half moons {.practica}\n\n" + 
      "Compare the boundaries with the straight line of 1.4."],
     "sesion_01_5_mlp.ipynb", "s01_f45_mlp_shapes.svg") + notes("P3-14."))
 
-add("## Effect of hidden-layer width\n\n" + pending("R04",
-    "Drawn from resultados_1_5.json: decision boundaries and validation accuracy for 1, 2 and 8 hidden units on the half moons.",
-    "With enough hidden units the boundary bends to follow the data.",
-    "P3-15, answers P3-10. Needs notebook 1.5."))
+add("## Effect of hidden-layer width\n\n" + fig("s01_r04_widths.svg",
+    "With 1 or 2 hidden units the boundary stays almost straight; with 8 it bends to follow the moons: 98 % on validation.",
+    "P3-15, answers P3-10 (C: 8). Real run of notebook 1.5: make_s01_r04_widths.py re-trains with its code and seeds and checks the accuracies against resultados_1_5.json (81 / 84 / 83 / 98 %)."))
 
 add("## From training to prediction\n\n" + fig("s01_f46_pipeline.svg",
     "A trained model is a file of parameters that can be loaded elsewhere to make predictions.",
