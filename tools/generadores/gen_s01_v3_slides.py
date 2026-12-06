@@ -305,8 +305,7 @@ add("## Logistic regression\n\n" + fig("s01_f40_logistic_regression.svg", 480,
     "Logistic regression is one neuron with a sigmoid: ŷ > 0.5 exactly when z > 0.",
     "P2-03. Same boundary as Part 1; what changes is that the output is now a probability."))
 
-add("## Accuracy as a training criterion\n\n" + pending("F41",
-    "Accuracy on the toy data as a function of one weight: a staircase, flat almost everywhere (real values).",
+add("## Accuracy as a training criterion\n\n" + fig("s01_f41_accuracy_staircase.svg", 480,
     "Accuracy changes in jumps: its slope is zero almost everywhere, so it gives no direction to move the weights.",
     "P2-04. Motivates a smooth loss."))
 

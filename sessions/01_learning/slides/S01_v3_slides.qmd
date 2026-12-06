@@ -413,11 +413,7 @@ P2-03. Same boundary as Part 1; what changes is that the output is now a probabi
 
 ## Accuracy as a training criterion
 
-::: {.pendiente}
-**Figure S01-F41 · pending**
-
-Accuracy on the toy data as a function of one weight: a staircase, flat almost everywhere (real values).
-:::
+![](../figures/s01_f41_accuracy_staircase.svg){height="480" fig-align="center"}
 
 [Accuracy changes in jumps: its slope is zero almost everywhere, so it gives no direction to move the weights.]{.pie}
 
