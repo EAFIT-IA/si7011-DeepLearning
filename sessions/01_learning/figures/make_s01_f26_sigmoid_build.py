@@ -3,6 +3,7 @@
 Three frames on identical axes: identity, hard step (strict z > 0),
 and sigmoid. The last frame shows the sigmoid alone, with its midpoint
 and open range. The vertical window crops the unbounded identity line.
+Drawn at 7.5 × 5.5 in for the figure + panel layout of P2-02; the equation is in the panel.
 
 Run from the repository root:
     python sessions/01_learning/figures/make_s01_f26_sigmoid_build.py
@@ -23,8 +24,8 @@ P = 1 / (1 + np.exp(-Z))
 
 def base():
     usar_estilo()
-    fig = plt.figure(figsize=(11, 5.5))
-    ax = fig.add_axes([0.115, 0.18, 0.82, 0.70])
+    fig = plt.figure(figsize=(7.5, 5.5))          # figure + panel frame (style_guide §2b)
+    ax = fig.add_axes([0.15, 0.16, 0.81, 0.78])
     ax.set(xlim=(-6, 6), ylim=(-1.2, 1.5), xlabel='score $z$',
            ylabel='activation output')
     ax.set_xticks(np.arange(-6, 7, 2))
@@ -38,8 +39,8 @@ def identity(ax, reference=False):
     color = C['gris'] if reference else C['azul']
     ax.plot(Z, Z, color=color, lw=2.1 if reference else 3.2,
             ls='--' if reference else '-', zorder=3)
-    ax.annotate('identity: output = score' if not reference else 'identity',
-                xy=(-.85, -.85), xytext=(-5.4, -.72), color=color,
+    ax.annotate('identity:\noutput = score' if not reference else 'identity',
+                xy=(-.85, -.85), xytext=(-5.6, -.72), color=color,
                 fontsize=17, va='center',
                 arrowprops=dict(arrowstyle='-', color=color, lw=1.3))
     if not reference:
