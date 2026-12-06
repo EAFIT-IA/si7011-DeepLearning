@@ -491,11 +491,11 @@ add("## Approximation with ReLU units\n\n" + video("E7_AproximacionReLU.mp4", "s
     "Enough ReLU units can approximate any continuous curve on an interval. Animation E7 plays from the PC.",
     "P3-06. Named, not taught: universal approximation → Further reading."))
 
-add("## The hidden layer\n\n" + '''![](../figures/s01_f30e_all.svg){height="380" fig-align="center"}
+add("## The hidden layer\n\n" + '''![](../figures/s01_f30phi_hidden.svg){height="380" fig-align="center"}
 
 ''' + eq(r"\mathbf{h} = \varphi(W\mathbf{x} + \mathbf{b})") +
     "\n[The linear layer of Part 1 followed by an activation φ on each output.]{.pie}\n" +
-    notes("P3-07, equation 8. A variant of F30e with φ on each output is registered as pending."))
+    notes("P3-07, equation 8. Each affine output passes through the same scalar activation."))
 
 add("## The multilayer perceptron\n\n" + pending("F45",
     "2 → 8 → 1: input, hidden layer (W₁: 8 × 2, b₁: 8, ReLU), output (W₂: 1 × 8, b₂: 1, σ); parameter count 24 + 9 = 33.",

@@ -836,7 +836,7 @@ P3-06. Named, not taught: universal approximation → Further reading.
 
 ## The hidden layer
 
-![](../figures/s01_f30e_all.svg){height="380" fig-align="center"}
+![](../figures/s01_f30phi_hidden.svg){height="380" fig-align="center"}
 
 ::: {.ecuacion}
 $$
@@ -847,7 +847,7 @@ $$
 [The linear layer of Part 1 followed by an activation φ on each output.]{.pie}
 
 ::: notes
-P3-07, equation 8. A variant of F30e with φ on each output is registered as pending.
+P3-07, equation 8. Each affine output passes through the same scalar activation.
 :::
 
 ## The multilayer perceptron
