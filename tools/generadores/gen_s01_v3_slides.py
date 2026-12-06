@@ -325,9 +325,9 @@ add("## Binary cross-entropy\n\n" + fig("s01_f05b_binary_cross_entropy_curves.sv
     eq(r"\text{loss} = -\big[\,y\log\hat y + (1-y)\log(1-\hat y)\,\big]") + notes(
     "P2-05, equation 5. Read the curves first: for y = 1 the loss grows without bound as ŷ → 0, and symmetrically for y = 0."))
 
-add("## Confident errors\n\n" + video("E2_PuntajeProbabilidad.mp4", "s01_e2_poster.png",
+add("## Confident errors\n\n" + video("E2_PuntajeProbabilidad_v3.mp4", "s01_e2_v3_poster.png",
     "A confident wrong prediction costs far more than an uncertain one. Animation E2 plays from the PC.",
-    "P2-06. Three acts: a sure hit, a sure miss, then the true label flips without moving the point. (Re-render pending: L_i → loss.)"))
+    "P2-06. Three acts: a sure hit, a sure miss, then the true label flips without moving the point."))
 
 add("## The cost function\n\n" + eq(r"L(\theta) = \frac{1}{n}\sum_{i=1}^{n}\text{loss}(\hat y_i, y_i)") + '''
 - **θ**: all the weights and biases of the model
@@ -393,18 +393,18 @@ add("## Guided practice 1.3 · Automatic differentiation {.practica}\n\n" + prac
     "compute ∂L/∂w with autograd, compare η = 0.05, 0.4 and 1.1 on L(w) = (w − 3)², and train the neuron of 1.1 by gradient descent.",
     "sesion_01_3_autograd.ipynb") + notes("P2-14."))
 
-add("## Learning-rate regimes\n\n" + video("E4_TasaAprendizaje.mp4", "s01_e4_poster.png",
+add("## Learning-rate regimes\n\n" + video("E4_TasaAprendizaje_v3.mp4", "s01_e4_v3_poster.png",
     "η = 0.05 converges slowly, η = 0.4 quickly, η = 1.1 diverges. Animation E4 plays from the PC.",
-    "P2-15, answers P2-11. These thresholds belong to this function; they are not a recipe for networks. (Re-render pending: drop the baked-in title.)"))
+    "P2-15, answers P2-11. These thresholds belong to this function; they are not a recipe for networks."))
 
 add("## The gradient of a layer\n\n" + pending("F31",
     "Build: W (3 × 3) next to its gradient (3 × 3); row i of the gradient highlighted with neuron i; `W.grad.shape == W.shape`.",
     "The gradient has one slope per parameter, arranged with the same shape as W.",
     "P2-16. Row i of the gradient tells neuron i how to change its weights."))
 
-add("## Gradient descent in two parameters\n\n" + video("E3_DescensoGradiente.mp4", "s01_e3_poster.png",
+add("## Gradient descent in two parameters\n\n" + video("E3_DescensoGradiente_v3.mp4", "s01_e3_v3_poster.png",
     "Each step follows the gradient at the current point across the level curves of the cost. Animation E3 plays from the PC.",
-    "P2-17. Re-render pending: keep only the two-weight ending, J → L, ∇J → gradient. The current poster still shows J."))
+    "P2-17. The one-weight part is the F20 build; this animation is the two-weight case: the gradient is perpendicular to the level curves."))
 
 add('''## Mini-batch gradient descent
 
@@ -490,9 +490,9 @@ add("## The XOR problem\n\n" + pending("F44",
     "No straight line separates the XOR classes (Minsky & Papert, 1969).",
     "P3-02. The same limit seen on the half moons in P2-23."))
 
-add("## Composition of linear layers\n\n" + video("E5_Activacion.mp4", "s01_e5_poster.png",
+add("## Composition of linear layers\n\n" + video("E5_Activacion_v3.mp4", "s01_e5_v3_poster.png",
     "A linear layer after a linear layer is still linear: stacking alone adds no new boundaries. Animation E5 plays from the PC.",
-    "P3-03. Re-render pending: keep only the first part (weighted lines add up to a line)."))
+    "P3-03. Three hidden units without activation: their weighted sum is again a line, f(x) = −1.5 x + 3.25."))
 
 add("## Activation functions\n\n" + pending("F29",
     "ReLU, sigmoid and tanh on the same axes, z from −4 to 4.",
@@ -546,9 +546,9 @@ add("## Successive transformations of the input space\n\n" + video("E8_CapasTran
     "Each layer of a deeper network bends the space again. Animation E8 plays from the PC.",
     "P3-12."))
 
-add("## Backpropagation\n\n" + video("E10_GrafoForwardBackward.mp4", "s01_e10_poster.png",
+add("## Backpropagation\n\n" + video("E10_GrafoForwardBackward_v3.mp4", "s01_e10_v3_poster.png",
     "Values flow forward; the error signal flows backward and `backward()` fills a gradient for every W. Animation E10 plays from the PC.",
-    "P3-13. Re-render pending: no δ, no ∇L labels. The chain rule step by step is in Further reading."))
+    "P3-13. Backward arrows carry ∂L/∂(value); each block multiplies by one factor; the boxes are what backward() fills. The chain rule step by step is in Further reading."))
 
 add("## Guided practice 1.5 · MLP on XOR and the half moons {.practica}\n\n" + practice(
     "1.5", "MLP: XOR y media luna", 12,
