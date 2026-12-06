@@ -173,9 +173,7 @@ add(divider(1, "The neuron and the linear layer", "nothing yet.",
 add("## Learning from examples\n\n" + build(["s01_f32a_examples.svg", "s01_f32b_learning.svg"], 500,
     note="P1-02. We do not write the rule; we give examples (x, y) and let the model's numbers θ change until its predictions ŷ agree with the targets y."))
 
-add("## Supervised learning: terminology\n\n" + pending("F33",
-    "Annotated table of examples: one row = an *example*; columns x₁…x_d = *features*; last column y = *target*; "
-    "a model's output ŷ = *prediction*. One line below: classification (y is a class) vs regression (y is a number).",
+add("## Supervised learning: terminology\n\n" + fig("s01_f33_terminology.svg", 480,
     "Each example pairs features x with a target y; the model produces a prediction ŷ.",
     "P1-03. Vocabulary used for the rest of the course. S01 is classification throughout."))
 

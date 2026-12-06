@@ -99,11 +99,7 @@ P1-02. We do not write the rule; we give examples (x, y) and let the model's num
 
 ## Supervised learning: terminology
 
-::: {.pendiente}
-**Figure S01-F33 · pending**
-
-Annotated table of examples: one row = an *example*; columns x₁…x_d = *features*; last column y = *target*; a model's output ŷ = *prediction*. One line below: classification (y is a class) vs regression (y is a number).
-:::
+![](../figures/s01_f33_terminology.svg){height="480" fig-align="center"}
 
 [Each example pairs features x with a target y; the model produces a prediction ŷ.]{.pie}
 
