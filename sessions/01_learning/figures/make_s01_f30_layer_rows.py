@@ -6,6 +6,7 @@ Left: 3 inputs feed 3 neurons. Right: the same layer as z = W x + b.
   c) neuron 2 and row 2
   d) neuron 3 and row 3
   e) everything in place: "row i of W = the weights of neuron i"
+  e_panel) e redrawn for the figure + panel frame of P1-14 (7.5 × 5.5): the layer above, z = W x + b below
 w_ij = weight from input j to neuron i, so W has one row per neuron and one column per input
 (PyTorch: nn.Linear(in, out).weight has shape (out, in)).
 
@@ -70,6 +71,36 @@ def dibujar(activa=None, final=False):
                 ha="center", fontsize=16, color=C["tinta"])
     return fig
 
+
+def dibujar_panel():
+    """F30e for the figure + panel layout (style_guide §2b): layer on top, equation below."""
+    fig, ax = lienzo(7.5, 5.5)
+    yr, xi, xn = [5.1, 4.25, 3.4], 2.3, 5.2
+    for j, y in enumerate(yr):
+        nodo(ax, xi, y, f"$x_{j + 1}$", color=C["azul"], relleno="#e8f1fa")
+    for i, yi in enumerate(yr):
+        for yj in yr:
+            flecha(ax, (xi, yj), (xn, yi), color=C["tinta"], lw=1.6)
+        nodo(ax, xn, yi, f"$z_{i + 1}$")
+    ax.text(xi - 0.6, yr[1], "inputs", ha="right", va="center", color=C["azul"], fontsize=17)
+    ax.text(xn + 0.6, yr[1], "neurons", ha="left", va="center", color=C["tinta"], fontsize=17)
+    yc, zx0 = 1.2, 0.95
+    _, zx1, _, _ = matriz(ax, zx0, yc, [[f"$z_{i + 1}$"] for i in range(3)], ancho_celda=0.62)
+    ax.text(zx1 + 0.38, yc, "$=$", va="center", ha="center", fontsize=20)
+    wx0 = zx1 + 0.75
+    _, wx1, wy0, wy1 = matriz(ax, wx0, yc, [[f"$w_{{{i + 1}{j + 1}}}$" for j in range(3)] for i in range(3)])
+    _, xx1, _, _ = matriz(ax, wx1 + 0.12, yc, [[f"$x_{j + 1}$"] for j in range(3)], [[C["azul"]]] * 3,
+                          ancho_celda=0.62)
+    ax.text(xx1 + 0.12, yc, "$+$", va="center", fontsize=20)
+    matriz(ax, xx1 + 0.5, yc, [[f"$b_{i + 1}$"] for i in range(3)], [[C["teal"]]] * 3, ancho_celda=0.62)
+    ax.text((wx0 + wx1) / 2, wy1 + 0.12, "W", ha="center", va="bottom", fontsize=20, fontweight="bold")
+    return fig
+
+
+fig = dibujar_panel()
+fig.savefig(SALIDA / "s01_f30e_all_panel.svg")
+plt.close(fig)
+print("ok", "s01_f30e_all_panel.svg")
 
 for nombre, kw in [("a_layer", {}), ("b_row1", dict(activa=0)), ("c_row2", dict(activa=1)),
                    ("d_row3", dict(activa=2)), ("e_all", dict(final=True))]:

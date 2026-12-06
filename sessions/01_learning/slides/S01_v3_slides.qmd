@@ -322,7 +322,7 @@ P1-13. Light the neurons one at a time. w_ij = weight from input j to neuron i.
 
 :::: {.figpanel}
 ::: {.fig}
-![](../figures/s01_f30e_all.svg)
+![](../figures/s01_f30e_all_panel.svg)
 :::
 
 ::: {.panel}

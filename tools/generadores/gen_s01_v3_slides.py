@@ -328,7 +328,7 @@ add("## From one neuron to a layer\n\n" + build(["s01_f30a_layer.svg", "s01_f30b
     "Each neuron has its own weights; row i of W holds the weights of neuron i.",
     "P1-13. Light the neurons one at a time. w_ij = weight from input j to neuron i."))
 
-add("## Matrix form of a layer\n\n" + figpanel("s01_f30e_all.svg",
+add("## Matrix form of a layer\n\n" + figpanel("s01_f30e_all_panel.svg",
     "[one neuron]{.rotulo}\n\n$z = \\mathbf{w}\\cdot\\mathbf{x} + b$\n\n[a layer: equation 2]{.rotulo}\n\n" + eqp(r"\mathbf{z} = W\mathbf{x} + \mathbf{b}")
     + "\nthe vector **w** becomes the matrix **W**: one row per neuron; one bias and one score per neuron.",
     note="P1-14, equation 2. The vector w of one neuron becomes the matrix W of the layer by stacking the neurons' weights as rows; b becomes one bias per neuron, z one score per neuron."))
