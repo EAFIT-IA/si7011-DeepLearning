@@ -1,26 +1,34 @@
-# Session 01 notebooks
+# Notebooks de la sesión 01
 
-**How does a neural network learn?** Start with the guided practice, then do the exercise.
+**¿Cómo aprende una red neuronal?** La sesión tiene tres partes. En cada una hay dos notebooks resueltos (unos 12 minutos cada uno) y tres ejercicios cortos (unos 5 minutos cada uno).
 
-| # | Notebook | What you do |
+Todos los notebooks siguen el mismo esqueleto: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Cada notebook cambia **una sola cosa** respecto al anterior. Corre las celdas en orden y mira cada resultado antes de seguir. Todos corren en CPU en menos de un minuto (Colab, Kaggle, Lightning o tu computador). Los datos se leen directamente desde este repositorio, así que no hay que descargar nada.
+
+| Parte | Notebook | Lo nuevo |
 |---|---|---|
-| 1 | [Guided practice: PyTorch in 60 minutes](sesion_01_pytorch_60min.ipynb) | Everything is written and runs as is. You go from tensors and automatic differentiation to training a small network that separates two classes that a straight line cannot. Run each cell and read the result before moving on. |
-| 2 | [Exercise: a multiclass MLP on tabular data](sesion_01_ejercicio_mlp_multiclase_kaggle.ipynb) | Your turn. You classify dry beans into 7 varieties from 16 measurements of each bean, filling in **seven TODOs**. |
+| 1 | [1.1 La neurona artificial](sesion_01_1_neurona.ipynb) | una neurona calcula z = w·x + b y decide la clase por su signo; los pesos se eligen a mano |
+| 1 | [1.2 La capa lineal](sesion_01_2_capa.ipynb) | muchas neuronas a la vez: cada fila de W es una neurona; `nn.Linear` |
+| 2 | [1.3 Autograd y descenso de gradiente](sesion_01_3_autograd.ipynb) | los parámetros aprenden: PyTorch calcula la pendiente y el descenso de gradiente da el paso |
+| 2 | [1.4 Regresión logística en PyTorch](sesion_01_4_regresion_logistica.ipynb) | el ciclo de entrenamiento de PyTorch, con `DataLoader`, mini-lotes y validación |
+| 3 | [1.5 MLP: XOR y media luna](sesion_01_5_mlp.ipynb) | una capa oculta con ReLU: fronteras curvas |
+| 3 | [1.6 Del entrenamiento a la predicción](sesion_01_6_prediccion.ipynb) | guardar el modelo, cargarlo y predecir sobre datos nuevos |
 
-## The exercise
+## Ejercicios
 
-The data is the [Dry Bean dataset](https://www.kaggle.com/datasets/muratkokludataset/dry-bean-dataset). **Before class:** on Kaggle, add the dataset to your notebook with *Add Input*; on Colab, save your Kaggle token as the secret `KAGGLE_API_TOKEN` (section 1 of the notebook explains how). A CPU is enough. The notebook walks through the three stages you will use for the whole course:
+Cada ejercicio es una copia de un notebook resuelto con **una sola celda que cambia**, marcada con ✎. La carpeta de cada ejercicio tiene un `README.md` con la tarea y el código que se modifica. Las soluciones están en [`soluciones/`](soluciones/).
 
-1. **Data:** check that the file has the columns and types you expect, and split and scale it correctly.
-2. **Training:** build the network, choose the loss and the optimizer, train, and keep the version that does best on validation.
-3. **Deployment:** save everything the model needs in one file, reload it, and predict on new raw rows, just as you would in a real application.
+| Parte | Ejercicio | Parte del notebook | La tarea |
+|---|---|---|---|
+| 1 | [1.A Pesos aleatorios](ejercicios/1A_pesos_aleatorios/) | 1.1 | pesos al azar para cinco semillas: ¿por qué hace falta aprender? |
+| 1 | [1.B Una capa a mano](ejercicios/1B_capa_a_mano/) | 1.2 | una capa para un lote con dos ciclos, comparada con `nn.Linear` |
+| 1 | [1.C Contar parámetros](ejercicios/1C_contar_parametros/) | 1.2 | los parámetros de `nn.Linear(784, 10)` y de 784 → 128 → 10 |
+| 2 | [2.A La tasa de aprendizaje](ejercicios/2A_tasa_aprendizaje/) | 1.3 | la η más grande con la que el descenso de gradiente todavía converge |
+| 2 | [2.B Estandarización](ejercicios/2B_estandarizacion/) | 1.4 | entrenar con las características estandarizadas y comparar el costo |
+| 2 | [2.C Autenticación de billetes](ejercicios/2C_billetes/) | 1.4 | regresión logística sobre otros datos, con 4 características |
+| 3 | [3.A Cambiar las capas](ejercicios/3A_cambiar_capas/) | 1.5 | dos capas ocultas en lugar de una |
+| 3 | [3.B Otra activación](ejercicios/3B_otra_activacion/) | 1.5 | tanh y sigmoide en lugar de ReLU |
+| 3 | [3.C Datos tabulares](ejercicios/3C_datos_tabulares/) | 1.6 | entrenar, guardar y predecir con 30 características |
 
-At the end you report accuracy, macro F1 and a confusion matrix, and you will see why accuracy alone can be misleading when some classes are rarer than others.
+## Créditos
 
-## Open online
-<!-- open-in-badges -->
-
-| Notebook | |
-|---|---|
-| `sesion_01_ejercicio_mlp_multiclase_kaggle.ipynb` | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_ejercicio_mlp_multiclase_kaggle.ipynb) [![Abrir en Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_ejercicio_mlp_multiclase_kaggle.ipynb) [![Abrir en Lightning Studio](https://pl-bolts-doc-images.s3.us-east-2.amazonaws.com/app-2/studio-badge.svg)](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code) |
-| `sesion_01_pytorch_60min.ipynb` | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_pytorch_60min.ipynb) [![Abrir en Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://www.kaggle.com/code/juanmartinezv4399/si7011-sesion-01-pytorch-60min-ipynb) [![Abrir en Lightning Studio](https://pl-bolts-doc-images.s3.us-east-2.amazonaws.com/app-2/studio-badge.svg)](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code) |
+Los notebooks 1.1 a 1.5 y varios ejercicios adaptan material de S. Raschka y Lightning AI, [Deep Learning Fundamentals](https://lightning.ai/courses/deep-learning-fundamentals/) ([código original](https://github.com/Lightning-AI/dl-fundamentals)). Los datos de juguete, XOR y billetes vienen de ese curso.

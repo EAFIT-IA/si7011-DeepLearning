@@ -39,7 +39,7 @@ def badges(path):
 
 
 if __name__ == '__main__':
-    for path in sorted(glob.glob('sessions/*/notebooks/*.ipynb')):
+    for path in sorted(glob.glob('sessions/*/notebooks/**/*.ipynb', recursive=True)):
         nb = nbf.read(path, as_version=4)
         cell = nbf.v4.new_markdown_cell(badges(path))
         if nb.cells and nb.cells[0].cell_type == 'markdown' and MARK in nb.cells[0].source:

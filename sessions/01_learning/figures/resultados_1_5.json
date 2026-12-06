@@ -1,0 +1,12 @@
+{
+ "exactitud_val_lunas": {
+  "regresi\u00f3n log\u00edstica": 0.8125,
+  "ocultas = 1": 0.84375,
+  "ocultas = 2": 0.828125,
+  "ocultas = 8": 0.9765625
+ },
+ "exactitud_val_xor": {
+  "regresi\u00f3n log\u00edstica": 0.6733333333333333,
+  "MLP": 0.9933333333333333
+ }
+}
