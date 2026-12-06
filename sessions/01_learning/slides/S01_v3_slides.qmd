@@ -799,11 +799,7 @@ P3-03. Three hidden units without activation: their weighted sum is again a line
 
 ## Activation functions
 
-::: {.pendiente}
-**Figure S01-F29 · pending**
-
-ReLU, sigmoid and tanh on the same axes, z from −4 to 4.
-:::
+![](../figures/s01_f29_activations.svg){height="455" fig-align="center"}
 
 [An activation φ applied after each linear layer bends the output; ReLU keeps positive values and zeroes negative ones.]{.pie}
 

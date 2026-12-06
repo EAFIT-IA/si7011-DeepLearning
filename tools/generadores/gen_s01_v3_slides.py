@@ -479,8 +479,7 @@ add("## Composition of linear layers\n\n" + video("E5_Activacion_v3.mp4", "s01_e
     "A linear layer after a linear layer is still linear: stacking alone adds no new boundaries. Animation E5 plays from the PC.",
     "P3-03. Three hidden units without activation: their weighted sum is again a line, f(x) = −1.5 x + 3.25."))
 
-add("## Activation functions\n\n" + pending("F29",
-    "ReLU, sigmoid and tanh on the same axes, z from −4 to 4.",
+add("## Activation functions\n\n" + fig("s01_f29_activations.svg", 455,
     "An activation φ applied after each linear layer bends the output; ReLU keeps positive values and zeroes negative ones.",
     "P3-04. Only the shapes; choosing an activation is S02."))
 
