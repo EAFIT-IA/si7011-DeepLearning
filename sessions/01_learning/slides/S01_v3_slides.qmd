@@ -1138,14 +1138,14 @@ P3-05.
 
 ::: {.animacion}
 ```{=html}
-<video controls preload="none" poster="../figures/s01_e7_poster.png">
-  <source src="../figures/E7_AproximacionReLU.mp4" type="video/mp4">
+<video controls preload="none" poster="../figures/s01_e7_v3_poster.png">
+  <source src="../figures/E7_AproximacionReLU_v3.mp4" type="video/mp4">
 </video>
-<img class="poster-pdf" src="../figures/s01_e7_poster.png" alt="final frame of the animation">
+<img class="poster-pdf" src="../figures/s01_e7_v3_poster.png" alt="final frame of the animation">
 ```
 :::
 
-[Enough ReLU units can approximate any continuous curve on an interval. [Animation](../figures/E7_AproximacionReLU.mp4).]{.pie}
+[Enough ReLU units can approximate any continuous curve on an interval. [Animation](../figures/E7_AproximacionReLU_v3.mp4).]{.pie}
 
 ::: notes
 P3-06. Named, not taught: universal approximation → Further reading.
@@ -1272,14 +1272,14 @@ P3-10, prediction 5.
 
 ::: {.animacion}
 ```{=html}
-<video controls preload="none" poster="../figures/s01_e6_poster.png">
-  <source src="../figures/E6_TransformacionEspacio.mp4" type="video/mp4">
+<video controls preload="none" poster="../figures/s01_e6_v3_poster.png">
+  <source src="../figures/E6_TransformacionEspacio_v3.mp4" type="video/mp4">
 </video>
-<img class="poster-pdf" src="../figures/s01_e6_poster.png" alt="final frame of the animation">
+<img class="poster-pdf" src="../figures/s01_e6_v3_poster.png" alt="final frame of the animation">
 ```
 :::
 
-[The hidden layer bends the input space until a straight line separates the classes. [Animation](../figures/E6_TransformacionEspacio.mp4).]{.pie}
+[The hidden layer bends the input space until a straight line separates the classes. [Animation](../figures/E6_TransformacionEspacio_v3.mp4).]{.pie}
 
 ::: notes
 P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidden space, V-shaped boundary back in x.
@@ -1289,14 +1289,14 @@ P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidd
 
 ::: {.animacion}
 ```{=html}
-<video controls preload="none" poster="../figures/s01_e8_poster.png">
-  <source src="../figures/E8_CapasTransformanEspacio.mp4" type="video/mp4">
+<video controls preload="none" poster="../figures/s01_e8_v3_poster.png">
+  <source src="../figures/E8_CapasTransformanEspacio_v3.mp4" type="video/mp4">
 </video>
-<img class="poster-pdf" src="../figures/s01_e8_poster.png" alt="final frame of the animation">
+<img class="poster-pdf" src="../figures/s01_e8_v3_poster.png" alt="final frame of the animation">
 ```
 :::
 
-[Each layer of a deeper network bends the space again. [Animation](../figures/E8_CapasTransformanEspacio.mp4).]{.pie}
+[Each layer of a deeper network bends the space again. [Animation](../figures/E8_CapasTransformanEspacio_v3.mp4).]{.pie}
 
 ::: notes
 P3-12.

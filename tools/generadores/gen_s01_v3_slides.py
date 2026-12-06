@@ -620,7 +620,7 @@ add("## The ReLU unit as a building block\n\n" + fig("s01_f12_relu_components.sv
     "Two shifted and scaled ReLUs add up to a function with two bends.",
     "P3-05."))
 
-add("## Approximation with ReLU units\n\n" + video("E7_AproximacionReLU.mp4", "s01_e7_poster.png",
+add("## Approximation with ReLU units\n\n" + video("E7_AproximacionReLU_v3.mp4", "s01_e7_v3_poster.png",
     "Enough ReLU units can approximate any continuous curve on an interval.",
     "P3-06. Named, not taught: universal approximation → Further reading."))
 
@@ -677,11 +677,11 @@ add("## Width of the hidden layer {.prediccion}\n\n" + prediction(
     ["1", "2", "8"], "Write down your answer. You will check it in notebook 1.5.", visual=MEDIAS_LUNAS) + notes(
     "P3-10, prediction 5."))
 
-add("## Hidden representations\n\n" + video("E6_TransformacionEspacio.mp4", "s01_e6_poster.png",
+add("## Hidden representations\n\n" + video("E6_TransformacionEspacio_v3.mp4", "s01_e6_v3_poster.png",
     "The hidden layer bends the input space until a straight line separates the classes.",
     "P3-11. Trained 2–2–1 MLP: affine map, ReLU fold, linear boundary in the hidden space, V-shaped boundary back in x."))
 
-add("## Successive transformations of the input space\n\n" + video("E8_CapasTransformanEspacio.mp4", "s01_e8_poster.png",
+add("## Successive transformations of the input space\n\n" + video("E8_CapasTransformanEspacio_v3.mp4", "s01_e8_v3_poster.png",
     "Each layer of a deeper network bends the space again.",
     "P3-12."))
 

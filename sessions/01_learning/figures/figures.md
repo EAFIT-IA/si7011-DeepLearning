@@ -117,10 +117,22 @@ Each figure has its `make_s01_fYY_*.py` next to it (F01, F05B and F12A get their
 
 ### Manim
 
-v3 scenes: `escenas_s01_v3.py` and `escena_grafo_v3.py`, generated from the v2 files (unchanged) by `tools/generadores/gen_escenas_s01_v3.py` and `gen_escena_grafo_v3.py`. Render with `S01_VIDEO=1 manim -qh <file> <Scene>`; posters `s01_eN_v3_poster.png` are the last frame.
+All eight scenes are rendered through `animaciones_s01_v3.py`, a v3 layer imported before the scene files (which stay unchanged): it enlarges small text and tick labels for the slide frame (a 1920 × 1080 video is shown about 960 px wide), hides the captions drawn at the bottom of the video and the titles inside it (the slide has both), hides three secondary notes, and keeps enlarged text inside the frame. E2 uses a milder scale because it is the densest scene. Render from this folder with `S01_VIDEO=1 manim -qh animaciones_s01_v3.py <Scene>`; add `-s` for the poster only (the last frame, saved as `s01_eN_v3_poster.png`). Re-rendered 2026-12-06.
 
-| Scene | Slide | Status |
-|---|---|---|
+| Scene (MP4) | Slide | Source scene | v3 changes |
+|---|---|---|---|
+| E2_PuntajeProbabilidad_v3 | P2-06 | `escenas_s01_v3.py` | ŷ and loss, no title, no caption; mild text scale |
+| E3_DescensoGradiente_v3 | P2-17 | `escenas_s01_v3.py` | two-weight ending only, L and "gradient"; no caption |
+| E4_TasaAprendizaje_v3 | P2-15 | `escenas_s01_v3.py` | no title, L instead of L_t; no caption |
+| E5_Activacion_v3 | P3-03 | `escenas_s01_v3.py` | first part only, h_j; no caption |
+| E6_TransformacionEspacio_v3 | P3-11 | `escenas_s01.py` | no title, no caption |
+| E7_AproximacionReLU_v3 | P3-06 | `escena_relu.py` | no caption (the step headings stay) |
+| E8_CapasTransformanEspacio_v3 | P3-12 | `escena_capas.py` | no title, no subtitle, no caption |
+| E10_GrafoForwardBackward_v3 | P3-13 | `escena_grafo_v3.py` | h, ∂L/∂(value), W.grad / b.grad; no caption (the forward / backward headings stay) |
+
+The v2 MP4s and posters stay for the v2 deck.
+
+---|---|---|
 | E2 PuntajeProbabilidad | P2-06 | done → `E2_PuntajeProbabilidad_v3.mp4`: ŷ and loss, no title |
 | E3 DescensoGradiente | P2-17 | done → `E3_DescensoGradiente_v3.mp4`: two-weight ending only, L and "gradient" |
 | E4 TasaAprendizaje | P2-15 | done → `E4_TasaAprendizaje_v3.mp4`: no title, L instead of L_t |
