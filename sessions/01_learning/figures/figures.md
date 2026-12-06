@@ -45,7 +45,7 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 | 13 | **F45** | P3-08 (full), practice 1.5 | content 39 % | redraw | F30 primitives (`tools/diagramas.py`) | 2 inputs → 8 hidden units (all 8 drawn) → 1 output, with W₁ (8 × 2), b₁ (8), W₂ (1 × 8), b₂ (1) under each layer and the count 24 + 9 = 33 large. Not v2 F13 / F11A (other style, no shapes) |
 | 14 | **F46** | P3-16 (full), practice 1.6 | content 38 % | adapt v2 | v2 `s01_f04_training_vs_inference.svg` (composition) | two columns like F04 — *training* (data → model → cost → backward / update, looping) and *prediction* (new x → `preparar` → model → σ → class) — joined by the saved files `mlp.pt` and `preparacion.pt` in the middle. Replace ∇θL with "gradients"; colours by role |
 | 15 | **F01** | C-01 (full) | content 53 %; v2 notation (g, θ′, ∇θL) | adapt → script | v2 `s01_f01_learning_loop.svg` | `make_s01_f01_learning_loop.py`: the same loop (forward → loss → backward → update) larger; labels: ŷ, L, "gradient ∂L/∂θ", θ ← θ − η ∂L/∂θ; colours by role (style_guide §3) |
-| 16 | **F23 b, c** | P1-09 (two panels) | text 13.6 px, just under | adapt | `make_s01_f23_weights_bias.py` | re-export b and c at 6 × 5.5 with labels ≥ 16 pt; same axes in both |
+| 16 ✓ | **F23 b, c** | P1-09 (two panels) | text 13.6 px, just under | adapt | `make_s01_f23_weights_bias.py` | re-export b and c at 6 × 5.5 with labels ≥ 16 pt; same axes in both |
 
 **B · Drawn from notebook results** (in the deck, from the JSON the notebook writes; the number on the slide is the number students get)
 
@@ -74,7 +74,7 @@ Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of no
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 15 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 14 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
@@ -84,7 +84,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F35 | P1-05 | historical timeline | done |
 | F22 | P1-06 | the artificial neuron (build + numbers) | done |
 | F36 | P1-08 | the dot product | done |
-| F23 | P1-09 | weights and bias, two panels; meanwhile the current SVGs | pending (queue #16) |
+| F23 | P1-09 | weights and bias, two panels | done |
 | F37 | P1-10 | the decision boundary | done |
 | F30 | P1-13 | neurons → rows of W (build a–d) | done |
 | F30e | P1-14 | the layer and W, panel frame; meanwhile s01_f30e_all.svg | pending (queue #1) |

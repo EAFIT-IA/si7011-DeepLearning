@@ -6,6 +6,7 @@ The neuron says "positive" on the side where z > 0 (shaded); w points to that si
   b) w = (1, -0.6), b = 0     the weights turn the line   (before: gray dashed)
   c) w = (1, -0.6), b = -1.2  the bias shifts it           (before: gray dashed)
 
+Drawn at 6 × 5.5 in for the two-panel layout of P1-09 (b and c side by side).
 Run from the repo root:  python sessions/01_learning/figures/make_s01_f23_weights_bias.py
 """
 import sys
@@ -31,7 +32,7 @@ def recta(ax, w, b, **kw):
 
 def dibujar(k):
     w, b = ESTADOS[k]
-    fig, ax = plt.subplots(figsize=(11, 5.5))
+    fig, ax = plt.subplots(figsize=(6, 5.5))   # two-panel frame (style_guide §2b)
     g = np.linspace(-LIM, LIM, 400)
     X1, X2 = np.meshgrid(g, g)
     ax.contourf(X1, X2, w[0] * X1 + w[1] * X2 + b, levels=[0, 1e9], colors=[C["fondo_teal"]])
@@ -56,6 +57,7 @@ def dibujar(k):
     ax.set_aspect("equal")
     ax.set_xlabel("$x_1$")
     ax.set_ylabel("$x_2$", rotation=0, labelpad=14)
+    ax.tick_params(labelsize=15)
     return fig
 
 
