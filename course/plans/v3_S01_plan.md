@@ -46,79 +46,79 @@ What S01 **does not** cover, so later sessions own it: softmax and multiclass, t
 
 ## 2. Deck
 
-Skeleton of `style_guide.md` §1. A build sequence counts as one slide. **P** = prediction slide, **★** = practice slide. Figure IDs: existing v2 IDs where reused, **F20+** for new v3 figures, **R0x** for figures drawn in the deck from a notebook's `resultados_*.json`.
+Skeleton of `style_guide.md` §1. Titles are academic noun phrases; the takeaway of each slide goes in its caption (`style_guide.md` §2). A build sequence counts as one slide. **P** = prediction slide, **★** = practice slide. Figure IDs: existing v2 IDs where reused, **F20+** for new v3 figures, **R0x** for figures drawn in the deck from a notebook's `resultados_*.json`.
 
 ### Opening (2)
 
-| # | Title (a claim) | Visual | Source |
+| # | Title | Visual | Source |
 |---|---|---|---|
 | O-01 | Session 01 · How does a neural network learn? | — | — |
-| O-02 | Six sessions, one question each — today: learning | course map, S01 highlighted | new F21 (reused by every deck) |
+| O-02 | Course overview | course map, S01 highlighted | new F21 (reused by every deck) |
 
-### Part 1 · One neuron, then a layer (9)
+### Part 1 · The neuron and the linear layer (9)
 
 *So far: nothing. Now: what one neuron computes, and what many neurons compute together.*
 
-| # | Title | Visual | Eq. | Source |
+| # | Title (academic) | Visual and caption | Eq. | Source |
 |---|---|---|---|---|
-| P1-01 | divider | — | | |
-| P1-02 | Learning means fitting a rule to examples, not writing it by hand | data → model → prediction | | F01A (reuse; check labels). Notes: the perceptron (1958) in one sentence |
-| P1-03 | A neuron weighs each input, adds them up and adds a bias | build F22: inputs → weights → sum + bias → z → φ; last step fills in numbers (x = (2, 1, −1), w = (0.5, −1, 2), b = 0.5 → z = −1.5) | **1** z = w₁x₁ + w₂x₂ + w₃x₃ + b = w·x + b | new F22 (the neuron drawing for the whole course) |
-| P1-04 | The weights tilt the boundary; the bias shifts it | build F23 in the plane (x₁, x₂): the line z = 0 → change w → change b (gray dashed before, teal after) | | new F23 |
-| P1-05 | Many neurons read the same input, each with its own weights | build F30: 3 inputs → 3 neurons; neuron 1 lights up with **row 1 of W**, then neuron 2 with row 2, then neuron 3 | | new F30 |
-| P1-06 | A layer in one line: each row of W is one neuron | the full product written out: W (3 × 3) times x plus b gives z, row i ↔ neuron i | **2** z = W x + b | F30e (last frame) |
-| P1-07 | **P** `nn.Linear(3, 4)`: how many numbers does it learn? | options 7 / 12 / 16 | | — |
-| P1-08 | ★ Notebook 1.1 · Una neurona y una capa · 20 min | | | |
-| P1-09 | A layer of 4 neurons on 3 inputs learns 16 numbers | `weight.shape == (4, 3)`, `bias.shape == (4,)`; *training means changing these 16 numbers* | | code slide (answers P1-07) |
+| P1-01 | divider · The neuron and the linear layer | — | | |
+| P1-02 | Learning from examples | data → model → prediction | | F01A (reuse; check labels). Notes: the perceptron (1958) in one sentence |
+| P1-03 | The artificial neuron | build F22: inputs → weights → sum + bias → z → φ; last step fills in numbers (x = (2, 1, −1), w = (0.5, −1, 2), b = 0.5 → z = −1.5) | **1** z = w₁x₁ + w₂x₂ + w₃x₃ + b = w·x + b | new F22 (the neuron drawing for the whole course) |
+| P1-04 | Weights and bias | build F23 in the plane (x₁, x₂): the line z = 0 → change w → change b (gray dashed before, teal after) | | new F23 |
+| P1-05 | From one neuron to a layer | build F30: 3 inputs → 3 neurons; neuron 1 lights up with **row 1 of W**, then neuron 2 with row 2, then neuron 3 | | new F30 |
+| P1-06 | Matrix form of a layer | the full product written out: W (3 × 3) times x plus b gives z, row i ↔ neuron i | **2** z = W x + b | F30e (last frame) |
+| P1-07 | **P** Parameters of a linear layer | options 7 / 12 / 16 | | — |
+| P1-08 | ★ Guided practice 1.1 · A neuron and a layer in PyTorch · 20 min | | | |
+| P1-09 | Parameter count of `nn.Linear` | `weight.shape == (4, 3)`, `bias.shape == (4,)`; *training means changing these 16 numbers* | | code slide (answers P1-07) |
 
 ### Part 2 · Learning by gradient descent (14)
 
 *So far: a layer computes z = W x + b for any W and b. Now: how to find good ones — a cost, its slope, and the loop that repeats.* **Piloted in Quarto** (slides P2-01, -05, -06, -07, -09, -10, -12).
 
 
-| # | Title | Visual | Eq. | Source |
+| # | Title (academic) | Visual and caption | Eq. | Source |
 |---|---|---|---|---|
-| P2-01 | divider | — | | |
-| P2-02 | A sigmoid turns the score into a probability | build: identity → step → sigmoid, same axes (the v1 sequence) | **3** σ(z) = 1 / (1 + e^(−z)) | new F26 |
-| P2-03 | BCE punishes confident mistakes the most | E2 re-rendered: a point crosses the boundary, z → σ(z) → loss | **4** BCE | A02 (relabel: drop L_i) + F05B as poster |
-| P2-04 | The cost is the average loss over all examples: one number for every W and b | cost vs one weight on the toy data, real values; θ said in words as "all the weights and biases" | **5** L(θ) = (1/n) Σ loss(ŷᵢ, yᵢ) | new F27 |
-| P2-05 | The slope of the loss says which way is downhill | build: point → slope → step | | **F20** (done) |
-| P2-06 | Gradient descent: take a small step against the slope | equation, then 1 → 1.4 → 1.72 as fragments | **6** w ← w − η ∂L/∂w | — |
-| P2-07 | **P** Which step size reaches the bottom? | η = 0.05 / 0.4 / 1.1 | | — |
-| P2-08 | Autograd computes the slope for us | 4 lines of code: `loss.backward()`, `w.grad` = 2(w − 3) | | code slide |
-| P2-09 | ★ Notebook 1.2 · Autograd y descenso de gradiente · 20 min | | | |
-| P2-10 | Too small crawls, too large bounces | E4 | | A04 (reuse; re-render without the baked-in title) |
-| P2-11 | The gradient has one slope per parameter: the same shape as W | build F31: W next to its gradient, row i of the gradient ↔ neuron i; `W.grad.shape == W.shape` | | new F31 (E3's two-weight ending as an optional link) |
-| P2-12 | A mini-batch gives a cheap, noisy estimate of the slope | full batch vs mini-batch of 32 | | **R02** (piloted; becomes `resultados_1_3.json`) |
-| P2-13 | The PyTorch loop: four lines that repeat | `ŷ = model(x)` → `loss` → `backward()` fills `.grad` for W and b → `step()` moves them | | F16 redrawn without J (new F28) |
-| P2-14 | ★ Notebook 1.3 · Regresión logística en PyTorch · 25 min | | | |
+| P2-01 | divider · Learning by gradient descent | — | | |
+| P2-02 | The sigmoid function | build: identity → step → sigmoid, same axes (the v1 sequence) | **3** σ(z) = 1 / (1 + e^(−z)) | new F26 |
+| P2-03 | Binary cross-entropy | E2 re-rendered: a point crosses the boundary, z → σ(z) → loss | **4** BCE | A02 (relabel: drop L_i) + F05B as poster |
+| P2-04 | The cost function | cost vs one weight on the toy data, real values; θ said in words as "all the weights and biases" | **5** L(θ) = (1/n) Σ loss(ŷᵢ, yᵢ) | new F27 |
+| P2-05 | The derivative as local slope | build: point → slope → step | | **F20** (done) |
+| P2-06 | Gradient descent | equation, then 1 → 1.4 → 1.72 as fragments | **6** w ← w − η ∂L/∂w | — |
+| P2-07 | **P** Effect of the learning rate | η = 0.05 / 0.4 / 1.1 | | — |
+| P2-08 | Automatic differentiation | 4 lines of code: `loss.backward()`, `w.grad` = 2(w − 3) | | code slide |
+| P2-09 | ★ Guided practice 1.2 · Automatic differentiation · 20 min | | | |
+| P2-10 | Learning-rate regimes | E4 | | A04 (reuse; re-render without the baked-in title) |
+| P2-11 | The gradient of a layer | build F31: W next to its gradient, row i of the gradient ↔ neuron i; `W.grad.shape == W.shape` | | new F31 (E3's two-weight ending as an optional link) |
+| P2-12 | Mini-batch gradient descent | full batch vs mini-batch of 32 | | **R02** (piloted; becomes `resultados_1_3.json`) |
+| P2-13 | The training loop in PyTorch | `ŷ = model(x)` → `loss` → `backward()` fills `.grad` for W and b → `step()` moves them | | F16 redrawn without J (new F28) |
+| P2-14 | ★ Guided practice 1.3 · Logistic regression in PyTorch · 25 min | | | |
 
-### Part 3 · Going nonlinear (12)
+### Part 3 · Nonlinear models (12)
 
 *So far: one neuron learns a straight line with gradient descent. Now: curved boundaries.*
 
-| # | Title | Visual | Eq. | Source |
+| # | Title (academic) | Visual and caption | Eq. | Source |
 |---|---|---|---|---|
-| P3-01 | divider | — | | |
-| P3-02 | No straight line separates the half moons | the 1.3 boundary on the moons, its accuracy | | R03 from `resultados_1_3.json` (replaces F11) |
-| P3-03 | Stacking linear layers still gives a straight line | E5, first part (three lines add up to a line) | | A05 (relabel) |
-| P3-04 | ReLU keeps positives and zeros out negatives | ReLU and sigmoid side by side | | new F29 |
-| P3-05 | A sum of ReLUs can draw a curve | E7 | | A07/F12B (reuse). *Named*: universal approximation → link |
-| P3-06 | A hidden layer is the layer of Part 1, followed by φ | F30e + φ on each output | **7** h = φ(W x + b) | F30 (reuse; replaces F11A) |
-| P3-07 | **P** How many hidden units does the half moon need: 1, 2 or 8? | three empty boundary plots | | — |
-| P3-08 | The hidden layer bends the space until a line works | E6 | | A06 (reuse) |
-| P3-09 | Backprop: `backward()` sends the error signal back and fills a gradient for every W | E10 re-rendered: values forward, "signal" backward, no δ / ∇L labels | | A10 (relabel) |
-| P3-10 | ★ Notebook 1.4 · MLP: XOR y media luna · 25 min | | | |
-| P3-11 | 1, 2 or 8 hidden units: what you found | boundaries for the three widths | | R04 from `resultados_1_4.json` |
-| P3-12 | A trained model is a file: save, load, predict | `torch.save` → `load_state_dict` → `predecir(x_nuevo)` | | code slide |
+| P3-01 | divider · Nonlinear models | — | | |
+| P3-02 | Limits of a linear classifier | the 1.3 boundary on the moons, its accuracy | | R03 from `resultados_1_3.json` (replaces F11) |
+| P3-03 | Composition of linear layers | E5, first part (three lines add up to a line) | | A05 (relabel) |
+| P3-04 | Activation functions: ReLU and sigmoid | ReLU and sigmoid side by side | | new F29 |
+| P3-05 | Approximation with ReLU units | E7 | | A07/F12B (reuse). *Named*: universal approximation → link |
+| P3-06 | The hidden layer | F30e + φ on each output | **7** h = φ(W x + b) | F30 (reuse; replaces F11A) |
+| P3-07 | **P** Width of the hidden layer | three empty boundary plots | | — |
+| P3-08 | Hidden representations | E6 | | A06 (reuse) |
+| P3-09 | Backpropagation | E10 re-rendered: values forward, "signal" backward, no δ / ∇L labels | | A10 (relabel) |
+| P3-10 | ★ Guided practice 1.4 · MLP on XOR and the half moons · 25 min | | | |
+| P3-11 | Effect of hidden-layer width | boundaries for the three widths | | R04 from `resultados_1_4.json` |
+| P3-12 | Saving and loading a model | `torch.save` → `load_state_dict` → `predecir(x_nuevo)` | | code slide |
 
 ### Closing (3)
 
 | # | Title | Visual | Source |
 |---|---|---|---|
-| C-01 | Mental model: layer → cost → gradient → step, repeated | learning loop | F01 (check: θ only) |
-| C-02 | Exit question: *Why can't one neuron separate the half moons, and what fixes it?* | — | |
-| C-03 | *Para leer más* | links §5 | |
+| C-01 | Summary: the learning loop | learning loop | F01 (check: θ only) |
+| C-02 | Exit question | — | |
+| C-03 | Further reading (*Para leer más*) | links §5 | |
 
 **Count:** 2 + 9 + 14 + 12 + 3 = **40 slides** (the limit; if a slide must go, P2-04 folds into the F20 build), 3 predictions (P1-07, P2-07, P3-07), 4 practice blocks.
 

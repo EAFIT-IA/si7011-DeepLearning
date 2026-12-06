@@ -21,7 +21,7 @@ format:
     code-line-numbers: false
 ---
 
-## Six sessions, one question each {#O-02}
+## Course overview {#O-02}
 
 :::: {.mapa}
 ::: {.hoy}
@@ -50,15 +50,15 @@ What if we keep only attention, at scale?
 :::
 ::::
 
-[Today: from one neuron to a network that learns from examples — and the PyTorch code that does it.]{.pie}
+[Session 01: from a single neuron to a network trained from examples, and its implementation in PyTorch.]{.pie}
 
-## One neuron, then a layer {.divisor}
+## The neuron and the linear layer {.divisor}
 
 [Part 1]{.parte}
 
 [So far: nothing yet.<br>Now: what one neuron computes, and what many neurons compute together.]{.hasta}
 
-## Learning means choosing the model's numbers from examples
+## Learning from examples
 
 ::: {.r-stack}
 ![](../figures/s01_f32a_examples.svg){height="540"}
@@ -70,7 +70,7 @@ What if we keep only attention, at scale?
 P1-02. We do not write the rule; we give examples (x, y) and let the model's numbers θ change until its predictions ŷ agree with the targets y. History in one sentence: the first machine that learned its weights from examples was Rosenblatt's perceptron (1958) — today's neuron is its direct descendant.
 :::
 
-## A neuron weighs its inputs and adds a bias
+## The artificial neuron
 
 ::: {.r-stack}
 ![](../figures/s01_f22a_inputs.svg){height="450"}
@@ -94,37 +94,41 @@ $$
 P1-03, equation 1. Build: inputs (data, blue) → one weight per input (the model's numbers, teal) → sum → bias → the score z → activation φ (Part 2 picks it). The equation appears after the picture. Last step: the same neuron with numbers — ask the class to compute z before revealing it: 2·0.5 + 1·(−1) + (−1)·2 + 0.5 = −1.5. Notebook 1.1 starts with exactly these numbers.
 :::
 
-## The weights tilt the boundary; the bias shifts it
+## Weights and bias
 
 ::: {.r-stack}
-![](../figures/s01_f23a_line.svg){height="540"}
+![](../figures/s01_f23a_line.svg){height="500"}
 
-![](../figures/s01_f23b_weights_turn.svg){.fragment height="540"}
+![](../figures/s01_f23b_weights_turn.svg){.fragment height="500"}
 
-![](../figures/s01_f23c_bias_shifts.svg){.fragment height="540"}
+![](../figures/s01_f23c_bias_shifts.svg){.fragment height="500"}
 :::
+
+[The weights rotate the decision boundary z = 0; the bias translates it.]{.pie}
 
 ::: notes
 P1-04. With two inputs, the points where z = 0 form a line; the neuron says "positive" where z > 0 (shaded). (1) w = (1, 1), b = 0. (2) Change only w: the line turns — w always points to the positive side. (3) Change only b: the line moves without turning. Training will be: move these numbers until the line separates the classes.
 :::
 
-## A layer: several neurons read the same input
+## From one neuron to a layer
 
 ::: {.r-stack}
-![](../figures/s01_f30a_layer.svg){height="540"}
+![](../figures/s01_f30a_layer.svg){height="500"}
 
-![](../figures/s01_f30b_row1.svg){.fragment height="540"}
+![](../figures/s01_f30b_row1.svg){.fragment height="500"}
 
-![](../figures/s01_f30c_row2.svg){.fragment height="540"}
+![](../figures/s01_f30c_row2.svg){.fragment height="500"}
 
-![](../figures/s01_f30d_row3.svg){.fragment height="540"}
+![](../figures/s01_f30d_row3.svg){.fragment height="500"}
 :::
+
+[Each neuron has its own weights; row i of W holds the weights of neuron i.]{.pie}
 
 ::: notes
 P1-05. Three neurons, three inputs. Each neuron is the neuron of the previous slide with its own weights. Light them one at a time: neuron 1's three weights are row 1 of W, and so on. w_ij = weight from input j to neuron i.
 :::
 
-## A layer in one line: each row of W is one neuron
+## Matrix form of a layer
 
 ![](../figures/s01_f30e_all.svg){height="400" fig-align="center"}
 
@@ -140,9 +144,9 @@ $$
 P1-06, equation 2. The vector w of one neuron becomes the matrix W of the layer by stacking the neurons' weights as rows; b becomes a vector with one bias per neuron, and z one score per neuron. Shape of W: (neurons × inputs). Nothing new is computed — it is the same neuron, several times, written at once.
 :::
 
-## `nn.Linear(3, 4)`: how many numbers does it learn? {.prediccion}
+## Parameters of a linear layer {.prediccion}
 
-A layer with **3 inputs** and **4 neurons**.
+How many numbers does `nn.Linear(3, 4)` learn — a layer with **3 inputs** and **4 neurons**?
 
 ::::: {.opciones}
 ::: {}
@@ -162,7 +166,7 @@ A layer with **3 inputs** and **4 neurons**.
 P1-07, prediction 1 of 3. Typical answers: 7 (3 + 4, counting units), 12 (only the weights). Do not reveal; the notebook counts them.
 :::
 
-## One neuron and one layer in PyTorch {.practica}
+## Guided practice 1.1 · A neuron and a layer in PyTorch {.practica}
 
 ::: {.practica-caja}
 **Notebook 1.1 · Una neurona y una capa** · [20 min]{.tiempo}
@@ -172,9 +176,9 @@ P1-07, prediction 1 of 3. Typical answers: 7 (3 + 4, counting units), 12 (only t
 [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
 :::
 
-Look at: each row of `W @ x + b` is **one neuron** computed by hand — and how many numbers `nn.Linear(3, 4)` holds.
+**Objective:** verify that each entry of `W @ x + b` equals one neuron computed by hand, and count the parameters of `nn.Linear(3, 4)`.
 
-## A layer of 4 neurons on 3 inputs learns 16 numbers
+## Parameter count of `nn.Linear`
 
 ```python
 capa = nn.Linear(3, 4)          # 3 inputs, 4 neurons
@@ -185,7 +189,7 @@ capa.bias.shape                 # torch.Size([4])      one bias per neuron
 sum(p.numel() for p in capa.parameters())   # 16 = 4 × 3 + 4
 ```
 
-[Training means changing these 16 numbers. Part 2: how.]{.pie}
+[W has one row per neuron: shape (4, 3). Training adjusts these 16 parameters (Part 2).]{.pie}
 
 ::: notes
 P1-09, answers P1-07. PyTorch stores W as (out, in) — exactly the picture of P1-06: one row per neuron. For a batch X of n examples (n × 3) PyTorch computes X Wᵀ + b, which gives an n × 4 table of scores; notebook 1.1 shows it.

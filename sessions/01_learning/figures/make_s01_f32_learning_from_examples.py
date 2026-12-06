@@ -48,7 +48,7 @@ def dibujar(paso):
         tabla(ax, 8.55, ["ŷ", "y"], [(p, f[2]) for p, f in zip(PRED, FILAS)],
               [C["teal"], C["tinta"]])
         ax.text(8.97, 1.15, "prediction · target", ha="center", fontsize=15, color=C["tinta"])
-        ax.text(5.5, 0.35, r"learning = change $\theta$ until ŷ agrees with y",
+        ax.text(5.5, 0.35, r"learning: adjust $\theta$ so that ŷ approximates y",
                 ha="center", fontsize=17, color=C["tinta"],
                 bbox=dict(fc=C["fondo_naranja"], ec=C["naranja"], boxstyle="round,pad=0.35"))
     return fig

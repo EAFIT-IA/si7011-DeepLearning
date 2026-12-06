@@ -45,7 +45,7 @@ $code-block-font-size: 0.72em;
 .reveal section.divisor .hasta { color: $gris; font-size: 0.8em; margin-top: 0.8em; }
 
 // Prediction slide: one question, 2–3 options.
-.reveal section.prediccion h2::before { content: "Predict · "; color: $naranja; }
+.reveal section.prediccion h2::before { content: "Prediction · "; color: $naranja; }
 .reveal .opciones { display: flex; gap: 1.2em; margin-top: 1em; }
 .reveal .opciones > div {
   flex: 1; border: 3px solid $gris-claro; border-radius: 12px; padding: 0.6em 0.8em;
@@ -54,7 +54,7 @@ $code-block-font-size: 0.72em;
 .reveal .opciones .letra { display: block; color: $naranja; font-weight: 700; font-size: 1.3em; }
 
 // Practice slide.
-.reveal section.practica h2::before { content: "Practice · "; color: $teal; }
+.reveal section.practica h2 { color: $teal; }
 .reveal .practica-caja {
   background: $fondo-teal; border-left: 6px solid $teal; border-radius: 8px;
   padding: 0.7em 1em; margin-top: 0.6em;

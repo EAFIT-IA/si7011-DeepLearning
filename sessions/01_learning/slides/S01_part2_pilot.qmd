@@ -32,21 +32,23 @@ jupyter: python3
 Recall the end of Part 1: the loss is a number we can compute for any choice of weights. Part 2 is about moving the weights so that number goes down.
 :::
 
-## The slope of the loss says which way is downhill
+## The derivative as local slope
 
 ::: {.r-stack}
-![](../figures/s01_f20a_point.svg){height="520"}
+![](../figures/s01_f20a_point.svg){height="480"}
 
-![](../figures/s01_f20b_slope.svg){.fragment height="520"}
+![](../figures/s01_f20b_slope.svg){.fragment height="480"}
 
-![](../figures/s01_f20c_step.svg){.fragment height="520"}
+![](../figures/s01_f20c_step.svg){.fragment height="480"}
 :::
+
+[The sign of the slope indicates the direction in which the loss decreases.]{.pie}
 
 ::: notes
 Build in three steps. (1) We are at w = 1 and the loss is 4. Ask: which way should w move? (2) The slope at that point is −4: negative, so the loss goes down if w grows. (3) Take a small step to the right: w = 1.4, loss 2.56. Only local information is used — we never see the whole curve.
 :::
 
-## Gradient descent: take a small step against the slope
+## Gradient descent
 
 ::: {.ecuacion}
 $$
@@ -54,7 +56,7 @@ w \;\leftarrow\; w - \eta \,\frac{\partial L}{\partial w}
 $$
 :::
 
-[η, the **learning rate**, sets the size of the step. The slope sets its direction.]{.pie}
+[The slope gives the direction of the step; η, the **learning rate**, gives its size.]{.pie}
 
 ::: {.numeros}
 η = 0.1, from w = 1:
@@ -65,9 +67,9 @@ $$
 Same numbers as the previous build and as animation E3: L(w) = (w − 3)², so ∂L/∂w = 2(w − 3). This is the only equation of Part 2; notebook 1.2 uses it when it does the update by hand, before 1.3 hands it to the optimizer.
 :::
 
-## Which step size reaches the bottom? {.prediccion}
+## Effect of the learning rate {.prediccion}
 
-Same loss, same start w = 1. Six steps of gradient descent.
+Same loss, same start w = 1, six steps of gradient descent. Which step size reaches the minimum?
 
 ::::: {.opciones}
 ::: {}
@@ -87,7 +89,7 @@ Same loss, same start w = 1. Six steps of gradient descent.
 Prediction slide (1 of ≤ 3 in the session). Do not reveal: the answer comes out of notebook 1.2, then the animation E4 closes the loop after the practice block.
 :::
 
-## Gradient descent with autograd {.practica}
+## Guided practice 1.2 · Automatic differentiation {.practica}
 
 ::: {.practica-caja}
 **Notebook 1.2 · Autograd y descenso de gradiente** · [20 min]{.tiempo}
@@ -97,9 +99,9 @@ Prediction slide (1 of ≤ 3 in the session). Do not reveal: the answer comes ou
 [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
 :::
 
-Look at: **which η** reaches the bottom of L(w) = (w − 3)² in six steps — was your prediction right?
+**Objective:** compute ∂L/∂w with autograd and compare η = 0.05, 0.4 and 1.1 on L(w) = (w − 3)² — check your prediction.
 
-## Too small crawls, too large bounces
+## Learning-rate regimes
 
 ::: {.animacion}
 ```{=html}
@@ -109,14 +111,14 @@ Look at: **which η** reaches the bottom of L(w) = (w − 3)² in six steps — 
 <img class="poster-pdf" src="../figures/s01_e4_poster.png" alt="Animation E4, final frame">
 ```
 
-[Animation E4 · plays from the PC](../figures/E4_TasaAprendizaje.mp4){.enlace}
+[η = 0.05 converges slowly, η = 0.4 quickly, η = 1.1 diverges. Animation E4 plays from the PC.](../figures/E4_TasaAprendizaje.mp4){.enlace}
 :::
 
 ::: notes
 Debrief after the notebook. Same parabola, same w0 = 1: η = 0.05 is slow, 0.4 is fast, 1.1 oscillates and diverges. Stress the caption: these thresholds belong to this function, they are not a recipe for networks.
 :::
 
-## A mini-batch gives a cheap, noisy estimate of the slope
+## Mini-batch gradient descent
 
 ```{python}
 #| fig-align: center
@@ -144,7 +146,7 @@ ax.set_xlim(0, r["epochs"])
 plt.show()
 ```
 
-[Same work per epoch: one careful step, or sixteen quick ones. The quick ones get further.]{.pie}
+[For the same computation per epoch, mini-batches of 32 make sixteen updates instead of one and reach a lower loss.]{.pie}
 
 ::: notes
 Drawn when the deck is rendered, from resultados_s01_minibatch.json — in v3 that file is written by notebook 1.3 (half moons, full batch vs mini-batch), so the curve on the slide is the curve students get. Pilot stand-in: make_s01_r01_minibatch_run.py (numpy). Same η = 0.5 and 15 epochs for both runs.

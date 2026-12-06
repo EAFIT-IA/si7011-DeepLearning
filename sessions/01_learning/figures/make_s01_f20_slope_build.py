@@ -48,7 +48,7 @@ def base():
 def tangente(ax):
     t = np.linspace(w0 - 1.0, w0 + 1.1, 2)
     ax.plot(t, L(w0) + dL(w0) * (t - w0), color=C["naranja"], lw=2.6)
-    ax.text(1.75, 9.0, f"slope = {dL(w0):g}\nnegative: downhill is to the right",
+    ax.text(1.75, 9.0, f"slope ∂L/∂w = {dL(w0):g}\nnegative: L decreases as w increases",
             color=C["naranja"], fontsize=16)
 
 

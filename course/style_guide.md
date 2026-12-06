@@ -22,30 +22,32 @@ Every session deck has the same skeleton, so students always know where they are
 Total ≤ 40 slides. A **build sequence** — the same figure revealed in 2–4 steps on consecutive pages, the way v1 did it — counts as **one slide** in the budget. Builds are encouraged: they are how a complex figure becomes digestible.
 
 ### Divider slide
-Part number and title, plus one line: *"So far: …  Now: …"*. No content.
+Part number and an academic title ("Learning by gradient descent"), plus one line: *"So far: …  Now: …"*. No content.
 
 ---
 
 ## 2. Slide types
 
 ### Idea slide (most slides)
-- **Title is a claim**, not a topic: "Dropout makes the network not rely on any single unit", not "Dropout".
-- **One figure** that shows the claim, taking most of the slide.
-- **≤ 25 words of text** below or beside it, or ≤ 3 short bullets. No paragraphs.
+- **Academic title**: a short noun phrase, the way a textbook names a section — "The artificial neuron", "Matrix form of a layer", "Dropout", "Effect of the learning rate". No sentences, no conversational or catchy phrasing ("Too small crawls, too large bounces"), no questions except on prediction slides.
+- **One figure**, taking most of the slide.
+- **The takeaway goes in the caption**, not in the title: ≤ 25 words below the figure ("The weights rotate the decision boundary; the bias translates it."), or ≤ 3 short bullets. No paragraphs.
 - At most **one** equation, and only after the picture. If the notebook does not use it, it does not go on the slide.
 - Instructor notes go in Marp speaker notes (`<!-- ... -->`), not on the slide.
 
 ### Prediction slide (≤ 3 per session)
+- Title: "Prediction · " + the topic as a noun phrase ("Prediction · Effect of the learning rate").
 - Shows the setup of an experiment students will run in the next practice block.
 - Asks **one** question with 2–3 options: *"Which curve will go lower: A, B or C?"*
 - The answer is revealed in the notebook, not on the next slide.
 
 ### Practice slide
+- Title: "Guided practice 1.X · " + the notebook's topic.
 - Notebook name, the open-in badges, the time (e.g. *25 min*), and **one** sentence of what to look at.
 
 ### Named-and-linked slide (level 2 topics, ≤ 2 slides each)
 Fixed template:
-1. **Title:** the problem as a claim ("With many layers, gradients can vanish or explode").
+1. **Title:** the topic's name ("Vanishing and exploding gradients"); the problem is stated in the one-line caption.
 2. **One figure** (usually a curve from a run, reused from v2).
 3. **One line:** what PyTorch or common practice already does about it.
 4. **Footer:** *Para leer más →* link. No derivation, never in Part A.
@@ -74,7 +76,7 @@ usar_estilo()            # loads tools/si7011.mplstyle
 Blue–orange is safe for color-blind readers; never put red and green side by side. A plot that compares "before vs after" is **gray dashed vs teal thick**, always (`curvas(..., rol="referencia")` / `rol="cambio"`).
 
 ### Rules
-1. **One message per plot.** The slide title states it; the plot itself has no title.
+1. **One message per plot.** The slide caption states it; the plot itself has no title.
 2. **≤ 4 series.** More than that becomes two plots or a table.
 3. **Label lines at their end, not with a legend**, when there are ≤ 4 (`curvas` does it).
 4. **Axes say what and in which unit:** "MAE (°C)", "accuracy (%)", "época". Integer ticks for epochs.
@@ -111,7 +113,7 @@ Blue–orange is safe for color-blind readers; never put red and green side by s
 ## 6. Checklist before a deck is done
 
 - [ ] ≤ 40 slides (build sequences count once), 3 parts, ≤ 3 prediction slides
-- [ ] Every title is a claim
+- [ ] Every title is an academic noun phrase; every takeaway is in a caption
 - [ ] No slide has more than one figure, ~25 words, one equation
 - [ ] Every plot uses `usar_estilo()` and the color roles; before/after is gray vs teal
 - [ ] Every figure in `figures.md`, every script reruns from the repo root
