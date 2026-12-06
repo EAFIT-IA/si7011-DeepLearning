@@ -1,6 +1,6 @@
 ---
 # SI7011 v3 · Session 01 deck. Plan: course/plans/v3_S01_plan.md (slide IDs in the notes).
-# Render: quarto render S01_slides.qmd  ·  PDF: python tools/quarto_pdf.py sessions/01_learning/slides/S01_slides.html
+# Render: quarto render S01_v3_slides.qmd  ·  PDF: python tools/quarto_pdf.py sessions/01_learning/slides/S01_v3_slides.html
 # Status: Opening + Part 1 built; Part 2 lives in S01_part2_pilot.qmd until the slide tool is decided.
 title: "Session 01 · Learning"
 subtitle: "How does a neural network learn?"
