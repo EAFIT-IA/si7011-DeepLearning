@@ -710,11 +710,7 @@ P2-20. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later noteb
 
 ## Training and validation data
 
-::: {.pendiente}
-**Figure S01-F43 · pending**
-
-The dataset split before training: training part (used to update θ) and validation part (used only to measure).
-:::
+![](../figures/s01_f43_data_split.svg){height="455" fig-align="center"}
 
 [A model is judged on examples it did not train on.]{.pie}
 

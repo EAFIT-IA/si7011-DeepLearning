@@ -444,8 +444,7 @@ for epoca in range(num_epocas):
 [Forward, cost, backward, update: the same four steps in every model of the course.]{.pie}
 ''' + notes("P2-20. Notebook 1.4 wraps it as entrenar_epoca(...), reused by every later notebook."))
 
-add("## Training and validation data\n\n" + pending("F43",
-    "The dataset split before training: training part (used to update θ) and validation part (used only to measure).",
+add("## Training and validation data\n\n" + fig("s01_f43_data_split.svg", 455,
     "A model is judged on examples it did not train on.",
     "P2-21. Overfitting and curves are S02; here only the split and the validation accuracy."))
 
