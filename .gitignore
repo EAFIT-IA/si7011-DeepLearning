@@ -7,3 +7,8 @@ best.pt
 # Local copies of datasets next to the notebooks
 sessions/*/notebooks/data/
 __pycache__/
+
+# Quarto render artifacts (the PDF is committed, the HTML is rebuilt)
+*_files/
+.quarto/
+sessions/*/slides/*.html

@@ -46,7 +46,7 @@ What v2 got right and stays: the guiding question per session, prediction-before
 
 | Session | Guiding question | Spine comes from | Brought in from v2 | Cut from v2 |
 |---|---|---|---|---|
-| **S01 · Learning** | How does a neural network learn? | v1 L1 (perceptron → logistic regression → PyTorch) | gradient-descent and ReLU-building-block animations, decision-boundary figures | dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
+| **S01 · Learning** | How does a neural network learn? | v1 L1 (perceptron → logistic regression → PyTorch) | gradient-descent and ReLU-building-block animations, decision-boundary figures | regression/MSE thread (E1), dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
 | **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, **optimizers: momentum, Adam**, activation functions, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator; *named + linked*: vanishing/exploding gradients, initialization | Xavier/He derivations, variance-propagation math, BN train/inference details, residuals (→ S03), Optuna |
 | **S03 · Vision** | How does image structure shape the network? | v1 L3-04 (CNN, augmentation, ResNet, transfer) | **ViT** (patches → tokens → pretrained ViT), EuroSAT integrator | equivariance formalism, 1×1 conv, params-vs-compute, ViT from scratch, no-position ablation |
 | **S04 · Learning without labels** | Can a network learn useful features with no labels? | v2 S04, trimmed (v1 only had SimCLR) | **autoencoders, denoising, SimCLR, k-NN / linear probe / few labels** | linear AE = PCA, pretext-task zoo, MAE part (one bridge slide only), InfoNCE derivation, temperature, collapse, negatives/batch size, S04 integrator |
@@ -61,6 +61,8 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 
 ### S01 · Learning
 
+Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
+
 | Part | Content |
 |---|---|
 | 1 · A first classifier | what learning from data is; the perceptron and its update rule (v1 1_1) |
@@ -70,9 +72,9 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 | Notebook | Source |
 |---|---|
 | 1.1 Perceptron a mano | v1 `perceptron.ipynb` (adapt) |
-| 1.2 Autograd y tensores | v1 `automatic-differentiation.ipynb` + `what-is-pytorch.ipynb` (merge, adapt) |
+| 1.2 Autograd y descenso de gradiente | v1 `automatic-differentiation.ipynb` + `what-is-pytorch.ipynb` (merge, adapt); holds the learning-rate experiment |
 | 1.3 Regresión logística en PyTorch | v1 `logreg-part.ipynb` / `1_3-LogisticRegression-HalfMoon` (adapt) |
-| 1.4 MLP: XOR y media luna | v1 L2 `mlp-pytorch-xor.ipynb` (adapt); *Tu turno*: v2 multiclass tabular exercise, cut to ~10 cells |
+| 1.4 MLP: XOR y media luna | v1 L2 `mlp-pytorch-xor.ipynb` (adapt); ends with save → load → predict; *Tu turno*: smallest width for noisy moons (multiclass needs softmax → moved to 2.1) |
 
 ### S02 · Training well
 
@@ -85,7 +87,7 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 
 | Notebook | Source |
 |---|---|
-| 2.1 MLP en Fashion-MNIST con DataLoaders | v1 `mlp-pytorch-mnist` + `dataloaders-*` (adapt to Fashion-MNIST) |
+| 2.1 MLP en Fashion-MNIST con DataLoaders | v1 `mlp-pytorch-mnist` + `dataloaders-*` (adapt to Fashion-MNIST); *Tu turno*: v2 S01 multiclass tabular exercise, cut to ~10 cells (moved from 1.4) |
 | 2.2 Sobreajuste y regularización | v2 2.3, cut to dropout / weight decay / early stopping |
 | 2.3 Optimizadores y tasa de aprendizaje | SGD → momentum → Adam on the same model, then one scheduler; v2 2.2 cut to this; v1 `part5-*` scheduler notebooks as reference (Lightning → PyTorch) |
 | 2.4 Depurar y reproducir | v1 `4_debugging` + `3_reproducibility` (port from Lightning) |
@@ -157,6 +159,8 @@ Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo.
 
 | Session | Named, not taught (≤ 2 slides each) | Link |
 |---|---|---|
+| S01 | backpropagation step by step (chain rule, gradients per weight) | [3Blue1Brown — What is backpropagation really doing?](https://3blue1brown.com/lessons/backpropagation) · [Backpropagation calculus](https://3blue1brown.com/lessons/backpropagation-calculus) · [D2L §5.3 Forward/Backward Propagation and Computational Graphs](https://d2l.ai/chapter_multilayer-perceptrons/backprop.html) |
+| S01 | universal approximation (sums of ReLUs draw curves) | [3Blue1Brown — Neural networks series](https://3blue1brown.com/neural-networks) |
 | S02 | vanishing / exploding gradients; initialization (Xavier, Kaiming) | [D2L §4.4 Numerical Stability and Initialization](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) · [deeplearning.ai — Initializing neural networks](https://www.deeplearning.ai/ai-notes/initialization/) (interactive) |
 | S02 | the optimizer family in depth (Nesterov, AdaGrad, RMSProp, Adam variants) | [Ruder — An overview of gradient descent optimization algorithms](https://www.ruder.io/optimizing-gradient-descent/) · [Distill — Why Momentum Really Works](https://distill.pub/2017/momentum/) |
 | S04 | InfoNCE, temperature, collapse, other contrastive methods | [Lilian Weng — Contrastive Representation Learning](https://lilianweng.github.io/posts/2021-05-31-contrastive/) |
@@ -204,5 +208,5 @@ Rough effort: S01–S02 and S05 are mostly **adaptation of v1** (port Lightning 
 1. **Slide language.** v1 decks were in Spanish; v2 are in English. Keep English, or go back to Spanish to lower the load?
 2. **Old v1 PDF decks.** Reuse them as they are for S01–S02 (fast, proven) or rebuild in Marp in the v2 visual style (consistent, slower)?
 3. **Deployment.** v1 had a FastAPI/inference notebook in L03-04 and L06; v2 left it out. Keep out, or add one optional notebook in S06?
-4. **Slide tool: Marp or Quarto (Reveal.js).** Decided after a pilot of one S01 part in Quarto, checking the exported PDF on the tablet (see `CLAUDE.md`).
+4. **Slide tool: Marp or Quarto (Reveal.js).** Decided after a pilot of one S01 part in Quarto, checking the exported PDF on the tablet (see `CLAUDE.md`). **Pilot built (2026-12-05):** `sessions/01_learning/slides/S01_part2_pilot.qmd` → `S01_part2_pilot.pdf`, shared theme `course/quarto/si7011.scss`, PDF export `tools/quarto_pdf.py`. Waiting for the tablet check.
 5. **Integrative project (35 %).** Keep as in `evaluation_strategy.md`, or simplify its checkpoints in line with the lighter course?

@@ -1,0 +1,76 @@
+/*-- scss:defaults --*/
+// SI7011 v3 — shared Reveal.js theme for every session deck.
+// Colors and roles: course/style_guide.md §3 and tools/paleta.py (same hex values).
+
+$tinta:          #172033;
+$titulo:         #153b63;
+$azul:           #1f6fb4;
+$naranja:        #d9631e;
+$teal:           #167d78;
+$rojo:           #c0392b;
+$gris:           #9aa0a6;
+$gris-claro:     #c4cbd5;
+$fondo-teal:     #e3f1ef;
+$fondo-naranja:  #fdeee3;
+
+$body-bg:                 #ffffff;
+$body-color:              $tinta;
+$link-color:              $azul;
+$font-family-sans-serif:  "Inter", Arial, "Liberation Sans", sans-serif;
+$presentation-font-size-root: 34px;
+$presentation-heading-color:  $titulo;
+$presentation-heading-font-weight: 700;
+$presentation-h2-font-size:   1.35em;
+$presentation-title-slide-text-align: left;
+
+/*-- scss:rules --*/
+
+.reveal .slides section { text-align: left; }
+.reveal h2 { margin-bottom: 0.45em; letter-spacing: -0.01em; }
+.reveal strong { color: $teal; }
+.reveal .slide-number { color: $gris; font-size: 0.5em; }
+.reveal .footer { color: $gris; font-size: 0.42em; }
+
+// Figures take most of the slide; one figure per slide.
+.reveal .figura img, .reveal .figura svg { max-height: 520px; display: block; margin: 0 auto; }
+.reveal .r-stack img { max-height: 520px; background: white; }
+
+// ≤ 25 words under a figure.
+.reveal .pie { font-size: 0.72em; color: $tinta; margin-top: 0.4em; }
+
+// Divider slide: part number + "So far / Now" line.
+.reveal section.divisor h2 { font-size: 1.9em; color: $titulo; margin-top: 1.6em; }
+.reveal section.divisor .parte { color: $teal; font-weight: 700; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; }
+.reveal section.divisor .hasta { color: $gris; font-size: 0.8em; margin-top: 0.8em; }
+
+// Prediction slide: one question, 2–3 options.
+.reveal section.prediccion h2::before { content: "Predict · "; color: $naranja; }
+.reveal .opciones { display: flex; gap: 1.2em; margin-top: 1em; }
+.reveal .opciones > div {
+  flex: 1; border: 3px solid $gris-claro; border-radius: 12px; padding: 0.6em 0.8em;
+  text-align: center; font-size: 0.9em;
+}
+.reveal .opciones .letra { display: block; color: $naranja; font-weight: 700; font-size: 1.3em; }
+
+// Practice slide.
+.reveal section.practica h2::before { content: "Practice · "; color: $teal; }
+.reveal .practica-caja {
+  background: $fondo-teal; border-left: 6px solid $teal; border-radius: 8px;
+  padding: 0.7em 1em; margin-top: 0.6em;
+}
+.reveal .badges img { height: 1.1em; margin: 0 0.3em 0 0; display: inline; }
+.reveal .tiempo { color: $teal; font-weight: 700; }
+
+// Animation slide: video on the PC, poster in the PDF.
+.reveal .animacion video { width: 100%; max-height: 500px; }
+.reveal .animacion .enlace { font-size: 0.5em; color: $gris; }
+
+// One display equation: centered, a bit larger.
+.reveal .ecuacion { font-size: 1.15em; text-align: center; margin: 0.6em 0; }
+.reveal .numeros { font-size: 0.85em; text-align: center; color: $tinta; }
+.reveal .numeros .fragment { color: $teal; font-weight: 700; }
+
+// In the PDF (Reveal print mode) the video is replaced by its poster, without player controls.
+.reveal .animacion .poster-pdf { display: none; }
+.print-pdf .reveal .animacion video { display: none; }
+.print-pdf .reveal .animacion .poster-pdf { display: block; width: 100%; max-height: 500px; object-fit: contain; }

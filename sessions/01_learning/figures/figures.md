@@ -81,3 +81,12 @@ Each animation also has a relative link for viewers and static exports.
 The ReLU animation uses F12A as its introductory poster. The activation example
 uses F13A-P, and the forward/backward animation uses the forward diagram F14.
 The deck has 65 slides.
+
+## v3 (branch `v3-plan`)
+
+Plan: `course/plans/v3_S01_plan.md`. New v3 figures use IDs F20+ (scripted) and R0x (drawn from a notebook's results file).
+
+| ID | v3 slide | Purpose | Format | File | Status |
+|---|---|---|---|---|---|
+| **S01-F20** | P2-05 | Build: point → slope → step on L(w) = (w − 3)², η = 0.1 | SVG ×3 (`make_s01_f20_slope_build.py`) | [a](s01_f20a_point.svg) · [b](s01_f20b_slope.svg) · [c](s01_f20c_step.svg) | Done (Quarto pilot) |
+| **S01-R02** | P2-12 | Full batch vs mini-batch of 32, same η, training loss per epoch | drawn in the deck from `resultados_s01_minibatch.json` | [make_s01_r01_minibatch_run.py](make_s01_r01_minibatch_run.py) (numpy stand-in until notebook 1.3 writes the file) | Pilot |

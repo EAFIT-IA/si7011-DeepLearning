@@ -1,0 +1,151 @@
+---
+# v3 pilot (CLAUDE.md, "Slide tool"): a cut-down Part 2 of S01, built to decide Marp vs Quarto.
+# Render: quarto render S01_part2_pilot.qmd  ·  PDF: python tools/quarto_pdf.py sessions/01_learning/slides/S01_part2_pilot.html
+title: "Session 01 · Part 2"
+subtitle: "How does a neural network learn? — Learning by gradient descent"
+footer: "SI7011 · S01 · Part 2 — Quarto pilot"
+format:
+  revealjs:
+    theme: [default, ../../../course/quarto/si7011.scss]
+    width: 1280
+    height: 720
+    margin: 0.06
+    slide-number: c/t
+    transition: none
+    controls: false
+    html-math-method: mathjax
+    embed-resources: false
+    pdf-separate-fragments: true
+    pdf-max-pages-per-slide: 6
+execute:
+  echo: false
+jupyter: python3
+---
+
+## Learning by gradient descent {.divisor}
+
+[Part 2]{.parte}
+
+[So far: one neuron turns a point into a probability, and BCE says how wrong it is.<br>Now: how the neuron finds better weights.]{.hasta}
+
+::: notes
+Recall the end of Part 1: the loss is a number we can compute for any choice of weights. Part 2 is about moving the weights so that number goes down.
+:::
+
+## The slope of the loss says which way is downhill
+
+::: {.r-stack}
+![](../figures/s01_f20a_point.svg){height="520"}
+
+![](../figures/s01_f20b_slope.svg){.fragment height="520"}
+
+![](../figures/s01_f20c_step.svg){.fragment height="520"}
+:::
+
+::: notes
+Build in three steps. (1) We are at w = 1 and the loss is 4. Ask: which way should w move? (2) The slope at that point is −4: negative, so the loss goes down if w grows. (3) Take a small step to the right: w = 1.4, loss 2.56. Only local information is used — we never see the whole curve.
+:::
+
+## Gradient descent: take a small step against the slope
+
+::: {.ecuacion}
+$$
+w \;\leftarrow\; w - \eta \,\frac{\partial L}{\partial w}
+$$
+:::
+
+[η, the **learning rate**, sets the size of the step. The slope sets its direction.]{.pie}
+
+::: {.numeros}
+η = 0.1, from w = 1:
+[w = 1.4, L = 2.56]{.fragment} [→ w = 1.72, L = 1.64]{.fragment} [→ … → w ≈ 3]{.fragment}
+:::
+
+::: notes
+Same numbers as the previous build and as animation E3: L(w) = (w − 3)², so ∂L/∂w = 2(w − 3). This is the only equation of Part 2; notebook 1.2 uses it when it does the update by hand, before 1.3 hands it to the optimizer.
+:::
+
+## Which step size reaches the bottom? {.prediccion}
+
+Same loss, same start w = 1. Six steps of gradient descent.
+
+::::: {.opciones}
+::: {}
+[A]{.letra} η = 0.05
+:::
+::: {}
+[B]{.letra} η = 0.4
+:::
+::: {}
+[C]{.letra} η = 1.1
+:::
+:::::
+
+[Write down your answer. You will check it in notebook 1.2.]{.pie}
+
+::: notes
+Prediction slide (1 of ≤ 3 in the session). Do not reveal: the answer comes out of notebook 1.2, then the animation E4 closes the loop after the practice block.
+:::
+
+## Gradient descent with autograd {.practica}
+
+::: {.practica-caja}
+**Notebook 1.2 · Autograd y descenso de gradiente** · [20 min]{.tiempo}
+
+[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_autograd_descenso.ipynb) ·
+[Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_autograd_descenso.ipynb) ·
+[Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)
+:::
+
+Look at: **which η** reaches the bottom of L(w) = (w − 3)² in six steps — was your prediction right?
+
+## Too small crawls, too large bounces
+
+::: {.animacion}
+```{=html}
+<video controls preload="none" poster="../figures/s01_e4_poster.png">
+  <source src="../figures/E4_TasaAprendizaje.mp4" type="video/mp4">
+</video>
+<img class="poster-pdf" src="../figures/s01_e4_poster.png" alt="Animation E4, final frame">
+```
+
+[Animation E4 · plays from the PC](../figures/E4_TasaAprendizaje.mp4){.enlace}
+:::
+
+::: notes
+Debrief after the notebook. Same parabola, same w0 = 1: η = 0.05 is slow, 0.4 is fast, 1.1 oscillates and diverges. Stress the caption: these thresholds belong to this function, they are not a recipe for networks.
+:::
+
+## A mini-batch gives a cheap, noisy estimate of the slope
+
+```{python}
+#| fig-align: center
+import json, sys
+from pathlib import Path
+raiz = Path.cwd().parents[2]
+sys.path.insert(0, str(raiz))
+import matplotlib.pyplot as plt
+from tools.paleta import usar_estilo, C, ROLES
+usar_estilo()
+
+r = json.loads(Path("../figures/resultados_s01_minibatch.json").read_text())
+N = r["full_batch"]["examples_seen"][1]
+fig, ax = plt.subplots(figsize=(11, 4.8))
+for clave, etiqueta, rol in [("full_batch", "full batch", "referencia"),
+                             ("mini_batch_32", "mini-batch of 32", "cambio")]:
+    h = r[clave]
+    epocas = [v / N for v in h["examples_seen"]]
+    ax.plot(epocas, h["loss"], **ROLES[rol])
+    ax.annotate(etiqueta, (epocas[-1], h["loss"][-1]), xytext=(8, 0),
+                textcoords="offset points", va="center", color=ROLES[rol]["color"], fontsize=15)
+ax.set_xlabel("epochs (passes over the data)")
+ax.set_ylabel("training loss (BCE)")
+ax.set_xlim(0, r["epochs"])
+plt.show()
+```
+
+[Same work per epoch: one careful step, or sixteen quick ones. The quick ones get further.]{.pie}
+
+::: notes
+Drawn when the deck is rendered, from resultados_s01_minibatch.json — in v3 that file is written by notebook 1.3 (half moons, full batch vs mini-batch), so the curve on the slide is the curve students get. Pilot stand-in: make_s01_r01_minibatch_run.py (numpy). Same η = 0.5 and 15 epochs for both runs.
+:::
