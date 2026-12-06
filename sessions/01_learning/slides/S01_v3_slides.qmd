@@ -599,10 +599,14 @@ P2-15, answers P2-11. These thresholds belong to this function; they are not a r
 
 ## The gradient of a layer
 
-::: {.pendiente}
-**Figure S01-F31 · pending**
+::: {.r-stack}
+![](../figures/s01_f31_row0.svg){height="455"}
 
-Build: W (3 × 3) next to its gradient (3 × 3); row i of the gradient highlighted with neuron i; `W.grad.shape == W.shape`.
+![](../figures/s01_f31_row1.svg){.fragment height="455"}
+
+![](../figures/s01_f31_row2.svg){.fragment height="455"}
+
+![](../figures/s01_f31_row3.svg){.fragment height="455"}
 :::
 
 [The gradient has one slope per parameter, arranged with the same shape as W.]{.pie}

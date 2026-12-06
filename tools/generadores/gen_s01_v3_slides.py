@@ -384,8 +384,7 @@ add("## Learning-rate regimes\n\n" + video("E4_TasaAprendizaje_v3.mp4", "s01_e4_
     "η = 0.05 converges slowly, η = 0.4 quickly, η = 1.1 diverges. Animation E4 plays from the PC.",
     "P2-15, answers P2-11. These thresholds belong to this function; they are not a recipe for networks."))
 
-add("## The gradient of a layer\n\n" + pending("F31",
-    "Build: W (3 × 3) next to its gradient (3 × 3); row i of the gradient highlighted with neuron i; `W.grad.shape == W.shape`.",
+add("## The gradient of a layer\n\n" + build(['s01_f31_row0.svg', 's01_f31_row1.svg', 's01_f31_row2.svg', 's01_f31_row3.svg'], 455,
     "The gradient has one slope per parameter, arranged with the same shape as W.",
     "P2-16. Row i of the gradient tells neuron i how to change its weights."))
 
