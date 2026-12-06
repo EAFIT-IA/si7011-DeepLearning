@@ -88,5 +88,9 @@ Plan: `course/plans/v3_S01_plan.md`. New v3 figures use IDs F20+ (scripted) and 
 
 | ID | v3 slide | Purpose | Format | File | Status |
 |---|---|---|---|---|---|
+| **S01-F32** | P1-02 | Build: examples → model with unknown numbers θ → predictions next to targets (replaces F01A) | SVG ×2 (`make_s01_f32_learning_from_examples.py`) | [a](s01_f32a_examples.svg) · [b](s01_f32b_learning.svg) | Done |
+| **S01-F22** | P1-03 | Build: one neuron — inputs, weights, sum + bias, z, φ; last frame with numbers (z = −1.5). The course's neuron drawing | SVG ×5 (`make_s01_f22_neuron_build.py`, `tools/diagramas.py`) | [a](s01_f22a_inputs.svg) · [b](s01_f22b_weights.svg) · [c](s01_f22c_bias.svg) · [d](s01_f22d_activation.svg) · [e](s01_f22e_numbers.svg) | Done |
+| **S01-F23** | P1-04 | Build: the line z = 0 in (x₁, x₂); w turns it, b shifts it (gray dashed before, teal after) | SVG ×3 (`make_s01_f23_weights_bias.py`) | [a](s01_f23a_line.svg) · [b](s01_f23b_weights_turn.svg) · [c](s01_f23c_bias_shifts.svg) | Done |
+| **S01-F30** | P1-05, P1-06, P3-06 | Build: 3 inputs → 3 neurons; neuron i lights up with row i of W in z = W x + b | SVG ×5 (`make_s01_f30_layer_rows.py`) | [a](s01_f30a_layer.svg) · [b](s01_f30b_row1.svg) · [c](s01_f30c_row2.svg) · [d](s01_f30d_row3.svg) · [e](s01_f30e_all.svg) | Done |
 | **S01-F20** | P2-05 | Build: point → slope → step on L(w) = (w − 3)², η = 0.1 | SVG ×3 (`make_s01_f20_slope_build.py`) | [a](s01_f20a_point.svg) · [b](s01_f20b_slope.svg) · [c](s01_f20c_step.svg) | Done (Quarto pilot) |
 | **S01-R02** | P2-12 | Full batch vs mini-batch of 32, same η, training loss per epoch | drawn in the deck from `resultados_s01_minibatch.json` | [make_s01_r01_minibatch_run.py](make_s01_r01_minibatch_run.py) (numpy stand-in until notebook 1.3 writes the file) | Pilot |

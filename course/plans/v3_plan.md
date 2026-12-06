@@ -46,7 +46,7 @@ What v2 got right and stays: the guiding question per session, prediction-before
 
 | Session | Guiding question | Spine comes from | Brought in from v2 | Cut from v2 |
 |---|---|---|---|---|
-| **S01 · Learning** | How does a neural network learn? | v1 L1 (perceptron → logistic regression → PyTorch) | gradient-descent and ReLU-building-block animations, decision-boundary figures | regression/MSE thread (E1), dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
+| **S01 · Learning** | How does a neural network learn? | v1 L1 (one neuron → a layer → logistic regression → PyTorch); perceptron dropped | gradient-descent and ReLU-building-block animations, decision-boundary figures | regression/MSE thread (E1), dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
 | **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, **optimizers: momentum, Adam**, activation functions, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator; *named + linked*: vanishing/exploding gradients, initialization | Xavier/He derivations, variance-propagation math, BN train/inference details, residuals (→ S03), Optuna |
 | **S03 · Vision** | How does image structure shape the network? | v1 L3-04 (CNN, augmentation, ResNet, transfer) | **ViT** (patches → tokens → pretrained ViT), EuroSAT integrator | equivariance formalism, 1×1 conv, params-vs-compute, ViT from scratch, no-position ablation |
 | **S04 · Learning without labels** | Can a network learn useful features with no labels? | v2 S04, trimmed (v1 only had SimCLR) | **autoencoders, denoising, SimCLR, k-NN / linear probe / few labels** | linear AE = PCA, pretext-task zoo, MAE part (one bridge slide only), InfoNCE derivation, temperature, collapse, negatives/batch size, S04 integrator |
@@ -65,14 +65,14 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 
 | Part | Content |
 |---|---|
-| 1 · A first classifier | what learning from data is; the perceptron and its update rule (v1 1_1) |
-| 2 · Learning by gradient descent | logistic regression as one neuron, BCE, gradient descent, learning rate, mini-batches; the PyTorch loop (v1 1_2–1_3 + v2 GD animations) |
+| 1 · One neuron, then a layer | what learning from data is; one neuron: weights and bias (z = w·x + b); several neurons: w·x becomes W x, each row of W is one neuron; shapes in `nn.Linear` |
+| 2 · Learning by gradient descent | sigmoid, BCE, the cost as the average loss, gradient descent, learning rate, the gradient has the shape of W, mini-batches; the PyTorch loop (v1 1_2–1_3 + v2 GD animations) |
 | 3 · Going nonlinear | why stacking linear layers is not enough, ReLU, hidden layers and decision boundaries, backprop as *one* animated slide, autograd does it for us |
 
 | Notebook | Source |
 |---|---|
-| 1.1 Perceptron a mano | v1 `perceptron.ipynb` (adapt) |
-| 1.2 Autograd y descenso de gradiente | v1 `automatic-differentiation.ipynb` + `what-is-pytorch.ipynb` (merge, adapt); holds the learning-rate experiment |
+| 1.1 Una neurona y una capa | v1 `what-is-pytorch.ipynb` (tensors) + new: one neuron by hand, rows of W, `nn.Linear` shapes |
+| 1.2 Autograd y descenso de gradiente | v1 `automatic-differentiation.ipynb` (adapt); holds the learning-rate experiment |
 | 1.3 Regresión logística en PyTorch | v1 `logreg-part.ipynb` / `1_3-LogisticRegression-HalfMoon` (adapt) |
 | 1.4 MLP: XOR y media luna | v1 L2 `mlp-pytorch-xor.ipynb` (adapt); ends with save → load → predict; *Tu turno*: smallest width for noisy moons (multiclass needs softmax → moved to 2.1) |
 

@@ -22,6 +22,7 @@ $presentation-heading-color:  $titulo;
 $presentation-heading-font-weight: 700;
 $presentation-h2-font-size:   1.35em;
 $presentation-title-slide-text-align: left;
+$code-block-font-size: 0.72em;
 
 /*-- scss:rules --*/
 
@@ -33,7 +34,7 @@ $presentation-title-slide-text-align: left;
 
 // Figures take most of the slide; one figure per slide.
 .reveal .figura img, .reveal .figura svg { max-height: 520px; display: block; margin: 0 auto; }
-.reveal .r-stack img { max-height: 520px; background: white; }
+.reveal .r-stack img { max-height: 560px; background: white; }
 
 // ≤ 25 words under a figure.
 .reveal .pie { font-size: 0.72em; color: $tinta; margin-top: 0.4em; }
@@ -74,3 +75,16 @@ $presentation-title-slide-text-align: left;
 .reveal .animacion .poster-pdf { display: none; }
 .print-pdf .reveal .animacion video { display: none; }
 .print-pdf .reveal .animacion .poster-pdf { display: block; width: 100%; max-height: 500px; object-fit: contain; }
+
+// "Where we are": the course map, today's session highlighted.
+.reveal .mapa { display: flex; gap: 0.4em; margin: 1.2em 0 0.8em; }
+.reveal .mapa > div {
+  flex: 1; border: 2px solid $gris-claro; border-radius: 10px; padding: 0.45em 0.5em;
+  font-size: 0.62em; color: $gris; line-height: 1.25;
+}
+.reveal .mapa > div b { display: block; font-size: 1.15em; }
+.reveal .mapa > div.hoy { border: 3px solid $teal; background: $fondo-teal; color: $tinta; }
+.reveal .mapa > div.hoy b { color: $teal; }
+
+// Code slides: larger code, the line that matters in teal.
+.reveal pre code { line-height: 1.5; max-height: none; }
