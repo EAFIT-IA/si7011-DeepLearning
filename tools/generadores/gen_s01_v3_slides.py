@@ -746,9 +746,9 @@ add("## Exercises 3.A–3.C\n\n" + exercises([
 ], "P3-19. 3.A is adapted from Raschka & Lightning AI, Deep Learning Fundamentals."))
 
 # ---------------------------------------------------------------- closing
-add("## Summary: the learning loop\n\n" + fig("s01_f01_learning_loop.svg",
+add("## Summary: the learning loop\n\n" + fig("s01_f01_learning_loop_v3.svg",
     "Layer → cost → gradient → update, repeated over mini-batches and epochs.",
-    "C-01. v2 figure; check its labels against the v3 notation."))
+    "C-01. The four steps of every training iteration, in the v3 notation; adapted from the v2 learning-loop figure."))
 
 add('''## Exit question
 
