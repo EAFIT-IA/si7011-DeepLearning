@@ -6,7 +6,7 @@
 
 Instructor planning document for v3 (rules in `CLAUDE.md`, course map in `v3_plan.md`, look in `style_guide.md`). It fixes the deck, the figures and animations, and the notebooks before anything is built. Folder: `sessions/01_learning/` (v2 material stays there as reference until v3 is merged).
 
-**Status: draft, revision 3 (2026-12-05).**
+**Status: built (2026-12-06).** Deck, notebooks, exercises, figures and animations done and committed on `main`; pending only the tablet check of the PDF (§8.1) and how to collect the exit question (§8.5). Earlier revisions:
 - Rev. 2: S01 opens with one neuron (weights and bias), goes to a layer (w·x → W x, each row of W is a neuron), then cost, loop and gradients. Perceptron dropped.
 - Rev. 3: a 4-hour session needs more than 40 slides. **~2 h lecture + ~2 h practice, 70 slides, 6 worked notebooks + 3 exercise notebooks** (solutions public). Density rules unchanged: one idea per slide, ≤ 25 words, ≤ 8 equations.
 - Rev. 4: notebooks follow the v1 notebooks (same numbered skeleton, short cells, models built step by step, ≤ ~250 lines) and the exercises follow v1's format: **2–3 tiny exercises per part**, each changing one thing in a worked notebook. Perceptron stays out (instructor's decision).
@@ -222,7 +222,7 @@ L is the cost (the average); the loss of one example is the word *loss*, never L
 
 ### Format (from the v1 notebooks)
 
-Every notebook uses the v1 skeleton, in Spanish: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Sections a notebook does not need are skipped, numbering kept (1.1 and 1.2 have no training, so they stop at 4 and 8). Short cells that show every intermediate result; the model class re-declared cell by cell as it grows; the slide's figure embedded where the code implements it; comments that name the slide (`# P2-10: w ← w − η ∂L/∂w`). ≤ ~250 lines, CPU in < 2 min. Colab / Kaggle / Lightning badges.
+Every notebook uses the v1 skeleton, in Spanish: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Sections a notebook does not need are skipped, numbering kept (1.1 and 1.2 have no training, so they stop at 4 and 8). Short cells that show every intermediate result; the model class re-declared cell by cell as it grows; the slide's figure embedded where the code implements it; comments that name the slide (`# P2-10: w ← w − η ∂L/∂w`). ≤ ~250 lines, CPU in < 2 min. Colab and Kaggle badges (no Lightning Studio).
 
 Data in `sessions/01_learning/data/`, read by raw GitHub URL: `datos_juguete.tsv` (the v1 toy data, 2 features), `xor.csv` (v1), `billetes.txt` (v1 banknotes). The half moons come from `make_moons`, the breast cancer data from scikit-learn (no download).
 
@@ -299,5 +299,5 @@ Attribution line also in 1.1 and 1.2 (structure and toy data come from Raschka's
 3. **Exercise datasets:** toy data, XOR and banknotes (v1 files, copied to `data/`), breast cancer (scikit-learn) — fine, or a dataset closer to the students' fields for 3.C?
 4. **License of the Raschka material:** the `dl-fundamentals` README states none; adapted notebooks carry an attribution line. Ask Lightning AI if the course will be published beyond the class?
 5. **Exit question** — one sentence, collected how (paper, form)?
-6. **P3-17 code** saves and loads only the `state_dict`; notebook 1.6 also saves the standardization (`preparacion.pt`). Add one line to the slide, or leave the slide simpler than the notebook?
-7. **R02** still reads the numpy stand-in `resultados_s01_minibatch.json`; notebook 1.4 now writes the real curves (per epoch) to `resultados_1_4.json`. Switch the slide when the figures are produced.
+6. ~~**P3-17 code**~~ — resolved 2026-12-06: the slide saves and applies the preparation as notebook 1.6 does.
+7. ~~**R02**~~ — resolved 2026-12-06: drawn from `resultados_1_4.json`.

@@ -2,7 +2,7 @@
 
 **¿Cómo aprende una red neuronal?** La sesión tiene tres partes. En cada una hay dos notebooks resueltos (unos 12 minutos cada uno) y tres ejercicios cortos (unos 5 minutos cada uno).
 
-Todos los notebooks siguen el mismo esqueleto: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Cada notebook cambia **una sola cosa** respecto al anterior. Corre las celdas en orden y mira cada resultado antes de seguir. Todos corren en CPU en menos de un minuto (Colab, Kaggle, Lightning o tu computador). Los datos se leen directamente desde este repositorio, así que no hay que descargar nada.
+Todos los notebooks siguen el mismo esqueleto: *1) Librerías · 2) Cargar los datos · 3) Visualizar los datos · 4) Implementar el modelo · 5) DataLoader · 6) Ciclo de entrenamiento · 7) Evaluar · 8) Opcional: frontera de decisión*. Cada notebook cambia **una sola cosa** respecto al anterior. Corre las celdas en orden y mira cada resultado antes de seguir. Todos corren en CPU en menos de un minuto (Colab, Kaggle o tu computador). Los datos se leen directamente desde este repositorio, así que no hay que descargar nada.
 
 | Parte | Notebook | Lo nuevo |
 |---|---|---|

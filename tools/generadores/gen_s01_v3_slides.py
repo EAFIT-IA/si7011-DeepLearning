@@ -13,7 +13,6 @@ from pathlib import Path
 
 REPO = "EAFIT-IA/si7011-DeepLearning"
 NB = "sessions/01_learning/notebooks"
-LIGHTNING = "https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code"
 out = []
 
 
@@ -118,8 +117,7 @@ def video(mp4, poster, cap, note=None):
 def badges(path):
     blob = f"https://github.com/{REPO}/blob/main/{path}"
     return (f"[[Colab](https://colab.research.google.com/github/{REPO}/blob/main/{path}) "
-            f"[Kaggle](https://kaggle.com/kernels/welcome?src={blob}) "
-            f"[Lightning]({LIGHTNING})]{{.abrir}}")
+            f"[Kaggle](https://kaggle.com/kernels/welcome?src={blob})]{{.abrir}}")
 
 
 def practice(num, title_es, time, mirar, file, thumb):
@@ -692,25 +690,28 @@ add("## From training to prediction\n\n" + fig("s01_f46_pipeline.svg",
 
 add("## Saving and loading a model\n\n" + code_panel('''
 torch.save(modelo.state_dict(), "mlp.pt")
+torch.save({"media": media, "desv": desv},
+           "preparacion.pt")
 
-nuevo = nn.Sequential(nn.Linear(2, 8), nn.ReLU(),
-                      nn.Linear(8, 1))
+nuevo = MLP(num_entradas=2, num_ocultas=8)
 nuevo.load_state_dict(torch.load("mlp.pt"))
 nuevo.eval()
 
+x = (np.array([0.5, -0.2]) - media) / desv  # prepare
+x = torch.tensor(x, dtype=torch.float32)
 with torch.no_grad():
-    x = torch.tensor([[0.5, -0.2]])
-    p = torch.sigmoid(nuevo(x))   # P(class 1)
+    p = torch.sigmoid(nuevo(x))       # P(class 1)
 ''', '''
 [1 · save]{.rotulo}
-only the parameters: one tensor per W and b
+the parameters (W, b) and the preparation (mean, std of training)
 
 [2 · define again]{.rotulo}
 the same architecture, in code
 
-[3 · load and predict]{.rotulo}
-same outputs as the trained model
-''', "The file stores only the parameters; the architecture is defined again in code before loading them.", "P3-17."))
+[3 · prepare, load, predict]{.rotulo}
+a raw input goes through the same preparation; same outputs as the trained model
+''', "Two files: the parameters and the data preparation. The architecture is defined again in code before loading.",
+    "P3-17. As notebook 1.6: mlp.pt holds the state_dict, preparacion.pt the training mean and std; predecir() applies the preparation to raw inputs. Forgetting it is the classic deployment bug (exercise 3.C asks about it)."))
 
 add("## Guided practice 1.6 · From training to prediction {.practica}\n\n" + practice(
     "1.6", "Del entrenamiento a la predicción", 12,

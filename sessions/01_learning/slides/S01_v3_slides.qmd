@@ -281,7 +281,7 @@ P1-11, prediction 1. z_P = 2, z_Q = −1, z_R = 0.5 → P and R. Do not reveal.
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_1_neurona.ipynb)]{.abrir}
 
 ![](../figures/s01_f22e_numbers.svg)
 :::
@@ -438,7 +438,7 @@ P1-18, prediction 2. Typical answers: 7 (3 + 4), 12 (only the weights). Do not r
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_2_capa.ipynb)]{.abrir}
 
 ![](../figures/s01_f30e_all.svg)
 :::
@@ -764,7 +764,7 @@ P2-13. Here the classifier gives w.grad = −1. For the quadratic in P2-09, the 
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_3_autograd.ipynb)]{.abrir}
 
 ![](../figures/s01_f20c_step.svg)
 :::
@@ -947,7 +947,7 @@ P2-21. Overfitting and curves are S02; here only the split and the validation ac
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_4_regresion_logistica.ipynb)]{.abrir}
 
 ![](../figures/s01_f28_training_loop.svg)
 :::
@@ -1302,7 +1302,7 @@ P3-13b. The Lego view: any block that knows its forward and backward can be stac
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_5_mlp.ipynb)]{.abrir}
 
 ![](../figures/s01_f45_mlp_shapes.svg)
 :::
@@ -1351,34 +1351,36 @@ P3-16.
 ::: {}
 ```python
 torch.save(modelo.state_dict(), "mlp.pt")
+torch.save({"media": media, "desv": desv},
+           "preparacion.pt")
 
-nuevo = nn.Sequential(nn.Linear(2, 8), nn.ReLU(),
-                      nn.Linear(8, 1))
+nuevo = MLP(num_entradas=2, num_ocultas=8)
 nuevo.load_state_dict(torch.load("mlp.pt"))
 nuevo.eval()
 
+x = (np.array([0.5, -0.2]) - media) / desv  # prepare
+x = torch.tensor(x, dtype=torch.float32)
 with torch.no_grad():
-    x = torch.tensor([[0.5, -0.2]])
-    p = torch.sigmoid(nuevo(x))   # P(class 1)
+    p = torch.sigmoid(nuevo(x))       # P(class 1)
 ```
 :::
 
 ::: {.panel}
 [1 · save]{.rotulo}
-only the parameters: one tensor per W and b
+the parameters (W, b) and the preparation (mean, std of training)
 
 [2 · define again]{.rotulo}
 the same architecture, in code
 
-[3 · load and predict]{.rotulo}
-same outputs as the trained model
+[3 · prepare, load, predict]{.rotulo}
+a raw input goes through the same preparation; same outputs as the trained model
 :::
 ::::
 
-[The file stores only the parameters; the architecture is defined again in code before loading them.]{.pie}
+[Two files: the parameters and the data preparation. The architecture is defined again in code before loading.]{.pie}
 
 ::: notes
-P3-17.
+P3-17. As notebook 1.6: mlp.pt holds the state_dict, preparacion.pt the training mean and std; predecir() applies the preparation to raw inputs. Forgetting it is the classic deployment bug (exercise 3.C asks about it).
 :::
 
 ## Guided practice 1.6 · From training to prediction {.practica}
@@ -1390,7 +1392,7 @@ P3-17.
 
 [12 min]{.tiempo-grande}
 
-[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb) [Lightning](https://lightning.ai/jdmartinev-org/vision-model/studios/si7011-sesion01/code)]{.abrir}
+[[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/01_learning/notebooks/sesion_01_6_prediccion.ipynb)]{.abrir}
 
 ![](../figures/s01_f46_pipeline.svg)
 :::
