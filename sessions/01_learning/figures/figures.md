@@ -72,26 +72,46 @@ In slide order. *Decision* follows style_guide §4b: **reuse** (as is), **adapt*
 
 Content fill: each SVG rendered at 1056 × 528 in Chrome; the bounding box of non-white pixels as a share of the canvas. Text size: SVG font sizes (or the script's `fontsize` for path-text SVGs) times the scale of the layout frame the deck puts the figure in. Thresholds: fill ≥ ~0.6 for a diagram, text ≥ 14 px at slide size. Build steps that are partial on purpose (F22a, F32a) are exempt.
 
-### Done (no change needed)
+### v3 inventory by production method
 
-| ID | Slides | Figure | Files |
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 16 scripted figures and 2 from notebook results** (plus R02, a pilot). Pending scripted figures are shown meanwhile by their current asset; R03 and R04 are dashed placeholders. Details of each pending entry: the queue above.
+
+| ID | Slide | Figure | Status |
 |---|---|---|---|
-| F20 | P2-09 | derivative as local slope (build) | `s01_f20{a,b,c}_*.svg` · `make_s01_f20_slope_build.py` |
-| F22 | P1-06, P1-07 | the artificial neuron (build + numbers); **the** neuron of the course | `s01_f22{a–e}_*.svg` · `make_s01_f22_neuron_build.py` |
-| F27 | P2-08 | cost vs one weight and vs (w, b) | `s01_f27_loss_landscape.svg` |
-| F29 | P3-04 | ReLU, sigmoid, tanh | `s01_f29_activations.svg` |
-| F30 a–d | P1-13 | neurons → rows of W (build); **the** layer of the course | `s01_f30{a–d}_*.svg` · `make_s01_f30_layer_rows.py` |
-| F32 | P1-02 | learning from examples (build) | `s01_f32{a,b}_*.svg` |
-| F33 | P1-03 | supervised-learning terminology | `s01_f33_terminology.svg` |
-| F34 | P1-04 | data as tensors | `s01_f34_tensors.svg` |
-| F35 | P1-05 | historical timeline | `s01_f35_timeline.svg` |
-| F37 | P1-10 | the decision boundary (line, plane) | `s01_f37_decision_boundary.svg` |
-| F38 | P1-15 | dimensions of a layer | `s01_f38_layer_dimensions.svg` |
-| F40 | P2-03 | logistic regression (F22 with σ) | `s01_f40_logistic_regression.svg` |
-| F41 | P2-04 | accuracy vs one weight (staircase) | `s01_f41_accuracy_staircase.svg` |
-| F44 | P3-02 | the XOR problem | `s01_f44_xor.svg` |
+| F32 | P1-02 | learning from examples (build) | done |
+| F33 | P1-03 | supervised-learning terminology | done |
+| F34 | P1-04 | data as tensors | done |
+| F35 | P1-05 | historical timeline | done |
+| F22 | P1-06 | the artificial neuron (build + numbers) | done |
+| F36 | P1-08 | the dot product; meanwhile the current SVG | pending (queue #2) |
+| F23 | P1-09 | weights and bias, two panels; meanwhile the current SVGs | pending (queue #16) |
+| F37 | P1-10 | the decision boundary | done |
+| F30 | P1-13 | neurons → rows of W (build a–d) | done |
+| F30e | P1-14 | the layer and W, panel frame; meanwhile s01_f30e_all.svg | pending (queue #1) |
+| F38 | P1-15 | dimensions of a layer | done |
+| F39 | P1-16 | processing a batch, full and strip; meanwhile the current SVG | pending (queue #3) |
+| F26 | P2-02 | identity → step → sigmoid, panel frame; meanwhile the current SVGs | pending (queue #4) |
+| F40 | P2-03 | logistic regression | done |
+| F41 | P2-04 | accuracy staircase | done |
+| F05B | P2-05 | BCE curves, panel frame; meanwhile the v2 SVG | pending (queue #5) |
+| F27 | P2-08 | cost vs parameters | done |
+| F20 | P2-09 | slope build; panel outputs for P2-10, P2-11 meanwhile the full ones | pending (queue #6) |
+| F31 | P2-16 | W next to its gradient (build); meanwhile the current SVGs | pending (queue #7) |
+| F42 | P2-12 | computational graph, full and strip; meanwhile the current SVGs | pending (queue #8) |
+| R02 | P2-18 | full batch vs mini-batch, from resultados_1_4.json | pilot (numpy stand-in still drawn) |
+| F28 | P2-20 | training loop strip; meanwhile the current SVG | pending (queue #9) |
+| F43 | P2-21 | training / validation split; meanwhile the current SVG | pending (queue #10) |
+| R03 | P2-23 | logistic boundary on the moons, from resultados_1_4.json | pending (queue #18) |
+| F29 | P3-04 | ReLU, sigmoid, tanh | done |
+| F12A | P3-05 | two ReLU components; meanwhile the v2 PNG | pending (queue #11) |
+| F30φ | P3-07 | hidden layer, panel frame; meanwhile the current SVG | pending (queue #12) |
+| F44 | P3-02 | the XOR problem | done |
+| F45 | P3-08 | MLP 2 → 8 → 1 with shapes; meanwhile the current SVG | pending (queue #13) |
+| R04 | P3-15 | boundaries for 1, 2, 8 units, from resultados_1_5.json | pending (queue #19) |
+| F46 | P3-16 | from training to prediction; meanwhile the current SVG | pending (queue #14) |
+| F01 | C-01 | the learning loop; meanwhile the v2 SVG | pending (queue #15) |
 
-Each has its `make_s01_fYY_*.py` next to it.
+Each figure has its `make_s01_fYY_*.py` next to it (F01, F05B and F12A get theirs in this queue).
 
 ### Manim
 
