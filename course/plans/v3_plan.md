@@ -1,0 +1,188 @@
+# SI7011 — Version 3 of the course
+
+## Course redesign plan (draft)
+
+> **Take the 2026-1 course students liked (v1, `jdmartinev/SI7011-DeepLearning`), keep the parts of the 2026-2 course (v2, this repo) that are worth it, and cut the rest.**
+
+Instructor planning document, same role as `S04_plan.md`–`S06_plan.md`, at course level. Nothing is built from it yet. Branch: `v3-plan`.
+
+**Status: draft.** Decisions below are proposals; open questions are at the end.
+
+---
+
+## 1. What went wrong in v2, in numbers
+
+| | v1 (2026-1) | v2 (2026-2) | v3 target |
+|---|---|---|---|
+| Slides per session | long PDFs, but mostly incremental builds of one figure; almost no derivations | 70–84 Marp slides, 5 parts | **≤ 40 slides, 3 parts** |
+| Display equations per deck | a handful | S01: 42 · S02: 51 · S03: 22 · S04–S06: 12–16 | **≤ 8**, only the ones students use in a notebook |
+| Notebooks per session | many, but short (~100–200 lines, 8–15 code cells), one change each | 5 worked + 1 integrating, 30–54 cells, 230–360 lines each | **4 short worked notebooks** + an integrating exercise only where it is graded |
+| Tooling | PyTorch (+ Lightning) | PyTorch + MLflow + Optuna + HF + TRL | PyTorch; MLflow only inside graded integrators; HF/TRL only in S06; **no Optuna** |
+
+The three things you flagged as the problem: **math/notation density, too many ideas per session, notebook load.** Every rule in section 2 attacks one of them.
+
+What v2 got right and stays: the guiding question per session, prediction-before-experiment slides, reusing the same datasets across sessions (EuroSAT, Bike Sharing, IMDB) so results have a reference, the animations, the evaluation events, and three topics — **Vision Transformers, self-supervised / representation learning, foundation models.**
+
+---
+
+## 2. Design rules for v3
+
+1. **One idea per slide, intuition first.** A formula appears only after the picture, and only if a notebook uses it. Derivations (variance-preserving init, InfoNCE as cross-entropy, √d_k, BPTT products, scaling laws) move to a short *"Para profundizar"* appendix at the end of each deck, not presented in class.
+2. **Three parts per session**, each ending in a practice block or a prediction-before-experiment slide. Max three predictions per session.
+3. **Minimal notation.** Keep x, ŷ, θ, L, η, φ (activation), σ (sigmoid only). Drop J(θ), J_B, L_i, δ as slide notation; say it in words ("the loss of the batch", "the signal that flows back").
+4. **Notebook chains in v1 style.** Each notebook ≤ 15 code cells, ≤ ~150 lines, runs in < 10 min on a Colab T4, and adds **one** change to the previous one. Worked (solved) examples with code comments that point to the slide; a short *Tu turno* at the end.
+5. **Integrating exercises only where graded** (S02, S03, S06 — the Part B of each event). S01, S04 and S05 end with a *Tu turno* instead.
+6. **Every topic must be used later or graded.** If a slide does not feed a notebook, an exam question or a later session, it goes.
+
+---
+
+## 3. Course map
+
+| Session | Guiding question | Spine comes from | Brought in from v2 | Cut from v2 |
+|---|---|---|---|---|
+| **S01 · Learning** | How does a neural network learn? | v1 L1 (perceptron → logistic regression → PyTorch) | gradient-descent and ReLU-building-block animations, decision-boundary figures | dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
+| **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator | signal propagation, Xavier/He derivations, RMSProp, BN train/inference details, residuals (→ S03), Optuna |
+| **S03 · Vision** | How does image structure shape the network? | v1 L3-04 (CNN, augmentation, ResNet, transfer) | **ViT** (patches → tokens → pretrained ViT), EuroSAT integrator | equivariance formalism, 1×1 conv, params-vs-compute, ViT from scratch, no-position ablation |
+| **S04 · Learning without labels** | Can a network learn useful features with no labels? | v2 S04, trimmed (v1 only had SimCLR) | **autoencoders, denoising, SimCLR, k-NN / linear probe / few labels** | linear AE = PCA, pretext-task zoo, MAE part (one bridge slide only), InfoNCE derivation, temperature, collapse, negatives/batch size, S04 integrator |
+| **S05 · Sequences** | How does a network remember the past? | v1 L5 (windows, RNN, LSTM, Bike Sharing) | leakage/temporal split, baseline, text as sequence (tokens, embeddings) | BPTT math, truncated BPTT, recurrent regularization, seq2seq + Bahdanau attention (its intuition opens S06), S05 integrator |
+| **S06 · Transformers & foundation models** | What if we keep only attention, and pretrain at scale? | v1 L6 (Transformer figures, DistilBERT/LoRA notebooks) | **foundation models: CLIP zero-shot on EuroSAT, Chronos on Bike Sharing, SFT with LoRA**, loss-on-the-answer figures | √d_k, attention cost, parameter counting, pre/post-norm, scaling/compute-optimal, sampling, Transformer-from-scratch notebook |
+
+---
+
+## 4. Session by session
+
+Notebook sources: **v1** = `jdmartinev/SI7011-DeepLearning`, **v2** = this repo. "Adapt" means rewrite to the rules in section 2.
+
+### S01 · Learning
+
+| Part | Content |
+|---|---|
+| 1 · A first classifier | what learning from data is; the perceptron and its update rule (v1 1_1) |
+| 2 · Learning by gradient descent | logistic regression as one neuron, BCE, gradient descent, learning rate, mini-batches; the PyTorch loop (v1 1_2–1_3 + v2 GD animations) |
+| 3 · Going nonlinear | why stacking linear layers is not enough, ReLU, hidden layers and decision boundaries, backprop as *one* animated slide, autograd does it for us |
+
+| Notebook | Source |
+|---|---|
+| 1.1 Perceptron a mano | v1 `perceptron.ipynb` (adapt) |
+| 1.2 Autograd y tensores | v1 `automatic-differentiation.ipynb` + `what-is-pytorch.ipynb` (merge, adapt) |
+| 1.3 Regresión logística en PyTorch | v1 `logreg-part.ipynb` / `1_3-LogisticRegression-HalfMoon` (adapt) |
+| 1.4 MLP: XOR y media luna | v1 L2 `mlp-pytorch-xor.ipynb` (adapt); *Tu turno*: v2 multiclass tabular exercise, cut to ~10 cells |
+
+### S02 · Training well
+
+| Part | Content |
+|---|---|
+| 1 · Many classes | softmax + cross-entropy, Fashion-MNIST, `Dataset`/`DataLoader` (v1 2_1) |
+| 2 · Overfitting and regularization | reading train/val curves, dropout, weight decay, early stopping + checkpoint of the best model, augmentation as an idea (v1 2_2 + v2 curve figures) |
+| 3 · A training recipe | learning rate and schedulers, momentum → Adam/AdamW (intuition only), BatchNorm in one slide, sanity checks (overfit one batch), reproducibility (v1 2_2–2_3 + v2 diagnostics map) |
+
+| Notebook | Source |
+|---|---|
+| 2.1 MLP en Fashion-MNIST con DataLoaders | v1 `mlp-pytorch-mnist` + `dataloaders-*` (adapt to Fashion-MNIST) |
+| 2.2 Sobreajuste y regularización | v2 2.3, cut to dropout / weight decay / early stopping |
+| 2.3 Tasa de aprendizaje, schedulers y Adam | v2 2.2 cut to these three; v1 `part5-*` scheduler notebooks as reference (Lightning → PyTorch) |
+| 2.4 Depurar y reproducir | v1 `4_debugging` + `3_reproducibility` (port from Lightning) |
+| **Integrador** (Evento 1, Parte B) | v2 2.6 Covertype + MLflow, fewer TODOs (3 instead of 4) |
+
+### S03 · Vision
+
+| Part | Content |
+|---|---|
+| 1 · Convolution | image as tensor, why flattening fails, kernel as pattern detector, channels, padding/stride, pooling, receptive field (v1 CNN deck visuals + v2 kernel figures) |
+| 2 · CNNs that work | anatomy of a CNN, residual block (intuition: a shortcut for the signal), augmentation, **transfer learning**: linear probe vs fine-tuning (v1 + v2) |
+| 3 · From patches to attention | image as a sequence of patches, self-attention in one slide, position must be added, ViT, inductive bias vs data (v2 Part 5) |
+
+| Notebook | Source |
+|---|---|
+| 3.1 MLP frente a CNN en CIFAR-10 | v1 `part-1-mlp` + `part-2-cnn` (merge) |
+| 3.2 ResNet y data augmentation | v1 `part-4/5-resnet` + `2_data_aug` baseline vs augmented |
+| 3.3 Transfer learning | v1 `3_transfer` last-layer → fine-tune all → two stages, as one chain |
+| 3.4 ViT preentrenado | v2 3.5, keep sections 1 (patches), 5 (pretrained ViT), 6 (`[CLS]` attention); drop ViT from scratch |
+| **Integrador** (Evento 2, Parte B) | v2 3.6 EuroSAT, 3 TODOs |
+
+### S04 · Learning without labels
+
+| Part | Content |
+|---|---|
+| 1 · Representations and autoencoders | a representation as new coordinates, encoder–bottleneck–decoder, latent space, denoising |
+| 2 · Self-supervised learning | labels from the data itself; contrastive learning with SimCLR (two views, pull/push), masked prediction in one bridge slide → BERT/MAE in S06 |
+| 3 · Is the representation any good? | k-NN, linear probe, few labels, t-SNE look |
+
+| Notebook | Source |
+|---|---|
+| 4.1 Autoencoder en Fashion-MNIST | v2 4.1, keep sections 1, 4, 5 |
+| 4.2 Denoising autoencoder | v2 4.2, keep section 2 |
+| 4.3 SimCLR | v2 4.4 (with the pre-trained checkpoint) / v1 `part-4-SimCLR` |
+| 4.4 Evaluar representaciones | v2 4.5, keep sections 1, 3, 4; *Tu turno*: SimCLR vs ImageNet features on EuroSAT with 10 labels/class (the idea of the v2 integrator, as one short task) |
+
+### S05 · Sequences
+
+| Part | Content |
+|---|---|
+| 1 · Sequences as data | order matters, windows, temporal split and leakage, common-sense baseline (v2 Part 1) |
+| 2 · Recurrent networks | the recurrent cell unrolled, vanishing gradients in one slide + clipping, LSTM and GRU with v1 RNN figures and v2 animations |
+| 3 · Text as a sequence | tokens, vocabulary, embeddings, padding; LSTM classifier; the single-vector bottleneck as a teaser for S06 |
+
+| Notebook | Source |
+|---|---|
+| 5.1 Ventanas y línea base | v2 5.1 (Jena) or v1 `rnns/part-1..3` |
+| 5.2 RNN → LSTM → GRU | v1 `part-4/5/6` (three near-identical 318-line copies) collapsed into one chain |
+| 5.3 Bike Sharing con LSTM | v1 `excercise/` (adapt); the dataset S06 comes back to |
+| 5.4 Texto: embeddings y LSTM en IMDB | v2 5.4, keep sections 1, 3, 5, 8 |
+
+### S06 · Transformers and foundation models
+
+| Part | Content |
+|---|---|
+| 1 · Attention and the Transformer | from "look back" to self-attention, Q/K/V, multi-head, causal mask, positions, the block as one figure, encoder (BERT) vs decoder (GPT) — **v1 Clase06b figures + v2 F-figures** |
+| 2 · Pretraining and foundation models | subword tokens, next-token and masked prediction, what a foundation model is, zero-shot as a claim to check, beyond text (CLIP, Chronos) |
+| 3 · Using a pretrained model | frozen features, fine-tuning, LoRA, from a language model to an assistant, loss only on the answer |
+
+| Notebook | Source |
+|---|---|
+| 6.1 Autoatención en pocas líneas | v2 6.1, keep sections 1, 2, 4, 5 |
+| 6.2 Modelos fundacionales sin entrenar | v2 6.4: CLIP zero-shot on EuroSAT, Chronos on Bike Sharing |
+| 6.3 Congelar, ajustar o LoRA | v2 6.5 / v1 `Lecture06/rnns` part 2–5 (IMDB DistilBERT) |
+| 6.4 Ajuste supervisado con TRL | v2 6.3 (Dolly-15k español) |
+| **Integrador** (Evento 3, Parte B) | v2 6.6, 3 TODOs |
+
+---
+
+## 5. Notebook count
+
+| | v2 | v3 |
+|---|---:|---:|
+| Worked notebooks | 30 | 24 |
+| Integrating exercises | 6 | 3 |
+| Typical size | 30–50 cells | ≤ 15 code cells |
+
+---
+
+## 6. Evaluation
+
+Structure unchanged (Part A short questions in class, Part B integrator in pairs, one repo per pair). What changes:
+
+- **Event 1 (S01–S02):** questions rewritten to the trimmed content (no initialization variance, no ln C initial loss); still 6 questions, 30 min.
+- **Event 2 (S03–S04):** add 1–2 questions on autoencoders / SimCLR / linear probe, since S04 is now in scope; Part B stays EuroSAT.
+- **Event 3 (S05–S06):** drop questions on seq2seq, Transformer parameters and attention cost; 6 questions instead of 8, 30 min.
+- Evaluator-agent packages (rubric, xlsx, instructions) updated per event after its sessions are rebuilt; rubrics stay private.
+
+---
+
+## 7. Build order
+
+1. Approve this plan (or edit it).
+2. Course-level files: `course_structure.md`, root `README.md`, `evaluation_strategy.md`.
+3. Per session, in order S01 → S06: slide deck cut to ≤ 40 + *Para profundizar* appendix, then notebook chain, then the event that closes the pair.
+4. Old v2 material stays in git history; nothing is deleted from `main` until the v3 branch is merged.
+
+Rough effort: S01–S02 and S05 are mostly **adaptation of v1** (port Lightning parts to PyTorch, rewrite to the notebook rules). S03, S04, S06 are mostly **cutting v2** — less new writing, more deletion.
+
+---
+
+## 8. Open questions
+
+1. **Slide language.** v1 decks were in Spanish; v2 are in English. Keep English, or go back to Spanish to lower the load?
+2. **Old v1 PDF decks.** Reuse them as they are for S01–S02 (fast, proven) or rebuild in Marp in the v2 visual style (consistent, slower)?
+3. **Deployment.** v1 had a FastAPI/inference notebook in L03-04 and L06; v2 left it out. Keep out, or add one optional notebook in S06?
+4. **Integrative project (35 %).** Keep as in `evaluation_strategy.md`, or simplify its checkpoints in line with the lighter course?
