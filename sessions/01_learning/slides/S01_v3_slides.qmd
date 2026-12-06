@@ -596,7 +596,7 @@ P2-04. Motivates a smooth loss.
 
 :::: {.figpanel}
 ::: {.fig}
-![](../figures/s01_f05b_binary_cross_entropy_curves.svg)
+![](../figures/s01_f05b_bce.svg)
 :::
 
 ::: {.panel}

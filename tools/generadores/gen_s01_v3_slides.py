@@ -417,7 +417,7 @@ add("## Accuracy as a training criterion\n\n" + fig("s01_f41_accuracy_staircase.
     "Accuracy changes in jumps: its slope is zero almost everywhere, so it gives no direction to move the weights.",
     "P2-04. Motivates a smooth loss."))
 
-add("## Binary cross-entropy\n\n" + figpanel("s01_f05b_binary_cross_entropy_curves.svg",
+add("## Binary cross-entropy\n\n" + figpanel("s01_f05b_bce.svg",
     eqp(r"\begin{aligned}\text{loss} = -\big[\,&y\log\hat y \\ +\,&(1-y)\log(1-\hat y)\,\big]\end{aligned}", "equation 5") + '''
 - y = 1: loss = −log ŷ
 - y = 0: loss = −log(1 − ŷ)
