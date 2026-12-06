@@ -119,11 +119,7 @@ P1-04. Notebook 1.1 starts by printing X.shape and np.bincount(y), as in the v1 
 
 ## Historical note: from the perceptron to deep learning
 
-::: {.pendiente}
-**Figure S01-F35 · pending**
-
-Timeline: perceptron (Rosenblatt, 1958) · limits of single-layer networks, XOR (Minsky & Papert, 1969) · backpropagation (Rumelhart, Hinton & Williams, 1986) · AlexNet (2012) · the Transformer (2017).
-:::
+![](../figures/s01_f35_timeline.svg){height="480" fig-align="center"}
 
 [The artificial neuron of today is the direct descendant of the perceptron.]{.pie}
 

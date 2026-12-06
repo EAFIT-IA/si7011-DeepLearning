@@ -181,9 +181,7 @@ add("## Data as tensors\n\n" + fig("s01_f34_tensors.svg", 480,
     "A dataset of n examples with d features is a matrix X of shape (n, d).",
     "P1-04. Notebook 1.1 starts by printing X.shape and np.bincount(y), as in the v1 notebooks."))
 
-add("## Historical note: from the perceptron to deep learning\n\n" + pending("F35",
-    "Timeline: perceptron (Rosenblatt, 1958) · limits of single-layer networks, XOR (Minsky & Papert, 1969) · "
-    "backpropagation (Rumelhart, Hinton & Williams, 1986) · AlexNet (2012) · the Transformer (2017).",
+add("## Historical note: from the perceptron to deep learning\n\n" + fig("s01_f35_timeline.svg", 480,
     "The artificial neuron of today is the direct descendant of the perceptron.",
     "P1-05. One minute. The XOR point comes back in Part 3 (P3-02); the Transformer in S06."))
 
