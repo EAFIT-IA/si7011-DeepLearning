@@ -214,8 +214,7 @@ add("## Weights and bias\n\n" + build(["s01_f23a_line.svg", "s01_f23b_weights_tu
     "The weights rotate the decision boundary z = 0; the bias translates it.",
     "P1-09. (1) w = (1, 1), b = 0. (2) Change only w: the line turns; w always points to the positive side. (3) Change only b: the line moves without turning."))
 
-add("## The decision boundary\n\n" + pending("F37",
-    "Left: the toy data with a hand-chosen line z = 0 and the two sides. Right: with three inputs, z = 0 is a plane.",
+add("## The decision boundary\n\n" + fig("s01_f37_decision_boundary.svg", 480,
     "The points where z = 0 form a line in 2-D, a plane in 3-D and a hyperplane in d dimensions.",
     "P1-10. A single neuron can only separate classes with a flat boundary — the limitation Part 3 removes."))
 

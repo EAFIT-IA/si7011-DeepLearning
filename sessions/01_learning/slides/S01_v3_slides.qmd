@@ -187,11 +187,7 @@ P1-09. (1) w = (1, 1), b = 0. (2) Change only w: the line turns; w always points
 
 ## The decision boundary
 
-::: {.pendiente}
-**Figure S01-F37 · pending**
-
-Left: the toy data with a hand-chosen line z = 0 and the two sides. Right: with three inputs, z = 0 is a plane.
-:::
+![](../figures/s01_f37_decision_boundary.svg){height="480" fig-align="center"}
 
 [The points where z = 0 form a line in 2-D, a plane in 3-D and a hyperplane in d dimensions.]{.pie}
 
