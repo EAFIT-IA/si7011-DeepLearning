@@ -383,10 +383,12 @@ P2-01.
 
 ## The sigmoid function
 
-::: {.pendiente}
-**Figure S01-F26 · pending**
+::: {.r-stack}
+![](../figures/s01_f26a_identity.svg){height="410"}
 
-Build on the same axes: identity f(z) = z → step (1 if z > 0) → sigmoid; mark σ(0) = 0.5 and the range (0, 1).
+![](../figures/s01_f26b_step.svg){.fragment height="410"}
+
+![](../figures/s01_f26c_sigmoid.svg){.fragment height="410"}
 :::
 
 ::: notes

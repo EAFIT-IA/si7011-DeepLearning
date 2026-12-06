@@ -297,8 +297,7 @@ add("## Exercises 1.A–1.C\n\n" + exercises([
 add(divider(2, "Learning by gradient descent", "a layer computes z = W x + b for any W and b.",
             "how to find good ones — a cost, its slope, and the loop that repeats.", "P2-01."))
 
-add("## The sigmoid function\n\n" + pending("F26",
-    "Build on the same axes: identity f(z) = z → step (1 if z > 0) → sigmoid; mark σ(0) = 0.5 and the range (0, 1).",
+add("## The sigmoid function\n\n" + build(["s01_f26a_identity.svg", "s01_f26b_step.svg", "s01_f26c_sigmoid.svg"], 410,
     note="P2-02, equation 4. The v1 sequence: three activations side by side, then the sigmoid alone.") + "\n" +
     eq(r"\sigma(z) = \frac{1}{1 + e^{-z}}"))
 
