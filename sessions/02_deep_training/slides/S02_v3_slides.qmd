@@ -87,15 +87,7 @@ P1-01.
 ## The Fashion-MNIST dataset
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F30 · pending** · `s02_f30_fashion_grid.svg`
-
-10 classes × 6 images of Fashion-MNIST with class names
-:::
-
-
+![](../figures/s02_f30_fashion_grid.svg)
 :::
 
 [70 000 grayscale images of 28 × 28 pixels, 10 classes. We use 10 000 for training, 2 000 for validation, 2 000 for test.]{.pie}
@@ -107,15 +99,7 @@ P1-02. Zalando's drop-in replacement for MNIST: harder (shirts vs T-shirts), sam
 ## Images as vectors
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F31 · pending** · `s02_f31_image_to_vector.svg`
-
-28 × 28 grid → a row of 784 numbers; a batch is (n, 784)
-:::
-
-
+![](../figures/s02_f31_image_to_vector.svg)
 :::
 
 [An MLP takes a vector: the 28 × 28 grid becomes 784 numbers, and a batch of n images is a matrix (n, 784).]{.pie}
@@ -128,15 +112,7 @@ P1-03. Flattening throws away which pixel is next to which; S03 (convolutions) g
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F32 · pending** · `s02_f32_ten_scores.svg`
-
-the S01 layer drawing with 10 outputs: x (784) → W (10 × 784) → z (10 logits)
-:::
-
-
+![](../figures/s02_f32_ten_scores.svg)
 :::
 
 ::: {.panel}
@@ -160,35 +136,11 @@ P1-04. Same object as S01 P1-13 (F30). The scores are called logits.
 
 :::: {.figpanel}
 ::: {.fig .r-stack}
+![](../figures/s02_f33a_logits.svg)
 
+![](../figures/s02_f33b_exp.svg){.fragment fragment-index=1}
 
-::: {.pendiente}
-**Figure S02-F33a · pending** · `s02_f33a_logits.svg`
-
-logits z as bars (some negative)
-:::
-
-
-
-
-
-::: {.pendiente .fragment fragment-index=1}
-**Figure S02-F33b · pending** · `s02_f33b_exp.svg`
-
-e^z: all bars positive
-:::
-
-
-
-
-
-::: {.pendiente .fragment fragment-index=2}
-**Figure S02-F33c · pending** · `s02_f33c_probs.svg`
-
-divided by their sum: bars add to 1
-:::
-
-
+![](../figures/s02_f33c_probs.svg){.fragment fragment-index=2}
 :::
 
 ::: {.panel}
@@ -278,28 +230,12 @@ P1-07, prediction 1. Answer B: e^(z+10) = e^10 · e^z, the factor cancels. Only 
 :::: {.dos}
 ::: {}
 [two classes, scores (z, 0)]{.etiqueta}
-
-
-::: {.pendiente}
-**Figure S02-F51a · pending** · `s02_f51a_two_scores.svg`
-
-two classes, scores (z, 0) → softmax
-:::
-
-
+![](../figures/s02_f51a_two_scores.svg)
 :::
 
 ::: {.fragment}
 [the probability of class 1 is σ(z)]{.etiqueta}
-
-
-::: {.pendiente}
-**Figure S02-F51b · pending** · `s02_f51b_sigmoid.svg`
-
-the same probability is σ(z)
-:::
-
-
+![](../figures/s02_f51b_sigmoid.svg)
 :::
 ::::
 
@@ -313,15 +249,7 @@ P1-08. Connects to S01 P2-02. No derivation: one line on the board if asked.
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F37 · pending** · `s02_f37_softmax_regression.svg`
-
-784 → 10 softmax regression with shapes and 7 850 parameters
-:::
-
-
+![](../figures/s02_f37_softmax_regression.svg)
 :::
 
 ::: {.panel}
@@ -343,15 +271,7 @@ P1-09. The parameter count as in S01 exercise 1.C.
 
 :::: {.figpanel}
 ::: {.fig}
-
-
-::: {.pendiente}
-**Figure S02-F34 · pending** · `s02_f34_cross_entropy.svg`
-
-−log p of the true class vs p, marks at p = 0.8 / 0.5 / 0.2
-:::
-
-
+![](../figures/s02_f34_cross_entropy.svg)
 :::
 
 ::: {.panel}
@@ -379,15 +299,7 @@ P1-10, equation 2. Same curve as the y = 1 branch of BCE in S01 (F05B). The cost
 ## Confidence and cross-entropy
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F35 · pending** · `s02_f35_confidence.svg`
-
-three probability vectors for true class 2: losses 0.22 / 0.69 / 1.61
-:::
-
-
+![](../figures/s02_f35_confidence.svg)
 :::
 
 [More probability on the true class means a lower loss; a confident wrong answer costs the most.]{.pie}
@@ -433,28 +345,12 @@ P1-12, prediction 2. Answer C: p ≈ 1/10 for every class → −log(1/10) = ln 
 :::: {.dos}
 ::: {}
 [the label as a class index]{.etiqueta}
-
-
-::: {.pendiente}
-**Figure S02-F52a · pending** · `s02_f52a_index.svg`
-
-label 3 as a class index
-:::
-
-
+![](../figures/s02_f52a_index.svg)
 :::
 
 ::: {.fragment}
 [the label as a one-hot vector]{.etiqueta}
-
-
-::: {.pendiente}
-**Figure S02-F52b · pending** · `s02_f52b_onehot.svg`
-
-label 3 as a one-hot vector; only the true class term survives
-:::
-
-
+![](../figures/s02_f52b_onehot.svg)
 :::
 ::::
 
@@ -476,15 +372,7 @@ loss = loss_fn(logits, y)    # y: (B,), long — class indices 0…9
 :::
 
 ::: {}
-
-
-::: {.pendiente}
-**Figure S02-F36 · pending** · `s02_f36_loss_inputs.svg`
-
-BCEWithLogitsLoss (one logit, float target) vs CrossEntropyLoss (B × 10 logits, long class index)
-:::
-
-
+![](../figures/s02_f36_loss_inputs.svg)
 :::
 ::::
 
@@ -530,15 +418,7 @@ P1-14. Same accuracy as in S01, with argmax instead of z > 0.
 
 [[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_1_regresion_softmax.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_1_regresion_softmax.ipynb)]{.abrir}
 
-
-
-::: {.pendiente}
-**Figure S02-F33c · pending** · `s02_f33c_probs.svg`
-
-divided by their sum: bars add to 1
-:::
-
-
+![](../figures/s02_f33c_probs.svg)
 :::
 
 ::: {.mirar}
@@ -606,15 +486,7 @@ P1-17. Notebook 2.2 builds it in three steps. The transform is where S03 adds da
 ## `Dataset` and `DataLoader`
 
 ::: {.lienzo}
-
-
-::: {.pendiente}
-**Figure S02-F38 · pending** · `s02_f38_dataset_loader.svg`
-
-index i → dataset[i] → transform → DataLoader stacks 64 → batch (64, 784)
-:::
-
-
+![](../figures/s02_f38_dataset_loader.svg)
 :::
 
 [The DataLoader asks the Dataset for examples, stacks them into batches and reshuffles every epoch.]{.pie}
@@ -634,15 +506,7 @@ P1-18. 10 000 / 64 → 157 iterations per epoch (the last batch is smaller).
 
 [[Colab](https://colab.research.google.com/github/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_2_dataset.ipynb) [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/EAFIT-IA/si7011-DeepLearning/blob/main/sessions/02_deep_training/notebooks/sesion_02_2_dataset.ipynb)]{.abrir}
 
-
-
-::: {.pendiente}
-**Figure S02-F38 · pending** · `s02_f38_dataset_loader.svg`
-
-index i → dataset[i] → transform → DataLoader stacks 64 → batch (64, 784)
-:::
-
-
+![](../figures/s02_f38_dataset_loader.svg)
 :::
 
 ::: {.mirar}
@@ -1067,15 +931,7 @@ nn.Sequential(
 :::
 
 ::: {}
-
-
-::: {.pendiente}
-**Figure S02-F37s · pending** · `s02_f37s_mlp_dropout_strip.svg`
-
-strip: Linear → ReLU → Dropout → Linear → ReLU → Dropout → Linear
-:::
-
-
+![](../figures/s02_f37s_mlp_dropout_strip.svg)
 :::
 ::::
 

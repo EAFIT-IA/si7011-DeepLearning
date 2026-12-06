@@ -20,26 +20,26 @@ Same frames as S01 (`sessions/01_learning/figures/figures.md`): full figure 11 �
 
 ### v3 inventory by production method
 
-Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 34 scripted figures and 0 from notebook results**. Pending figures are dashed placeholders in the deck.
+Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pending: 18 scripted figures and 0 from notebook results**. Pending figures are dashed placeholders in the deck.
 
 | ID | Slide | Figure | Status |
 |---|---|---|---|
-| F30 | P1-02 | Fashion-MNIST grid, 10 classes × 6 images (full) — new script; images from torchvision (data cached outside the repo) | pending |
-| F31 | P1-03 | image → vector of 784; a batch is (n, 784) (full) — new script | pending |
-| F32 | P1-04 | the S01 layer with 10 outputs (figure + panel) — adapt S01 F30 primitives | pending |
-| F33a | P1-05 | softmax build 1/3: logits as bars (figure + panel) — adapt v2 S01 F05C (first half) → script | pending |
-| F33b | P1-05 | softmax build 2/3: e^z — adapt v2 S01 F05C | pending |
-| F33c | P1-05 | softmax build 3/3: probabilities adding to 1 — adapt v2 S01 F05C | pending |
-| F51a | P1-08 | two classes, scores (z, 0) → softmax (two panels) — new script | pending |
-| F51b | P1-08 | the same probability is σ(z) (two panels) — new script | pending |
-| F37 | P1-09 | softmax regression 784 → 10, 7 850 parameters (figure + panel) — adapt S01 F45 primitives | pending |
-| F34 | P1-10 | cross-entropy −log p_y with three marks (figure + panel) — adapt v2 S01 F05C (second half) → script | pending |
-| F35 | P1-11 | confidence and cross-entropy, three probability vectors (full) — adapt v2 S01 F05D (multiclass half) | pending |
-| F52a | P1-12a | label as a class index (two panels) — new script | pending |
-| F52b | P1-12a | label as a one-hot vector (two panels) — new script | pending |
-| F36 | P1-13 | what BCEWithLogitsLoss and CrossEntropyLoss expect (strip) — adapt v2 S01 F05E (two rows) | pending |
+| F30 | P1-02 | Fashion-MNIST grid, 10 classes × 6 images (full) — new script; images from torchvision (data cached outside the repo) | done |
+| F31 | P1-03 | image → vector of 784; a batch is (n, 784) (full) — new script | done |
+| F32 | P1-04 | the S01 layer with 10 outputs (figure + panel) — adapt S01 F30 primitives | done |
+| F33a | P1-05 | softmax build 1/3: logits as bars (figure + panel) — adapt v2 S01 F05C (first half) → script | done |
+| F33b | P1-05 | softmax build 2/3: e^z — adapt v2 S01 F05C | done |
+| F33c | P1-05 | softmax build 3/3: probabilities adding to 1 — adapt v2 S01 F05C | done |
+| F51a | P1-08 | two classes, scores (z, 0) → softmax (two panels) — new script | done |
+| F51b | P1-08 | the same probability is σ(z) (two panels) — new script | done |
+| F37 | P1-09 | softmax regression 784 → 10, 7 850 parameters (figure + panel) — adapt S01 F45 primitives | done |
+| F34 | P1-10 | cross-entropy −log p_y with three marks (figure + panel) — adapt v2 S01 F05C (second half) → script | done |
+| F35 | P1-11 | confidence and cross-entropy, three probability vectors (full) — adapt v2 S01 F05D (multiclass half) | done |
+| F52a | P1-12a | label as a class index (two panels) — new script | done |
+| F52b | P1-12a | label as a one-hot vector (two panels) — new script | done |
+| F36 | P1-13 | what BCEWithLogitsLoss and CrossEntropyLoss expect (strip) — adapt v2 S01 F05E (two rows) | done |
 | R01 | P1-16 | confusion matrix, resultados_2_1.json (full) — from notebook 2.1 | done |
-| F38 | P1-18 | Dataset → DataLoader → batch (full) — new script (v1 2_1 composition) | pending |
+| F38 | P1-18 | Dataset → DataLoader → batch (full) — new script (v1 2_1 composition) | done |
 | F39 | P2-02 | train / validation / test (full) — adapt S01 F43 | pending |
 | R02 | P2-03 | learning curves, resultados_2_2.json (full) — from notebook 2.2 | done |
 | R02b | P2-04 | build 1/3: softmax regression, curves together (full) — from notebooks 2.2, 2.4, 2.3; redraws v2 F13 | done |
@@ -53,7 +53,7 @@ Status of every v3 figure, read by `tools/validadores/validate_figures.py`. **Pe
 | F41b | P2-14 | dropout build 2/4: step t+1 — adapt v2 F15 | pending |
 | F41c | P2-14 | dropout build 3/4: step t+2 — adapt v2 F15 | pending |
 | F41d | P2-14 | dropout build 4/4: inference, all units — adapt v2 F15 | pending |
-| F37s | P2-16 | MLP with dropout, layer strip (strip) — new script | pending |
+| F37s | P2-16 | MLP with dropout, layer strip (strip) — new script | done |
 | R04 | P2-19 | validation loss: none / dropout / weight decay (full) — from notebook 2.4 | done |
 | R05 | P3-02 | training loss for η = 0.001 / 0.03 / 1 (full) — from notebook 2.5 | done |
 | R05a | P3-02a | learning-rate search, log axis (full) — from notebook 2.5 | done |
