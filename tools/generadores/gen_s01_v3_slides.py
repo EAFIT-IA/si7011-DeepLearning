@@ -497,8 +497,7 @@ add("## The hidden layer\n\n" + '''![](../figures/s01_f30phi_hidden.svg){height=
     "\n[The linear layer of Part 1 followed by an activation φ on each output.]{.pie}\n" +
     notes("P3-07, equation 8. Each affine output passes through the same scalar activation."))
 
-add("## The multilayer perceptron\n\n" + pending("F45",
-    "2 → 8 → 1: input, hidden layer (W₁: 8 × 2, b₁: 8, ReLU), output (W₂: 1 × 8, b₂: 1, σ); parameter count 24 + 9 = 33.",
+add("## The multilayer perceptron\n\n" + fig("s01_f45_mlp_shapes.svg", 455,
     "A multilayer perceptron stacks layers with an activation between them.",
     "P3-08."))
 

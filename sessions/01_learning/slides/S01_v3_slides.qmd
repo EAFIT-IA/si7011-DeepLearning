@@ -852,11 +852,7 @@ P3-07, equation 8. Each affine output passes through the same scalar activation.
 
 ## The multilayer perceptron
 
-::: {.pendiente}
-**Figure S01-F45 · pending**
-
-2 → 8 → 1: input, hidden layer (W₁: 8 × 2, b₁: 8, ReLU), output (W₂: 1 × 8, b₂: 1, σ); parameter count 24 + 9 = 33.
-:::
+![](../figures/s01_f45_mlp_shapes.svg){height="455" fig-align="center"}
 
 [A multilayer perceptron stacks layers with an activation between them.]{.pie}
 
