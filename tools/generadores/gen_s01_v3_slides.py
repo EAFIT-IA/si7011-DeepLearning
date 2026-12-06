@@ -206,8 +206,7 @@ add("## Worked example: the score of a neuron\n\n" + fig("s01_f22e_numbers.svg",
     "With x = (2, 1, −1), w = (0.5, −1, 2) and b = 0.5, the score is z = −1.5.",
     "P1-07. Ask the class to compute z before revealing the last line. Notebook 1.1 starts with exactly these numbers."))
 
-add("## The dot product\n\n" + pending("F36",
-    "Three panels with the same w: x aligned with w (w·x large and positive), x orthogonal (w·x = 0), x opposed (w·x negative).",
+add("## The dot product\n\n" + fig("s01_f36_dot_product.svg", 480,
     "The dot product w·x measures how much x points in the direction of w.",
     "P1-08. Prepares the geometric reading of the boundary: w points to the positive side."))
 
