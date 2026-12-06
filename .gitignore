@@ -12,3 +12,6 @@ __pycache__/
 *_files/
 .quarto/
 sessions/*/slides/*.html
+
+# Private evaluation material (Part A texts, answer keys, rubrics)
+evaluations/*/privado/

@@ -6,7 +6,7 @@
 
 Instructor planning document for v3 (rules in `CLAUDE.md`, course map in `v3_plan.md`, look in `style_guide.md`). It fixes the deck, the figures and animations, and the notebooks before anything is built. Folder: `sessions/01_learning/` (v2 material stays there as reference until v3 is merged).
 
-**Status: built (2026-12-06).** Deck, notebooks, exercises, figures and animations done and committed on `main`; pending only how to collect the exit question (§8.5). Earlier revisions:
+**Status: built (2026-12-06).** Deck, notebooks, exercises, figures and animations done and committed on `main`; exit question resolved (§8.5: discussed in class, not collected). Earlier revisions:
 - Rev. 2: S01 opens with one neuron (weights and bias), goes to a layer (w·x → W x, each row of W is a neuron), then cost, loop and gradients. Perceptron dropped.
 - Rev. 3: a 4-hour session needs more than 40 slides. **~2 h lecture + ~2 h practice, 70 slides, 6 worked notebooks + 3 exercise notebooks** (solutions public). Density rules unchanged: one idea per slide, ≤ 25 words, ≤ 8 equations.
 - Rev. 4: notebooks follow the v1 notebooks (same numbered skeleton, short cells, models built step by step, ≤ ~250 lines) and the exercises follow v1's format: **2–3 tiny exercises per part**, each changing one thing in a worked notebook. Perceptron stays out (instructor's decision).
@@ -298,6 +298,6 @@ Attribution line also in 1.1 and 1.2 (structure and toy data come from Raschka's
 2. **Multiclass tabular exercise** in S02 (§7.3).
 3. **Exercise datasets:** toy data, XOR and banknotes (v1 files, copied to `data/`), breast cancer (scikit-learn) — fine, or a dataset closer to the students' fields for 3.C?
 4. **License of the Raschka material:** the `dl-fundamentals` README states none; adapted notebooks carry an attribution line. Ask Lightning AI if the course will be published beyond the class?
-5. **Exit question** — one sentence, collected how (paper, form)?
+5. ~~**Exit question** — collected how?~~ — resolved 2026-12-06: asked and discussed in class, not collected; only the evaluation events are collected.
 6. ~~**P3-17 code**~~ — resolved 2026-12-06: the slide saves and applies the preparation as notebook 1.6 does.
 7. ~~**R02**~~ — resolved 2026-12-06: drawn from `resultados_1_4.json`.

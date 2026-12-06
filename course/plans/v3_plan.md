@@ -47,7 +47,7 @@ What v2 got right and stays: the guiding question per session, prediction-before
 | Session | Guiding question | Spine comes from | Brought in from v2 | Cut from v2 |
 |---|---|---|---|---|
 | **S01 · Learning** | How does a neural network learn? | v1 L1 (one neuron → a layer → logistic regression → PyTorch); perceptron dropped | gradient-descent and ReLU-building-block animations, decision-boundary figures | regression/MSE thread (E1), dataset objective formalism, chain-rule derivation, δ signals, per-parameter gradients |
-| **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, **optimizers: momentum, Adam**, activation functions, checkpoints, debugging) | diagnostics map, train/val curve reading, Covertype + MLflow integrator; *named + linked*: vanishing/exploding gradients, initialization | Xavier/He derivations, variance-propagation math, BN train/inference details, residuals (→ S03), Optuna |
+| **S02 · Training well** | How do we train a network that generalizes? | v1 L2 (softmax, regularization, LR, **optimizers: momentum, Adam**, activation functions, checkpoints, debugging) | diagnostics map, train/val curve reading, BatchNorm (one slide), Covertype + MLflow integrator; *named + linked*: vanishing/exploding gradients, initialization | Xavier/He derivations, variance-propagation math, BN train/inference details, LayerNorm (→ S06), gradient clipping (→ S05), batch-size noise (S01 has batch size), four schedules → one (cosine), residuals (→ S03), Optuna |
 | **S03 · Vision** | How does image structure shape the network? | v1 L3-04 (CNN, augmentation, ResNet, transfer) | **ViT** (patches → tokens → pretrained ViT), EuroSAT integrator | equivariance formalism, 1×1 conv, params-vs-compute, ViT from scratch, no-position ablation |
 | **S04 · Learning without labels** | Can a network learn useful features with no labels? | v2 S04, trimmed (v1 only had SimCLR) | **autoencoders, denoising, SimCLR, k-NN / linear probe / few labels** | linear AE = PCA, pretext-task zoo, MAE part (one bridge slide only), InfoNCE derivation, temperature, collapse, negatives/batch size, S04 integrator |
 | **S05 · Sequences** | How does a network remember the past? | v1 L5 (windows, RNN, LSTM, Bike Sharing) | leakage/temporal split, baseline, text as sequence (tokens, embeddings) | BPTT math, truncated BPTT, recurrent regularization, seq2seq + Bahdanau attention (its intuition opens S06), S05 integrator |
@@ -85,20 +85,29 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 
 ### S02 · Training well
 
+Detailed plan: [`v3_S02_plan.md`](v3_S02_plan.md).
+
 | Part | Content |
 |---|---|
-| 1 · Many classes | softmax + cross-entropy, Fashion-MNIST, `Dataset`/`DataLoader` (v1 2_1) |
-| 2 · Overfitting and regularization | reading train/val curves, dropout, weight decay, early stopping + checkpoint of the best model (v1 2_2 + v2 curve figures); augmentation is left to S03, where it is taught on images (decided 2026-12-06) |
-| 3 · A training recipe | learning rate and schedulers; **optimizers as in v1**: SGD → momentum → Adam (RMSProp named as Adam's second half), AdamW; choosing an activation (sigmoid vs ReLU, as in v1 2_2); BatchNorm in one slide; sanity checks (overfit one batch), reproducibility (v1 2_2–2_3 + v2 diagnostics map) |
-| *Named + linked* (2 slides) | **Gradients can vanish or explode with depth** — v2 per-layer gradient figure, one sentence on why ReLU and residuals help. **Initialization matters** — v2 "all-zeros vs default" curve, "PyTorch already uses Kaiming/Xavier-style init in `nn.Linear`/`nn.Conv2d`", no formulas. Links in 4b |
+| 1 · Multiclass classification | Fashion-MNIST, images as vectors, softmax, cross-entropy, one-hot vs class indices, the initial loss ≈ ln C, `Dataset` (with a `transform`) and `DataLoader` (v1 2_1 + S01 F05C–F05E adapted) |
+| 2 · Overfitting and regularization | train/validation/test, reading train/val curves, early stopping + checkpoint of the best model, weight decay, dropout, `train()` vs `eval()` (v1 2_2 + v2 figures redrawn from real runs); augmentation is left to S03, where it is taught on images (decided 2026-12-06) |
+| 3 · A training recipe | learning rate and a search over η; **optimizers as in v1**: SGD → momentum → Adam (RMSProp named as Adam's second half), AdamW in code; **one scheduler (cosine)**, warmup as an exercise; choosing an activation (one slide); BatchNorm (one slide); sanity checks, diagnostics map, reproducibility (one slide + one cell) |
+| *Named + linked* (2 slides) | **Gradients can vanish or explode with depth** — gradient size per layer, sigmoid vs ReLU (real run), one sentence on why ReLU, BatchNorm and residuals help. **Initialization matters** — all-zeros vs default curve (real run), "PyTorch already uses Kaiming-style init in `nn.Linear`", no formulas. Links in 4b |
 
 | Notebook | Source |
 |---|---|
-| 2.1 MLP en Fashion-MNIST con DataLoaders | v1 `mlp-pytorch-mnist` + `dataloaders-*` (adapt to Fashion-MNIST); *Tu turno*: v2 S01 multiclass tabular exercise, cut to ~10 cells (moved from 1.4) |
-| 2.2 Sobreajuste y regularización | v2 2.3, cut to dropout / weight decay / early stopping |
-| 2.3 Optimizadores y tasa de aprendizaje | SGD → momentum → Adam on the same model, then one scheduler; v2 2.2 cut to this; v1 `part5-*` scheduler notebooks as reference (Lightning → PyTorch) |
-| 2.4 Depurar y reproducir | v1 `4_debugging` + `3_reproducibility` (port from Lightning) |
-| **Integrador** (Evento 1, Parte B) | v2 2.6 Covertype + MLflow, fewer TODOs (3 instead of 4) |
+| 2.1 Regresión softmax | v1 `mlp-pytorch-mnist` without the hidden layer (Raschka 4.3) |
+| 2.2 Dataset y DataLoader | v1 `dataloaders-define-and-run` (Raschka 4.4) |
+| ✎ 1.A–1.C | softmax by hand · Dry Bean (the v2 S01 multiclass tabular exercise, moved from 1.4) · a hidden layer (v1 ex. 1) |
+| 2.3 Sobreajuste y early stopping | v1 `part3-checkpointing` (Lightning → PyTorch) |
+| 2.4 Dropout y weight decay | v2 2.3, cut to dropout / weight decay |
+| ✎ 2.A–2.C | dropout probability · more data · forgetting `model.eval()` |
+| 2.5 Tasa de aprendizaje y optimizadores | v2 2.2 cut to SGD → momentum → Adam + cosine; v1 `part5-*` scheduler notebooks as reference |
+| 2.6 Depurar y reproducir | v1 `4_debugging` + `3_reproducibility` (port from Lightning) |
+| ✎ 3.A–3.C | warmup + cosine (v1) · AdamW (v1) · BatchNorm |
+| **Integrador** (Evento 1, Parte B) | v2 2.6 Covertype + MLflow, 3 TODOs: model, optimizer, prediction on raw rows (the split comes ready) |
+
+Data is not committed (decided 2026-12-06, rule in `CLAUDE.md`): attached as a Kaggle dataset input, or downloaded in Colab (torchvision, UCI, `sklearn.fetch_covtype`).
 
 ### S03 · Vision
 
@@ -170,6 +179,7 @@ Detailed plan: [`v3_S01_plan.md`](v3_S01_plan.md).
 | S01 | universal approximation (sums of ReLUs draw curves) | [3Blue1Brown — Neural networks series](https://3blue1brown.com/neural-networks) |
 | S02 | vanishing / exploding gradients; initialization (Xavier, Kaiming) | [D2L §4.4 Numerical Stability and Initialization](https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html) · [deeplearning.ai — Initializing neural networks](https://www.deeplearning.ai/ai-notes/initialization/) (interactive) |
 | S02 | the optimizer family in depth (Nesterov, AdaGrad, RMSProp, Adam variants) | [Ruder — An overview of gradient descent optimization algorithms](https://www.ruder.io/optimizing-gradient-descent/) · [Distill — Why Momentum Really Works](https://distill.pub/2017/momentum/) |
+| S02 | BatchNorm in depth; a practical training recipe | [D2L §8.5 Batch Normalization](https://d2l.ai/chapter_convolutional-modern/batch-norm.html) · [Karpathy — A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe/) |
 | S04 | InfoNCE, temperature, collapse, other contrastive methods | [Lilian Weng — Contrastive Representation Learning](https://lilianweng.github.io/posts/2021-05-31-contrastive/) |
 | S05 | backpropagation through time and why gradients vanish over long windows | [D2L §8.5 Backpropagation Through Time](https://d2l.ai/chapter_recurrent-neural-networks/bptt.html) |
 | S06 | the Transformer step by step (scaled dot product, √d_k, positions) | [Jay Alammar — The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) |
@@ -193,7 +203,8 @@ The *named* topics can show up in the integrative project (a student who hits ex
 
 Structure unchanged (Part A short questions in class, Part B integrator in pairs, one repo per pair). What changes:
 
-- **Event 1 (S01–S02):** questions rewritten to the trimmed content: curves, regularization, optimizers and learning rate are in; initialization and vanishing gradients are only named, so they are not asked; still 6 questions, 30 min.
+- **Event 1 (S01–S02):** questions rewritten to the trimmed content: curves, regularization, optimizers and learning rate are in; initialization and vanishing gradients are only named, so they are not asked; still 6 questions, 30 min. Part B: the Covertype integrator with 3 TODOs (model, optimizer, prediction on raw rows) and 4 questions. Blueprint in `v3_S02_plan.md` §7; question texts, key and rubric in the git-ignored `evaluations/event_1/privado/`.
+- **S06 note (from S02):** LayerNorm, GELU and warmup are no longer taught in S02 (v2's S06 assumed them); S06 introduces them where the Transformer block needs them. v2 F16, F17, F24 and A03 are figure candidates for S03.
 - **Event 2 (S03–S04):** add 1–2 questions on autoencoders / SimCLR / linear probe, since S04 is now in scope; Part B stays EuroSAT.
 - **Event 3 (S05–S06):** drop questions on seq2seq, Transformer parameters and attention cost; 6 questions instead of 8, 30 min.
 - Evaluator-agent packages (rubric, xlsx, instructions) updated per event after its sessions are rebuilt; rubrics stay private.
