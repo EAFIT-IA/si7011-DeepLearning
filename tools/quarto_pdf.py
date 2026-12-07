@@ -10,10 +10,19 @@ Usage, from the deck's folder or anywhere:
 
 Needs: pip install playwright, and a Chrome/Chromium (uses /usr/bin/google-chrome if present,
 otherwise `playwright install chromium`).
+
+With a system Chrome, the script starts it headless itself and attaches Playwright over CDP:
+Chrome 151 launched by Playwright crashed the deck's page (2026-12-06), started on its own it
+does not. Outside a sandbox Chrome may need --no-sandbox, which the script passes.
 """
 import os
 import shutil
+import socket
+import subprocess
 import sys
+import tempfile
+import time
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -23,9 +32,28 @@ def exportar(html, pdf=None, ancho=1280, alto=720):
     html = Path(html).resolve()
     pdf = Path(pdf) if pdf else html.with_suffix(".pdf")
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    proceso = perfil = None
     with sync_playwright() as p:
-        nav = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
-        pagina = nav.new_page(viewport={"width": ancho, "height": alto})
+        if chrome:
+            with socket.socket() as s:
+                s.bind(("127.0.0.1", 0))
+                puerto = s.getsockname()[1]
+            perfil = tempfile.TemporaryDirectory()
+            proceso = subprocess.Popen([chrome, "--headless", "--no-sandbox", "--disable-gpu",
+                                        f"--remote-debugging-port={puerto}", f"--user-data-dir={perfil.name}",
+                                        "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for _ in range(100):                 # wait for the DevTools endpoint
+                try:
+                    urllib.request.urlopen(f"http://127.0.0.1:{puerto}/json/version", timeout=1)
+                    break
+                except OSError:
+                    time.sleep(0.2)
+            nav = p.chromium.connect_over_cdp(f"http://127.0.0.1:{puerto}")
+            pagina = nav.contexts[0].new_page()
+            pagina.set_viewport_size({"width": ancho, "height": alto})
+        else:
+            nav = p.chromium.launch()
+            pagina = nav.new_page(viewport={"width": ancho, "height": alto})
         # Offline machines: serve MathJax and its fonts from a local `npm i mathjax@4`
         # instead of the CDN:  NODE_MODULES=/path/to/node_modules python tools/quarto_pdf.py ...
         local = os.environ.get("NODE_MODULES")
@@ -38,12 +66,18 @@ def exportar(html, pdf=None, ancho=1280, alto=720):
                 archivo = Path(local, paquete, *partes[n:])
                 ruta.fulfill(path=str(archivo)) if archivo.is_file() else ruta.abort()
             pagina.route("**/cdn.jsdelivr.net/npm/**", servir)
-        pagina.goto(html.as_uri() + "?print-pdf", wait_until="networkidle")
-        pagina.wait_for_function("window.Reveal && Reveal.isReady()")
-        pagina.wait_for_timeout(1500)            # MathJax and fonts
-        pagina.pdf(path=str(pdf), width=f"{ancho}px", height=f"{alto}px",
-                   print_background=True, prefer_css_page_size=True)
-        nav.close()
+        try:
+            pagina.goto(html.as_uri() + "?print-pdf", wait_until="networkidle", timeout=90_000)
+            pagina.wait_for_function("window.Reveal && Reveal.isReady()", timeout=60_000)
+            pagina.wait_for_timeout(3000)        # MathJax and fonts
+            pagina.pdf(path=str(pdf), width=f"{ancho}px", height=f"{alto}px",
+                       print_background=True, prefer_css_page_size=True)
+        finally:
+            nav.close()
+            if proceso:
+                proceso.terminate()
+                proceso.wait(timeout=10)
+                perfil.cleanup()
     print("ok", pdf)
 
 
