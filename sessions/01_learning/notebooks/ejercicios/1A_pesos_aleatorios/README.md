@@ -25,4 +25,4 @@ for semilla, ax in zip(range(5), axes):
 plt.show()
 ```
 
-La solución está en [`soluciones/ejercicio_1A_solucion.ipynb`](../../soluciones/ejercicio_1A_solucion.ipynb).
+La solución se comparte después de clase.

@@ -27,4 +27,4 @@ modelo = MLP(num_entradas, num_clases)
 sum(p.numel() for p in modelo.parameters())
 ```
 
-La solución está en [`soluciones/ejercicio_1C_solucion.ipynb`](../../soluciones/ejercicio_1C_solucion.ipynb).
+La solución se comparte después de clase.

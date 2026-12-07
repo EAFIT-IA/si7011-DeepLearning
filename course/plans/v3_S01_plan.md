@@ -284,7 +284,7 @@ Attribution line also in 1.1 and 1.2 (structure and toy data come from Raschka's
 
 ## 7. Changes to `v3_plan.md` (made in this conversation)
 
-1. **Course rules** (also in `CLAUDE.md` and `style_guide.md`): 4-hour sessions, ≤ 70 slides, ≤ 6 predictions, per part 2 worked notebooks + 2–3 small exercises in v1 format, solutions public in `notebooks/soluciones/`; notebooks in the v1 skeleton, ≤ ~250 lines; attribution for Raschka-derived material; academic slide titles.
+1. **Course rules** (also in `CLAUDE.md` and `style_guide.md`): 4-hour sessions, ≤ 70 slides, ≤ 6 predictions, per part 2 worked notebooks + 2–3 small exercises in v1 format, solutions private in the git-ignored `notebooks/soluciones/` (changed 2026-12-06; they were public before); notebooks in the v1 skeleton, ≤ ~250 lines; attribution for Raschka-derived material; academic slide titles.
 2. **S01 row and notebooks:** spine one neuron → layer → logistic regression → MLP; perceptron dropped; notebooks 1.1–1.6 and exercises 1.A–3.C as in §6.
 3. **1.4 *Tu turno* of rev. 1** (multiclass tabular exercise) moved to S02 2.1 — multiclass needs softmax. *To confirm.*
 4. **§4b:** the two S01 *Para leer más* rows.

@@ -485,7 +485,7 @@ Parameters of `nn.Linear(784, 10)` and of 784 → 128 → 10: by formula, then w
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P1-21. 1.A motivates Part 2: random weights rarely separate the data — we need a way to learn them.
@@ -1034,7 +1034,7 @@ Replace the half moons by the banknote data (4 features) and report validation a
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P2-24. 2.B and 2.C are adapted from Raschka & Lightning AI, Deep Learning Fundamentals.
@@ -1439,7 +1439,7 @@ The breast cancer data (30 features): train, save, reload and predict five held-
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P3-19. 3.A is adapted from Raschka & Lightning AI, Deep Learning Fundamentals.

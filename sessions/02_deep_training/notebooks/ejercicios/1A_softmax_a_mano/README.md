@@ -24,4 +24,4 @@ print(torch.allclose(softmax(z), torch.softmax(z, dim=1), atol=1e-6))
 print(entropia_cruzada(z, y_val_t[:100]).item(), F.cross_entropy(z, y_val_t[:100]).item())
 ```
 
-La solución está en [`soluciones/ejercicio_1A_solucion.ipynb`](../../soluciones/ejercicio_1A_solucion.ipynb).
+La solución se comparte después de clase.

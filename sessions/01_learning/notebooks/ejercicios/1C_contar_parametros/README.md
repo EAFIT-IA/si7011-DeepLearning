@@ -22,4 +22,4 @@ print(parametros_capa, sum(p.numel() for p in capa.parameters()))
 print(parametros_pila, sum(p.numel() for p in capa1.parameters()) + sum(p.numel() for p in capa2.parameters()))
 ```
 
-La solución está en [`soluciones/ejercicio_1C_solucion.ipynb`](../../soluciones/ejercicio_1C_solucion.ipynb).
+La solución se comparte después de clase.

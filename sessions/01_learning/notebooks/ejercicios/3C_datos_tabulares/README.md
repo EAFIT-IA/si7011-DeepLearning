@@ -17,4 +17,4 @@ X, y = ..., ...   # TODO: datos.data y datos.target
 X.shape, np.bincount(y)
 ```
 
-La solución está en [`soluciones/ejercicio_3C_solucion.ipynb`](../../soluciones/ejercicio_3C_solucion.ipynb).
+La solución se comparte después de clase.

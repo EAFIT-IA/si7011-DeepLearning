@@ -549,7 +549,7 @@ A hidden layer of 128 instead of softmax regression.
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P1-20. 1.B is the multiclass tabular exercise moved from S01. 1.C is adapted from Raschka & Lightning AI.
@@ -983,7 +983,7 @@ Evaluate in train() mode and in eval() mode.
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P2-20.
@@ -1428,7 +1428,7 @@ Add BatchNorm1d to the MLP trained with plain SGD.
 :::
 ::::
 
-[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}
+[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}
 
 ::: notes
 P3-21. 3.A and 3.B are adapted from Raschka & Lightning AI, Deep Learning Fundamentals.

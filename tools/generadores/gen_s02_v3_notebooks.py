@@ -1487,7 +1487,7 @@ Abre [`{archivo}`]({archivo}). Es una copia del notebook {base_corto} con **una 
 {codigo}
 ```
 
-La solución está en [`soluciones/{solucion}`](../../soluciones/{solucion}).
+La solución se comparte después de clase.
 """
 
 

@@ -22,4 +22,4 @@ def capa(X, W, b):
 torch.allclose(capa(X, W, b), lineal(X))   # ¿lo mismo que nn.Linear con los mismos pesos?
 ```
 
-La solución está en [`soluciones/ejercicio_1B_solucion.ipynb`](../../soluciones/ejercicio_1B_solucion.ipynb).
+La solución se comparte después de clase.

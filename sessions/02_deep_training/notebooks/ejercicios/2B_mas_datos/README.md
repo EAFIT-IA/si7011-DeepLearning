@@ -16,4 +16,4 @@ X_ent, y_ent = X_ent[:N_ENT], y_ent[:N_ENT]
 X_ent.shape, np.bincount(y_ent)
 ```
 
-La solución está en [`soluciones/ejercicio_2B_solucion.ipynb`](../../soluciones/ejercicio_2B_solucion.ipynb).
+La solución se comparte después de clase.

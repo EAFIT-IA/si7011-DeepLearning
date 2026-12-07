@@ -158,7 +158,7 @@ def exercises(items, note=None):
         path = f"{NB}/ejercicios/{folder}"
         t += (f"::: {{}}\n[{eid}]{{.id}}\n[{title}]{{.tit}}\n{task}\n\n"
               f"[from notebook {start} · 5 min · [folder](https://github.com/{REPO}/tree/main/{path})]{{.desde}}\n:::\n")
-    t += "::::\n\n[Each exercise changes one cell of a worked notebook. Solutions in `notebooks/soluciones/` after class.]{.pie}\n"
+    t += "::::\n\n[Each exercise changes one cell of a worked notebook. Solutions shared after class.]{.pie}\n"
     return t + (notes(note) if note else "")
 
 

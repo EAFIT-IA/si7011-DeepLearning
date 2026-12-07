@@ -26,4 +26,4 @@ plt.legend()
 plt.show()
 ```
 
-La solución está en [`soluciones/ejercicio_2B_solucion.ipynb`](../../soluciones/ejercicio_2B_solucion.ipynb).
+La solución se comparte después de clase.

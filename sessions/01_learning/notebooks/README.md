@@ -15,7 +15,7 @@ Todos los notebooks siguen el mismo esqueleto: *1) Librerías · 2) Cargar los d
 
 ## Ejercicios
 
-Cada ejercicio es una copia de un notebook resuelto con **una sola celda que cambia**, marcada con ✎. La carpeta de cada ejercicio tiene un `README.md` con la tarea y el código que se modifica. Las soluciones están en [`soluciones/`](soluciones/).
+Cada ejercicio es una copia de un notebook resuelto con **una sola celda que cambia**, marcada con ✎. La carpeta de cada ejercicio tiene un `README.md` con la tarea y el código que se modifica. Las soluciones se comparten después de clase.
 
 | Parte | Ejercicio | Parte del notebook | La tarea |
 |---|---|---|---|

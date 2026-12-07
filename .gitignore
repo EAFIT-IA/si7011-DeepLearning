@@ -15,3 +15,7 @@ sessions/*/slides/*.html
 
 # Private evaluation material (Part A texts, answer keys, rubrics)
 evaluations/*/privado/
+
+# Exercise solutions: kept local, shared by the instructor after class (never public)
+sessions/*/notebooks/soluciones/
+sessions/*/notebooks/*SOLUCION*.ipynb

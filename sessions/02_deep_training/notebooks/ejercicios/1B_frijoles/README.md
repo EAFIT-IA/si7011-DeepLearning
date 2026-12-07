@@ -27,4 +27,4 @@ media, desv = ..., ...   # TODO: media y desviación de cada columna de X_ent (a
 X_ent.shape, CLASES
 ```
 
-La solución está en [`soluciones/ejercicio_1B_solucion.ipynb`](../../soluciones/ejercicio_1B_solucion.ipynb).
+La solución se comparte después de clase.

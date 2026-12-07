@@ -17,4 +17,4 @@ y = ...   # TODO: la última columna
 X.shape, y.shape
 ```
 
-La solución está en [`soluciones/ejercicio_2C_solucion.ipynb`](../../soluciones/ejercicio_2C_solucion.ipynb).
+La solución se comparte después de clase.

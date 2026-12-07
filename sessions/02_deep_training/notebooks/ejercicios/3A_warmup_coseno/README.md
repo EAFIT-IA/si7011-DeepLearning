@@ -28,4 +28,4 @@ for nombre, h in {k: historias[k] for k in ["Adam + coseno", "Adam + warmup + co
     print(f"{nombre:24s} pérdida de validación: mejor {min(h['perdida_val']):.3f} · al final {h['perdida_val'][-1]:.3f}")
 ```
 
-La solución está en [`soluciones/ejercicio_3A_solucion.ipynb`](../../soluciones/ejercicio_3A_solucion.ipynb).
+La solución se comparte después de clase.

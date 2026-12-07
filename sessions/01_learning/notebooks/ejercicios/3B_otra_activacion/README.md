@@ -24,4 +24,4 @@ for ax, (nombre, phi) in zip(axes, activaciones.items()):
 plt.show()
 ```
 
-La solución está en [`soluciones/ejercicio_3B_solucion.ipynb`](../../soluciones/ejercicio_3B_solucion.ipynb).
+La solución se comparte después de clase.

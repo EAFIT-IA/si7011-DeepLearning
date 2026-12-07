@@ -25,4 +25,4 @@ class MLP(nn.Module):
         return self.capas(x)
 ```
 
-La solución está en [`soluciones/ejercicio_3A_solucion.ipynb`](../../soluciones/ejercicio_3A_solucion.ipynb).
+La solución se comparte después de clase.

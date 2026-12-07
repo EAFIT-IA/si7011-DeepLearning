@@ -36,7 +36,7 @@ Every taught topic must feed a notebook, an exam question or a later session; ot
 | Prediction-before-experiment slides | ≤ 6 per session (≤ 2 per part) |
 | Notebooks per session | per part: **2 worked notebooks + 2–3 small exercises** → 6 worked + 6–9 exercises |
 | Notebook size | ≤ ~250 lines, short cells (one-line inspection cells encouraged, no cell limit), < 10 min on a Colab T4 |
-| Exercises | v1 style: each changes **one** thing in a worked notebook (a function, a hyperparameter, the dataset); ~5 min each, ungraded; solutions in the public repo, `notebooks/soluciones/` |
+| Exercises | v1 style: each changes **one** thing in a worked notebook (a function, a hyperparameter, the dataset); ~5 min each, ungraded; solutions **private**: generated into the git-ignored `notebooks/soluciones/` and shared by the instructor after class |
 | Integrating exercises | only where graded: S02 (Event 1), S03 (Event 2), S06 (Event 3); 3 TODOs each; in addition to the exercises |
 
 ## Conventions
@@ -52,7 +52,7 @@ Every taught topic must feed a notebook, an exam question or a later session; ot
   - **Models built step by step**: the class is re-declared cell by cell (`__init__` → `forward` → …) so students see it grow.
   - **Plain code, little prose**: explicit loops; the slide's figure embedded where the notebook implements it.
   - **Chains**: each worked notebook adds **one** change to the previous one, on the same data where possible. Worked (solved) examples with a short *Tu turno* at the end.
-  - **Exercises as in v1**: one folder per exercise, `ejercicios/<id>_<tema>/` with a `README.md` (the task, with the code to modify) and a copy of the worked notebook with the cell to change marked; solution in `notebooks/soluciones/`.
+  - **Exercises as in v1**: one folder per exercise, `ejercicios/<id>_<tema>/` with a `README.md` (the task, with the code to modify) and a copy of the worked notebook with the cell to change marked; its solution goes to the git-ignored `notebooks/soluciones/` (never committed).
   - **Data: small files in the repo, public datasets never committed** (decided 2026-12-06). Small course files (S01's toy data, XOR, banknotes) live in `sessions/0X_*/data/` and are read by raw GitHub URL. Public datasets (Fashion-MNIST, CIFAR-10, EuroSAT, Covertype, …) are not committed: on Kaggle they are attached as a dataset input (*Add Input*), in Colab they are downloaded from their source (torchvision, scikit-learn, UCI, Hugging Face). The loading cell looks under `/kaggle/input` first and downloads otherwise, into a git-ignored `data/` folder; a fixed seed picks any subset, so every student gets the same examples.
   - **Attribution**: a notebook adapted from Raschka & Lightning AI's *Deep Learning Fundamentals* says so in its first cell, with links to the course and to `Lightning-AI/dl-fundamentals`. Code comments link the code to the slide. Insist on the data → training → deployment pipeline. Pure PyTorch (no Lightning); Hugging Face / TRL / peft only in S06; MLflow only inside graded integrators; no Optuna. Every notebook has open-in Colab and Kaggle badges (`tools/add_open_in_badges.py`); Lightning Studio is not used.
 - **Datasets reused across sessions** so each result has a reference: Fashion-MNIST, CIFAR-10, EuroSAT, Bike Sharing, IMDB.

@@ -19,4 +19,4 @@ with torch.no_grad():
         print(f"exactitud de validación: {(modelo(x).argmax(dim=1) == y).float().mean():.2%}")
 ```
 
-La solución está en [`soluciones/ejercicio_2C_solucion.ipynb`](../../soluciones/ejercicio_2C_solucion.ipynb).
+La solución se comparte después de clase.
